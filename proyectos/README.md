@@ -4,7 +4,7 @@ Cada carpeta es un proyecto con su propio README, código, documentación y figu
 
 | Proyecto | Qué es | Datos de los gráficos |
 |---|---|---|
-| [`willakuy/`](willakuy/) | Aviso semanal contra incendios en Curahuasi (Data2AIChallenge 2.0, finalista) | Base en armado; sin resultados aún |
+| [`willakuy/`](willakuy/) | Aviso semanal contra incendios en Curahuasi (Data2AIChallenge 2.0, finalista) | Reales: focos de calor NASA VIIRS 2013–2025 |
 | [`cies/`](cies/) | Ensayo CIES: jóvenes, capacitación y empleo; contexto Perú vs Colombia | Reales (Banco Mundial) |
 | [`puente-salud-grau/`](puente-salud-grau/) | Piloto de acompañamiento a familias rurales (Aspire Leaders Program) | Metas de diseño |
 | [`las-bambas/`](las-bambas/) | Cifras públicas de la mina Las Bambas, con la fuente de cada una | Reales (informes de MMG y otras fuentes) |
