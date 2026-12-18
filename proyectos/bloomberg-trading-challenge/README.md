@@ -51,3 +51,7 @@ python3 proyectos/bloomberg-trading-challenge/codigo/crear_base.py
 
 - [Nota de Bloomberg sobre el Global Trading Challenge](https://www.bloomberg.com/company/press/8400-students-compete-in-bloomberg-global-trading-challenge-building-real-world-investing-skills)
 - [Portafolio](https://edward465454.github.io/portafolio/)
+
+## Robustez
+
+Backtest mensual con ventana móvil, bootstrap de bloques para el Sharpe y sensibilidad al tope por activo: [`docs/robustez-2024.md`](docs/robustez-2024.md), `codigo/robustez.py`.

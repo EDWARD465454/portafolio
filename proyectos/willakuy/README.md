@@ -91,3 +91,7 @@ Las imágenes se guardan en `img/fig/`.
 - [Portafolio](https://edward465454.github.io/portafolio/)
 
 *Autor del portafolio: Edu Mataqque Pinares.*
+
+## Robustez
+
+La línea de base del calendario se repitió en Huanipaca y con distintos suavizados, con intervalos de confianza por bootstrap de años: [`docs/robustez.md`](docs/robustez.md), `codigo/robustez.py`.

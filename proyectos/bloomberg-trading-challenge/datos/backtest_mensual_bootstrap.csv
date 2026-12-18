@@ -1,0 +1,5 @@
+cartera,retorno,ret_anualizado,volatilidad,sharpe,caida_maxima,sharpe_ic_inf,sharpe_ic_sup,dif_sharpe_vs_SPY,prob_mejor_que_SPY
+Pesos iguales,0.0896,0.1199,0.165,0.4265,-0.1145,-1.8121,2.7535,-0.4659,0.2978
+Mínima varianza,0.1339,0.1803,0.1131,1.1568,-0.0711,-1.1507,3.5806,0.1524,0.558
+Máximo Sharpe,0.1296,0.1744,0.1514,0.8251,-0.1137,-1.4416,3.2735,-0.1228,0.443
+S&P 500 (ETF),0.1313,0.1768,0.1305,0.9749,-0.0841,-1.3802,3.4516,0.0,0.0

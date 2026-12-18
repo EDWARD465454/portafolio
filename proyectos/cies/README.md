@@ -67,3 +67,7 @@ python3 proyectos/cies/codigo/figuras.py
 - [CIES](https://cies.org.pe/)
 - [Datos del Banco Mundial](https://data.worldbank.org/)
 - [Portafolio](https://edward465454.github.io/portafolio/)
+
+## Tendencias con intervalos
+
+Regresión log-lineal del ingreso por persona por tramos (Perú y Colombia) con intervalo de confianza 95 %: [`docs/robustez.md`](docs/robustez.md), `codigo/robustez.py`.

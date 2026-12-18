@@ -1,0 +1,7 @@
+distrito,suavizado_semanas,semanas_con_foco,auc,ic95_inf,ic95_sup,mejora_brier_pct
+Curahuasi,1,0.275,0.815,0.794,0.839,25.3
+Curahuasi,3,0.275,0.821,0.797,0.851,27.4
+Curahuasi,5,0.275,0.82,0.797,0.85,26.7
+Huanipaca,1,0.246,0.785,0.767,0.81,18.1
+Huanipaca,3,0.246,0.803,0.78,0.827,21.2
+Huanipaca,5,0.246,0.798,0.777,0.823,20.6
