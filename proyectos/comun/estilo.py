@@ -33,6 +33,37 @@ def guardar(fig, nombre, nota=None):
     ruta = os.path.join(RAIZ, "img", "fig", nombre + ".png")
     os.makedirs(os.path.dirname(ruta), exist_ok=True)
     fig.savefig(ruta, facecolor="white")
-    plt.close(fig)
     Image.open(ruta).convert("RGB").save(ruta, optimize=True)  # color completo, sin cuantizar
+    # Versión para celular (-m): lienzo angosto, de modo que el texto se vea más grande al ajustarse al ancho.
+    import textwrap
+    w, h = fig.get_size_inches()
+    axs = [a for a in fig.axes if a.get_visible() and a.get_label() != '<colorbar>']
+    if len(axs) == 2:   # dos paneles: se apilan uno sobre otro
+        fig.set_size_inches(6.0, 9.2)
+        axs[0].set_position([.17, .57, .68, .34]); axs[1].set_position([.17, .10, .68, .34])
+    else:
+        fig.set_size_inches(6.0, max(h, 4.6) * 1.02)
+        try:
+            fig.tight_layout(rect=(0, .07, 1, 1))
+        except Exception:
+            pass
+    for t in fig.texts:
+        if nota and t.get_text() == nota:
+            t.set_text(textwrap.fill(nota, 78)); t.set_fontsize(7.6)
+    try:
+        fig.canvas.draw(); ancho = fig.bbox.width
+        for a in fig.axes:
+            for t in a.texts:
+                if t.get_window_extent().x1 > ancho and '\n' not in t.get_text() and len(t.get_text()) > 30:
+                    t.set_text(textwrap.fill(t.get_text(), 34))
+                elif t.get_window_extent().x1 > ancho:
+                    t.set_text(textwrap.fill(t.get_text().replace('\n', ' '), 34))
+    except Exception as e:
+        print('ajuste de texto móvil:', e)
+    try:
+        fig.savefig(ruta[:-4] + "-m.png", facecolor="white")
+        Image.open(ruta[:-4] + "-m.png").convert("RGB").save(ruta[:-4] + "-m.png", optimize=True)
+    except Exception as e:
+        print("sin versión móvil:", e)
+    plt.close(fig)
     print("guardado", ruta, os.path.getsize(ruta) // 1024, "KB")
