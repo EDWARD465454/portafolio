@@ -9,41 +9,42 @@
 | Parte | Estado |
 |---|---|
 | Participación, con certificado | Hecho |
-| Resultados del equipo | No se publican aquí |
-| Simulaciones didácticas (esta carpeta) | Hecho |
+| Análisis de acciones y commodities con datos reales de 2024 (carpeta `datos/`, `codigo/`) | Hecho |
+| Posiciones y resultados del equipo en la competencia | No se publican aquí |
+| Simulaciones didácticas (`codigo/figuras.py`) | Hecho; no están en la página |
 
-**Los gráficos son simulaciones con datos sintéticos y parámetros supuestos. No son resultados de la competencia.**
+**El análisis usa precios reales de 2024 (Yahoo Finance, precios ajustados). No son posiciones ni resultados de la competencia.**
 
-## Ideas de riesgo que ilustran
+## Análisis de mercado 2024
 
-1. **Un precio, muchos futuros.** Se simulan 4 000 trayectorias de un activo a un año y se resumen con bandas de percentiles.
+Diez activos (Apple, Microsoft, Nvidia, JPMorgan, Exxon, Freeport, Southern Copper, futuros de cobre, oro y petróleo) y el S&P 500 de referencia. Resultados completos en [`docs/analisis-mercado-2024.md`](docs/analisis-mercado-2024.md).
 
-   ![Abanico](../../img/fig/bloomberg-1-abanico.png)
+1. ![Riesgo y retorno](../../img/fig/bloomberg-4-riesgo-retorno.png)
+2. ![Correlaciones](../../img/fig/bloomberg-5-correlaciones.png)
+3. ![Frontera eficiente](../../img/fig/bloomberg-6-frontera.png)
+4. **Prueba fuera de muestra:** pesos estimados con enero–junio y evaluados de julio a diciembre: máximo Sharpe +10.0 %, mínima varianza +7.5 %, S&P 500 +7.4 %, pesos iguales −1.3 %. Las cifras dentro de muestra son favorables por construcción.
 
-2. **¿Dónde termina?** Distribución del valor final: mediana de 108 (base 100), 5 % de los casos por debajo de 74, y 37 % de las trayectorias terminan perdiendo dinero, con los parámetros supuestos.
+   ![Fuera de muestra](../../img/fig/bloomberg-7-fuera-de-muestra.png)
 
-   ![Distribución](../../img/fig/bloomberg-2-distribucion.png)
-
-3. **Mezclar para reducir riesgo.** 3 000 carteras al azar de cinco activos supuestos.
-
-   ![Carteras](../../img/fig/bloomberg-3-carteras.png)
-
-El método y los parámetros están en [`docs/metodo-simulacion.md`](docs/metodo-simulacion.md).
+Consultas SQL sobre la base `datos/trading.sqlite`: [`docs/consultas.sql`](docs/consultas.sql) y sus resultados en [`docs/resultados-consultas.md`](docs/resultados-consultas.md).
 
 ## Estructura
 
 ```
 bloomberg-trading-challenge/
 ├── README.md
-├── codigo/figuras.py
-└── docs/metodo-simulacion.md
+├── codigo/  bajar_datos.py · analisis.py · crear_base.py · figuras.py (simulaciones)
+├── datos/   precios_2024.csv · resumen · carteras · pesos · trading.sqlite
+└── docs/    analisis-mercado-2024.md · consultas.sql · resultados-consultas.md · metodo-simulacion.md
 ```
 
 ## Cómo reproducir
 
 ```bash
-pip install numpy matplotlib pillow
-python3 proyectos/bloomberg-trading-challenge/codigo/figuras.py
+pip install numpy pandas scipy matplotlib pillow requests
+python3 proyectos/bloomberg-trading-challenge/codigo/bajar_datos.py
+python3 proyectos/bloomberg-trading-challenge/codigo/analisis.py
+python3 proyectos/bloomberg-trading-challenge/codigo/crear_base.py
 ```
 
 ## Enlaces

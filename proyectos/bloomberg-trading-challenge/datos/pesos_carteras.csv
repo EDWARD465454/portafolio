@@ -1,0 +1,11 @@
+activo,simbolo,pesos_iguales,min_varianza,max_sharpe,min_var_ene_jun,max_sharpe_ene_jun
+Apple,AAPL,0.1,0.1257,0.1582,0.1296,0.1197
+Microsoft,MSFT,0.1,0.1448,0.0,0.1184,0.0
+Nvidia,NVDA,0.1,0.0,0.1624,0.02,0.1897
+JPMorgan,JPM,0.1,0.1392,0.2794,0.2063,0.2426
+Exxon Mobil,XOM,0.1,0.1741,0.0,0.0819,0.1404
+Freeport-McMoRan,FCX,0.1,0.0,0.0,0.0,0.0
+Southern Copper,SCCO,0.1,0.0,0.0,0.0,0.0
+Cobre (futuro),HG=F,0.1,0.0504,0.0,0.007,0.0
+Oro (futuro),GC=F,0.1,0.3426,0.4,0.3331,0.2226
+Petróleo WTI (futuro),CL=F,0.1,0.0233,0.0,0.1038,0.085
