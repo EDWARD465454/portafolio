@@ -51,3 +51,7 @@ python3 proyectos/mentoria-pronabec/codigo/figuras.py
 - [Talentos en Acción, el voluntariado de PRONABEC](https://www.gob.pe/institucion/pronabec/noticias/987970-talentos-en-accion-descubre-el-voluntariado-del-pronabec-que-promueve-el-apoyo-entre-becarios-para-su-exito-academico-y-profesional)
 - [PRONABEC en gob.pe](https://www.gob.pe/institucion/pronabec/)
 - [Portafolio](https://edward465454.github.io/portafolio/)
+
+## Contexto
+
+Matrícula bruta en educación superior de Perú y Colombia (Banco Mundial): `datos/matricula_superior_bm.csv`, `codigo/contexto.py`, figura `img/fig/pronabec-4-matricula.png`.
