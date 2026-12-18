@@ -62,4 +62,4 @@ Matrícula bruta en educación superior de Perú y Colombia (Banco Mundial): `da
 - Bettinger y Baker (NBER w16881): estudio aleatorizado de acompañamiento estudiantil en ocho universidades (más de 13,500 estudiantes).
 - Mapas: `proyectos/comun/mapas.py` (límites INEI/IGN simplificados).
 
-Pendiente de aportar: promedios antes y después, asistencia y gestiones resueltas del grupo (≈10 becarios).
+Dato aportado por el mentor: promedio del grupo (≈10 becarios) de 11 a 16 en escala 0–20 (`datos/promedio_grupo.csv`). Pendiente: asistencia, gestiones resueltas y notas por becario.
