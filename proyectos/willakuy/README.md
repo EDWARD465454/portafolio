@@ -8,15 +8,18 @@
 
 | Parte | Estado |
 |---|---|
-| Propuesta y diseño del sistema | Hecho |
-| Selección como finalista del reto (2026) | Hecho |
-| Pitch virtual (equipo de 3 personas) | Hecho |
-| Armado de las bases de datos | **En curso** (ver [`docs/diseno-de-la-base.md`](docs/diseno-de-la-base.md)) |
-| Modelo de riesgo semanal | Pendiente: depende de la base (ver [`docs/enfoque-del-modelo.md`](docs/enfoque-del-modelo.md)) |
+| Tema y territorio definidos (piloto Curahuasi, segundo distrito Huanipaca) | Hecho |
+| Selección como finalista y pitch virtual (17 dic 2026) | Hecho |
+| Base de detecciones de calor VIIRS 2013–2025 en Apurímac | **Hecho** ([`datos/`](datos/)) |
+| Análisis: dónde y cuándo se concentra el fuego | **Hecho** (figuras abajo) |
+| Base ampliada con clima, vegetación e historial de quemas | En curso (ver [`docs/diseno-de-la-base.md`](docs/diseno-de-la-base.md)) |
+| Modelo de riesgo semanal | Pendiente (ver [`docs/enfoque-del-modelo.md`](docs/enfoque-del-modelo.md)) |
+| Prototipo: mapa de propagación y aviso semanal | Diseño; **aún no construido** |
 | Versión del aviso en quechua | En preparación |
-| Selección final del reto | Pendiente |
+| Anuncio de los 12 equipos seleccionados | Enero 2027 |
+| Mentoría (feb–jul 2027) y presentación presencial (ago 2027) | Si es seleccionado |
 
-**Todavía no hay resultados del modelo.** Esta carpeta muestra el diseño del sistema y el avance de la base de datos; los resultados se publicarán aquí cuando existan.
+**Todavía no hay resultados del modelo.** Lo que sí hay es el análisis de los datos de focos de calor, abajo. Una detección es un punto de calor visto por satélite, no un incendio confirmado, y las quemas pequeñas pueden no verse.
 
 ## El problema
 
@@ -34,6 +37,21 @@ Un aviso semanal, corto, en castellano y quechua, dirigido a las familias agricu
 4. **Aviso** breve en castellano y quechua.
 5. **Familias**, por SMS, WhatsApp o radio.
 
+## Lo que muestran los datos (2013–2025, Apurímac)
+
+- 11,006 detecciones; **Curahuasi es el distrito n.º 1 con 1,254** (592 entre 2020 y 2025), seguido de Huanipaca (782), Kishuara (532), Pichirhua (452) y Uranmarca (442).
+- En Curahuasi, 91 % cae entre junio y octubre; en todo Apurímac, 84 % entre agosto y noviembre.
+- Muy variable: 238 detecciones en Curahuasi en 2022, 13 en 2021, 25 en 2023.
+
+| | |
+|---|---|
+| ![Distritos](../../img/fig/willakuy-5-distritos.png) | Distritos con más detecciones |
+| ![Años](../../img/fig/willakuy-6-anios.png) | Curahuasi y Huanipaca año por año |
+| ![Estación](../../img/fig/willakuy-7-estacion.png) | Porcentaje por mes |
+| ![Calor](../../img/fig/willakuy-8-mapa-calor.png) | Curahuasi, mes por mes |
+
+**Fuente y método:** NASA VIIRS 375 m vía Global Forest Watch (`nasa_viirs_fire_alerts`, v20240815, consultado el 16 de diciembre de 2026), cruzado con los límites distritales del INEI 2021. Detalle en la hoja «Fuentes y método» de [`datos/focos_viirs_apurimac_2013-2025.xlsx`](datos/focos_viirs_apurimac_2013-2025.xlsx). Es una reconstrucción independiente de la base: sus cifras pueden diferir de conteos hechos con otras reglas de satélite, confianza o cartografía.
+
 ## Herramientas
 
 Python · pandas · geopandas · scikit-learn · matplotlib.
@@ -43,7 +61,8 @@ Python · pandas · geopandas · scikit-learn · matplotlib.
 ```
 willakuy/
 ├── README.md
-├── codigo/figuras.py        # genera el esquema del sistema
+├── datos/                   # focos VIIRS 2013-2025 (.csv y .xlsx con método)
+├── codigo/figuras.py        # esquema del sistema y figuras de los datos
 └── docs/
     ├── diseno-de-la-base.md
     └── enfoque-del-modelo.md
@@ -52,7 +71,7 @@ willakuy/
 ## Cómo reproducir el esquema
 
 ```bash
-pip install numpy matplotlib pillow
+pip install numpy pandas matplotlib pillow
 python3 proyectos/willakuy/codigo/figuras.py
 ```
 
