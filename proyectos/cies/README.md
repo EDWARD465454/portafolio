@@ -8,16 +8,16 @@
 
 | Parte | Estado |
 |---|---|
-| Ensayo presentado (finalista, 2026) | Hecho |
-| Contexto con datos reales del Banco Mundial (esta carpeta) | Hecho |
-| Resumen de hallazgos del ensayo en lenguaje sencillo | **Pendiente** |
-| Ensayo completo en esta carpeta | Pendiente |
+| Ensayo presentado (23 nov 2026) y finalista | Hecho |
+| Texto completo del ensayo con referencias | **Hecho**: [`docs/ensayo.md`](docs/ensayo.md) y [`docs/ensayo-cies-2026.docx`](docs/ensayo-cies-2026.docx) |
+| Contexto con datos reales del Banco Mundial | Hecho |
+| Piloto propuesto | Sin ejecutar (es una propuesta de política) |
 
-**Los gráficos son contexto con datos reales del Banco Mundial. No son los resultados del ensayo.**
+**Los gráficos de abajo son contexto con datos reales del Banco Mundial. No son los resultados del ensayo.**
 
-## Mi ángulo
+## El ensayo
 
-Analicé las políticas de capacitación laboral juvenil y propuse un piloto para mejorar la transición de los jóvenes hacia un empleo productivo.
+**«Más allá de los doce meses: persistencia formal e inclusión en la capacitación juvenil».** El indicador presupuestal 3691 del MEF solo registra el ingreso a planilla en los doce meses posteriores al curso, no cuánto dura ese empleo. A partir de la evaluación de Projoven (mejoras iniciales que no perduraron), la experiencia de Jóvenes en Acción en Colombia y una revisión de 207 estudios, propongo medir en un piloto los meses de empleo formal del segundo año y, si se valida, incorporarlos a «resultados previos» de Jóvenes Productivos, pesando más la persistencia con jóvenes de mayores barreras. Lectura completa en [`docs/ensayo.md`](docs/ensayo.md).
 
 ## Datos
 
