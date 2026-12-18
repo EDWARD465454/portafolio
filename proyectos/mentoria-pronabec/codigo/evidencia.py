@@ -26,4 +26,4 @@ for r, v in zip(b, [11, 16]):
 ax.annotate('', xy=(1, 16), xytext=(1, 11), arrowprops=dict(arrowstyle='<->', color=COBRE, lw=1.4), annotation_clip=False)
 ax.text(1.32, 13.5, '+5 puntos\n(≈ +45 %)', color=COBRE, fontsize=11.5, va='center')
 ax.set_axisbelow(True); ax.xaxis.grid(False); ax.set_xlim(-.5, 1.9); ax.set_ylim(0, 20); ax.set_ylabel('promedio del grupo (escala 0 a 20)'); ax.set_title('Promedio académico del grupo, antes y después', pad=12)
-fig.tight_layout(rect=(0, .06, 1, 1)); guardar(fig, 'pronabec-6-promedio', 'Promedio del grupo (≈10 becarios), escala vigesimal; dato aportado por el mentor. Grupo pequeño y sin grupo de comparación.')
+fig.tight_layout(rect=(0, .06, 1, 1)); guardar(fig, 'pronabec-6-promedio', 'Promedio del grupo (≈10 becarios), escala vigesimal; dato de mi registro. Grupo pequeño y sin grupo de comparación.')

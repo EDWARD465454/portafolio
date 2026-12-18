@@ -14,7 +14,7 @@
 
 ## Mi rol
 
-Según la constancia, el rol tenía tres acciones: identificar las necesidades de los becarios, planificar actividades de mentoría con reuniones mensuales reportadas con evidencias, y reportar a tiempo las situaciones que requerían atención.
+Mi labor consistió en tres acciones: identificar las necesidades de los becarios, planificar actividades de mentoría con reuniones mensuales reportadas con evidencias, y reportar a tiempo las situaciones que requerían atención.
 
 ![Rol](../../img/fig/pronabec-3-rol.png)
 
@@ -62,4 +62,4 @@ Matrícula bruta en educación superior de Perú y Colombia (Banco Mundial): `da
 - Bettinger y Baker (NBER w16881): estudio aleatorizado de acompañamiento estudiantil en ocho universidades (más de 13,500 estudiantes).
 - Mapas: `proyectos/comun/mapas.py` (límites INEI/IGN simplificados).
 
-Dato aportado por el mentor: promedio del grupo (≈10 becarios) de 11 a 16 en escala 0–20 (`datos/promedio_grupo.csv`). Pendiente: asistencia, gestiones resueltas y notas por becario.
+Dato de mi registro: promedio del grupo (≈10 becarios) de 11 a 16 en escala 0–20 (`datos/promedio_grupo.csv`). Pendiente: asistencia, gestiones resueltas y notas por becario.
