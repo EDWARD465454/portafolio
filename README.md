@@ -1,6 +1,6 @@
 # Portafolio de Edu Mataqque Pinares
 
-Economista: finanzas mineras, planificación financiera, inversión pública e investigación, con vínculo con Apurímac y Las Bambas.
+Economista: finanzas mineras, planeamiento financiero, inversión pública e investigación, con vínculo con Apurímac y Las Bambas.
 
 **Sitio:** https://edward465454.github.io/portafolio/
 
