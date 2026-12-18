@@ -12,7 +12,7 @@
 | Selección como finalista del reto (2026) | Hecho |
 | Pitch virtual (equipo de 3 personas) | Hecho |
 | Armado de las bases de datos | **En curso** (ver [`docs/diseno-de-la-base.md`](docs/diseno-de-la-base.md)) |
-| Modelo de riesgo semanal | Pendiente: depende de la base |
+| Modelo de riesgo semanal | Pendiente: depende de la base (ver [`docs/enfoque-del-modelo.md`](docs/enfoque-del-modelo.md)) |
 | Versión del aviso en quechua | En preparación |
 | Selección final del reto | Pendiente |
 
@@ -52,7 +52,9 @@ Python · pandas · geopandas · scikit-learn · matplotlib.
 willakuy/
 ├── README.md
 ├── codigo/figuras.py        # genera las 4 figuras de ejemplo
-└── docs/diseno-de-la-base.md
+└── docs/
+    ├── diseno-de-la-base.md
+    └── enfoque-del-modelo.md
 ```
 
 ## Cómo reproducir las figuras

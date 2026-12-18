@@ -310,6 +310,61 @@ dialog#lb{border:0;padding:0;background:transparent;max-width:100vw;max-height:1
 #lb .lbw{width:100%;height:100%;display:grid;place-items:center;padding:18px;cursor:zoom-out;overflow:auto}#lb img{max-width:100%;max-height:calc(100vh - 36px);background:#fff;border-radius:6px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 #lbx{position:fixed;right:18px;top:14px;width:42px;height:42px;border-radius:50%;border:0;background:#fff;color:#101b30;font-size:24px;cursor:pointer;z-index:2}
 </style>
+<style>.lbd{margin-top:46px;display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}.lbd>*{min-width:0}.lbg>*,.lbg2>*{min-width:0}@media(max-width:560px){.card3{padding:18px}.lbh{gap:10px}.seg button{padding:6px 10px}.ob span{font-size:8.5px;letter-spacing:-.03em;padding:0 2px}.loc{grid-template-columns:1fr auto}.loc .bar{grid-column:1/-1;grid-row:2}}
+.card3{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.lbk{opacity:0;transform:translateY(14px);transition:opacity .7s,transform .7s}
+.lbk.in,.card3.in{opacity:1;transform:none}.card3:hover{box-shadow:0 24px 44px -34px rgba(16,27,48,.5)}
+.lbk{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:560px){.lbk{grid-template-columns:repeat(2,1fr)}.kc b{font-size:1.5rem!important}}
+.kc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;position:relative;overflow:hidden;transition:transform .25s,border-color .25s;animation:none}
+.card3 .kc{background:var(--paper)}
+.kc::before{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,var(--cu),var(--gold));transform:scaleX(0);transform-origin:0 50%;transition:transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.in .kc::before,.lbk.in .kc::before{transform:scaleX(1)}.kc:hover{transform:translateY(-3px);border-color:var(--cu)}
+.kc b{display:block;font-family:var(--display);font-weight:500;font-size:clamp(1.7rem,3vw,2.3rem);line-height:1.05;color:var(--ink);font-variant-numeric:tabular-nums}
+.kc small{display:block;margin-top:6px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.lbk.sm{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:14px}@media(max-width:560px){.lbk.sm{grid-template-columns:repeat(2,1fr)}}.lbk.sm .kc b{font-size:1.6rem}
+.lbh{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
+.lbh h3{font-size:1.5rem;margin:0 0 4px}.lbh p{margin:0;color:var(--muted);font-size:14.5px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--paper)}
+.seg button{all:unset;cursor:pointer;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;padding:7px 14px;border-radius:999px;color:var(--muted);transition:background .25s,color .25s}
+.seg button:hover{color:var(--ink)}.seg button.on{background:var(--ink);color:#fff}.seg button:focus-visible{outline:2px solid var(--cu)}
+.lbg{display:grid;grid-template-columns:1fr 240px;gap:18px;align-items:stretch}@media(max-width:820px){.lbg{grid-template-columns:1fr}}
+.ch svg{display:block;width:100%;height:auto}.ch .gl,.lbg2 .gl{stroke:var(--line);stroke-width:.8}.ch .ax,.lbg2 .ax{font:9.5px var(--mono);fill:var(--muted)}.ch .ax.sel{fill:var(--cu);font-weight:700}.ch .vl,.lbg2 .vl{font:9.5px var(--mono);fill:var(--ink)}
+.br{fill:#22365a;cursor:pointer;transition:fill .25s;transform:scaleY(0);animation:grow .9s cubic-bezier(.2,.7,.2,1) forwards}.in .br{animation-play-state:running}.card3:not(.in) .br{animation-play-state:paused}
+@keyframes grow{to{transform:scaleY(1)}}.br:hover{fill:#3a5584}.br.on{fill:var(--cu)}.br.dash{fill:transparent;stroke:var(--cu);stroke-width:1.5;stroke-dasharray:5 4}.br.dash.on{fill:rgba(180,87,43,.18)}.br:focus-visible{outline:none;stroke:var(--gold);stroke-width:2.5}
+.pn{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:8px;min-height:190px}
+.pn small{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--cu)}.pn b{font-family:var(--display);font-weight:500;font-size:2.1rem;line-height:1;font-variant-numeric:tabular-nums}
+.pn span{font-size:14px;color:var(--muted)}.pn span.up{color:var(--green)}.pn span.dn{color:var(--cu)}.pn em{font-style:normal;font-size:13.5px;border-left:3px solid var(--gold);padding-left:10px}.pn u{text-decoration:none;font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-top:auto}
+.src{margin:14px 0 0!important;font-size:12.5px!important;color:var(--muted);max-width:none!important}
+.lbg2{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:center}@media(max-width:820px){.lbg2{grid-template-columns:1fr}}
+.fb{display:grid;gap:14px}.fr{display:grid;grid-template-columns:44px 1fr;gap:4px 10px;align-items:center}.fr b{font-family:var(--mono);font-size:12px;grid-row:span 2}.fr em{grid-column:2;font-style:normal;font-size:12px;color:var(--muted)}
+.bb{background:var(--paper);border-radius:4px;height:22px;overflow:hidden}.bb i{display:flex;align-items:center;justify-content:flex-end;height:100%;width:0;border-radius:4px;transition:width 1.2s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.in .bb i{width:var(--w)}.bb span{font:600 11px var(--mono);color:#fff;padding:0 8px}.rev{background:#22365a}.ebt{background:var(--cu)}
+.lg{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted)}.lg i{width:12px;height:12px;border-radius:3px;display:inline-block;margin-left:10px}.lg i:first-child{margin-left:0}
+.cl{fill:none;stroke:var(--cu);stroke-width:2;stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset 1.6s ease}.in .cl{stroke-dashoffset:0}
+.cd{fill:var(--cu);opacity:0;transition:opacity .5s}.in .cd{opacity:1}.cd.h{fill:#fff;stroke:var(--cu);stroke-width:2}
+.tlr{display:flex;gap:4px;overflow-x:auto;padding:10px 2px 14px;position:relative;scrollbar-width:thin}.tlr::before{content:"";position:absolute;left:0;right:0;top:20px;height:2px;background:var(--line)}
+.tlr button{all:unset;cursor:pointer;flex:1 0 74px;text-align:center;position:relative;font-family:var(--mono);font-size:12px;color:var(--muted);padding-top:2px}
+.tlr button i{display:block;width:14px;height:14px;border-radius:50%;background:var(--card);border:2px solid var(--sand);margin:6px auto 8px;transition:transform .3s,background .3s,border-color .3s;position:relative}
+.tlr button:hover i{transform:scale(1.25)}.tlr button.on i{background:var(--cu);border-color:var(--cu);transform:scale(1.35);box-shadow:0 0 0 6px rgba(180,87,43,.18)}.tlr button.on{color:var(--ink);font-weight:700}.tlr button:focus-visible{outline:2px solid var(--cu);outline-offset:2px}
+.tlc{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px 22px;min-height:130px}.tlc.sw{animation:swp .45s cubic-bezier(.2,.7,.2,1)}@keyframes swp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.tlc small{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--cu)}.tlc h4{font-family:var(--display);font-weight:500;font-size:1.45rem;margin:4px 0 8px;text-transform:none;letter-spacing:0;color:var(--ink)}.tlc p{margin:0 0 10px;max-width:70ch;font-size:15px}.tlc u{text-decoration:none;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.rt svg{display:block;width:100%;height:auto;background:linear-gradient(180deg,var(--paper),var(--paper2));border:1px solid var(--line);border-radius:12px}
+.r1,.r2{fill:none;stroke-width:3;stroke-linecap:round;stroke-dasharray:8 8;animation:dash 1.6s linear infinite}.r1{stroke:var(--cu)}.r2{stroke:var(--green)}@keyframes dash{to{stroke-dashoffset:-32}}
+.nd{cursor:pointer;outline:none}.nd circle{fill:#fff;stroke:var(--ink);stroke-width:2.5;transition:r .25s,fill .25s}.nd:hover circle,.nd.on circle{fill:var(--cu);stroke:var(--cu);r:11}.nd text{font:11px var(--mono);fill:var(--ink)}.rl{font:10px var(--mono);fill:var(--muted)}.tk{fill:var(--gold);pointer-events:none}.tk.t2{fill:#fff;stroke:var(--green);stroke-width:2}
+.rn{margin-top:12px;font-size:15px;min-height:46px;border-left:3px solid var(--gold);padding-left:12px}
+.loc{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin-top:18px;font-size:14px}.loc .bar{height:10px;border-radius:99px;background:var(--paper2);overflow:hidden}.loc .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cu),var(--gold));border-radius:99px;transition:width 1.3s cubic-bezier(.2,.7,.2,1)}.in .loc .bar i{width:var(--w)}
+.ob{display:flex;height:42px;border-radius:10px;overflow:hidden;margin:4px 0 18px}.ob i{width:0;background:var(--c);display:flex;align-items:center;justify-content:center;transition:width 1.3s cubic-bezier(.2,.7,.2,1),filter .25s}.in .ob i{width:var(--w)}.ob i:hover{filter:brightness(1.15)}.ob span{font:600 11.5px var(--mono);color:#fff;white-space:nowrap;overflow:hidden}
+.fx{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px 22px}.fx div{border-top:1px solid var(--line);padding-top:10px}.fx small{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--cu)}.fx p{margin:4px 0 0;font-size:14.5px}
+.lbsl{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}.lbsl a{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 16px;transition:transform .25s,border-color .25s,background .25s}
+.lbsl a:hover{transform:translateX(4px);border-color:var(--cu);background:#fff}.lbsl b{font-weight:500;font-size:15px}.lbsl span{grid-column:1;font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.06em}.lbsl i{grid-row:1/span 2;grid-column:2;font-style:normal;color:var(--cu);transition:transform .25s}.lbsl a:hover i{transform:translate(2px,-2px)}
+/* animaciones sutiles generales */
+.b{transition:transform .25s,background .25s,color .25s,border-color .25s}.b:hover{transform:translateY(-2px)}
+.nav a,header a{background-image:linear-gradient(var(--cu),var(--cu));background-repeat:no-repeat;background-position:0 100%;background-size:0 1.5px;transition:background-size .35s,color .25s}.nav a:hover,header nav a:hover{background-size:100% 1.5px}
+.gal .ph,.bmv.ph{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .4s}.gal .ph:hover{transform:translateY(-3px)}
+.eyebrow::before{transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.sh.rv.pre .eyebrow::before{width:0}
+@media(prefers-reduced-motion:reduce){.card3,.lbk{opacity:1;transform:none;transition:none}.br{animation:none;transform:none}.bb i,.ob i{width:var(--w);transition:none}.loc .bar i{width:var(--w);transition:none}.cl{stroke-dashoffset:0;transition:none}.cd{opacity:1}.r1,.r2{animation:none}}
+</style>
 <dialog id="dlg" aria-label="Detalle"><div class="dbox"><button class="dx" type="button" aria-label="Cerrar" id="dclose">×</button><div id="dc"></div></div></dialog>
 <dialog id="lb" aria-label="Imagen ampliada"><button id="lbx" type="button" aria-label="Cerrar">×</button><div class="lbw"><img alt=""></div></dialog>
 <div id="tip" role="tooltip"></div>
@@ -402,7 +457,7 @@ svg text{font-family:var(--mono)}
 </div></section>
 
 <section class="s" id="bambas"><div class="wrap">
-<div class="sh rv"><div class="eyebrow" data-i="bm_e">Caso de estudio · Apurímac</div><h2 data-i="bm_h" data-h>Las Bambas, el <em>cobre</em> que conozco de cerca.</h2><p data-i="bm_p">Una mina de cobre a tajo abierto en mi región. Es el tipo de proyecto sobre el que quiero trabajar: cómo se valora, se financia y se gestiona.</p></div>
+<div class="sh rv"><div class="eyebrow" data-i="bm_e">Caso de estudio · Apurímac</div><h2 data-i="bm_h" data-h>Las Bambas, el <em>cobre</em> que conozco de cerca.</h2><p data-i="bm_p">Una mina de cobre a tajo abierto en mi región. Reúno aquí cifras públicas de producción, finanzas, empleo y logística, cada una con su fuente, para entender cómo se valora, se financia y se gestiona.</p></div>
 <div class="bm rv">
 <figure class="bmv ph" data-zoom="img/bambas-aerea.jpg"><img src="img/bambas-aerea.jpg" alt="Vista aérea de la planta y el entorno de Las Bambas, Apurímac" loading="lazy"><div class="bmc"><span class="chip3"><img src="img/mmg-las-bambas.jpg" alt="MMG Las Bambas"></span></div></figure>
 <div class="gal">
@@ -417,8 +472,8 @@ svg text{font-family:var(--mono)}
 <div class="bf"><small data-i="bm_l4">Mi vínculo</small><span data-i="bm_v4">Natural de la zona. Trabajé en la Municipalidad Distrital de Challhuahuacho, haciendo seguimiento de inversión pública.</span></div>
 <div class="bq"><small data-i="bm_l5">Qué miro en un proyecto como este</small>
 <div class="bt"><a href="#ejercicio"><b>Cu</b><span data-i="bm_t1">Precio del cobre</span></a><a href="#ejercicio"><b>%</b><span data-i="bm_t2">Ley de cabeza</span></a><a href="#ejercicio"><b>$</b><span data-i="bm_t3">OPEX y CAPEX</span></a><a href="#ejercicio"><b>↗</b><span data-i="bm_t4">Recuperación</span></a></div></div>
-<p class="bn" data-i="bm_n">Información general y pública sobre la zona. Mi ejercicio de modelo (más arriba) es ilustrativo y no usa datos de la mina.</p>
-</div></div></div></section>
+<p class="bn" data-i="bm_n">Información pública, con la fuente de cada cifra en la sección de abajo. Mi ejercicio de modelo (más arriba) es un ejemplo metodológico y no usa datos de la mina.</p>
+</div></div><div class="lbd" id="lbd"></div></div></section>
 <style>
 .bm{display:grid;grid-template-columns:1fr;gap:22px}
 .bmv{position:relative;border-radius:14px;overflow:hidden;background:var(--navy);aspect-ratio:2.05/1;box-shadow:0 30px 60px -34px rgba(13,25,43,.7)}
@@ -537,8 +592,8 @@ footer{padding:30px 0 50px;font-family:var(--mono);font-size:12px;color:var(--mu
 <script src="data.js"></script>
 <script>
 (function(){
-var M=window.MODEL,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,lang='es';
-var EN={m_il:"Illustrative sketch, not to scale",m_l1:"Hot spots",m_l2:"Stations",m_l3:"Contours",m_l4:"Fire risk",m_r0:"Low",m_r1:"Medium",m_r2:"High",m_s1:"Open data",m_s2:"AI model",m_s3:"SMS alert",m_s4:"Families",z_x:"Cumulative % of households",z_y:"Cumulative % of income",z_a:"Line of equality",z_b:"Today",z_c:"With training and first jobs (hypothesis)",z_il:"Illustrative sketch",z_t:"Income by quintile",z_t2:"share, %",z_q:"Q1: lowest incomes",g_m1:"Month 1",g_m2:"Month 2",g_m3:"Month 3",g_r1:"Baseline",g_r2:"Orientation and support",g_r3:"Transport",g_r4:"Weekly follow-up",g_r5:"Monthly summary",g_r6:"Final evaluation",g_wk:"weeks 1 to 12",g_t:"Pilot design targets",g_k1:"Families guided",g_v1:"up to 30",g_k2:"Appointment attendance",g_v2:"≥ 70 %",g_k3:"Understanding of steps",g_v3:"≥ 80 %",b_t:"70 sessions × 3 h",b_s:"Each block is a session; each stripe, one hour",b_h:"sess. · cum. h",b_n:"Economics and econometrics for PRONABEC scholars",f_x:"Trading days",f_y:"Index, base 100 (log scale)",f_h:"Final value",f_il:"Illustrative simulation, 420 paths",f_l1:"5–95 %",f_l2:"25–75 %",f_l3:"Median",f_l4:"One path",bm_il:"Illustration of an open pit",n_bam:"Las Bambas",bm_e:"Case study · Apurímac",bm_h:"Las Bambas, the <em>copper</em> I know up close.",bm_p:"An open-pit copper mine in my region. It is the kind of project I want to work on: how it is valued, financed and managed.",bm_c1:"Open pit",bm_l1:"Location",bm_v1:"Apurímac · Cotabambas province · Challhuahuacho district",bm_l2:"Mineral",bm_v2:"Copper",bm_l3:"Operator",bm_l4:"My link",bm_v4:"From the area. I worked at the Challhuahuacho District Municipality, monitoring public investment.",bm_l5:"What I look at in a project like this",bm_t1:"Copper price",bm_t2:"Head grade",bm_t3:"OPEX and CAPEX",bm_t4:"Recovery",bm_n:"General, public information about the area. My model exercise (above) is illustrative and does not use mine data.",k_eq:"teams",k_seed:"seed capital",k_pa:"countries",k_ed:"edition",k_hor:"horizon",k_mes:"months",k_fam:"families",k_idi:"languages",k_ses:"sessions",k_hrs:"hours",k_est:"students",x5:'Location',x5v:'Lima, Peru',f_h:'Send a message',f_s:'For questions, introductions or professional conversation.',f_n:'Name',f_e:'Email',f_o:'Company or organization (optional)',f_m:'Message',f_mp:'How can I help?',f_b:'Send message',pj_eye:'Projects and recognition',pj_h2:'What I am <em>building</em> and competing in.',pj_p:'Tap a card to see what each project is about.',pj_fin:'Finalist · 2026',d2a_t:'Data2AIChallenge 2.0, Open Data Charter',d2a_s:'Early warning for forest fires caused by agricultural burning, with open data and AI, with a proposed pilot in Curahuasi (Apurímac).',pj_more:'See details',pj_more2:'See details',pj_more3:'See details',pj_more4:'See details',pj_more5:'See details',d2a_k1:'Organizer',d2a_k2:'Funding',d2a_k3:'Status',d2a_k3v:'Finalist · selection pending',cies_tg:'Finalist · 2026',cies_t:'VII National Essay Competition CIES',cies_s:'“What does Peru need to achieve shared prosperity by 2031?” My essay: youth job training and a pilot.',asp_t:'Puente Salud Grau',asp_s:'Three-month pilot to support up to 30 rural families in Progreso (Grau) in accessing medical consultations, with guidance in Spanish and Quechua.',men_tg:'Volunteering · 2025',men_t:'PRONABEC scholar mentoring',men_s:'70 sessions and 210 hours of mentoring in economics and econometrics.',blo_s:'International trading competition with UPC’s team The Stochastics Fantastics.',brand_sub:'Finance · Mining · Data',l1e:'Corporate and project finance (Equilibrium)',l2c:'Monte Carlo simulation and scenario analysis',l2d:'Python, R, Stata and MATLAB',l2e:'Sensitivity and risk in project projections',l3b:'Execution by funding source with SIAF-SP: PIA, PIM and spending',l3c:'Budget deviation control with dashboards',l3d:'Public investment monitoring in education, health and infrastructure',l3e:'Matching requirements against the budget programming',n_perfil:'Profile',n_lineas:'Focus areas',n_proy:'Projects',n_ej:'Model',n_enf:'Approach',n_cont:'Contact',n_cv:'CV',
+var M=window.MODEL,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,lang='es';window.lang='es';
+var EN={m_il:"Illustrative sketch, not to scale",m_l1:"Hot spots",m_l2:"Stations",m_l3:"Contours",m_l4:"Fire risk",m_r0:"Low",m_r1:"Medium",m_r2:"High",m_s1:"Open data",m_s2:"AI model",m_s3:"SMS alert",m_s4:"Families",z_x:"Cumulative % of households",z_y:"Cumulative % of income",z_a:"Line of equality",z_b:"Today",z_c:"With training and first jobs (hypothesis)",z_il:"Illustrative sketch",z_t:"Income by quintile",z_t2:"share, %",z_q:"Q1: lowest incomes",g_m1:"Month 1",g_m2:"Month 2",g_m3:"Month 3",g_r1:"Baseline",g_r2:"Orientation and support",g_r3:"Transport",g_r4:"Weekly follow-up",g_r5:"Monthly summary",g_r6:"Final evaluation",g_wk:"weeks 1 to 12",g_t:"Pilot design targets",g_k1:"Families guided",g_v1:"up to 30",g_k2:"Appointment attendance",g_v2:"≥ 70 %",g_k3:"Understanding of steps",g_v3:"≥ 80 %",b_t:"70 sessions × 3 h",b_s:"Each block is a session; each stripe, one hour",b_h:"sess. · cum. h",b_n:"Economics and econometrics for PRONABEC scholars",f_x:"Trading days",f_y:"Index, base 100 (log scale)",f_h:"Final value",f_il:"Illustrative simulation, 420 paths",f_l1:"5–95 %",f_l2:"25–75 %",f_l3:"Median",f_l4:"One path",bm_il:"Illustration of an open pit",n_bam:"Las Bambas",bm_e:"Case study · Apurímac",bm_h:"Las Bambas, the <em>copper</em> I know up close.",bm_p:"An open-pit copper mine in my region. I gather here public figures on output, finance, jobs and logistics, each with its source, to understand how it is valued, financed and managed.",bm_c1:"Open pit",bm_l1:"Location",bm_v1:"Apurímac · Cotabambas province · Challhuahuacho district",bm_l2:"Mineral",bm_v2:"Copper",bm_l3:"Operator",bm_l4:"My link",bm_v4:"From the area. I worked at the Challhuahuacho District Municipality, monitoring public investment.",bm_l5:"What I look at in a project like this",bm_t1:"Copper price",bm_t2:"Head grade",bm_t3:"OPEX and CAPEX",bm_t4:"Recovery",bm_n:"Public information, with the source of each figure in the section below. My model exercise (above) is a methodological example and does not use mine data.",k_eq:"teams",k_seed:"seed capital",k_pa:"countries",k_ed:"edition",k_hor:"horizon",k_mes:"months",k_fam:"families",k_idi:"languages",k_ses:"sessions",k_hrs:"hours",k_est:"students",x5:'Location',x5v:'Lima, Peru',f_h:'Send a message',f_s:'For questions, introductions or professional conversation.',f_n:'Name',f_e:'Email',f_o:'Company or organization (optional)',f_m:'Message',f_mp:'How can I help?',f_b:'Send message',pj_eye:'Projects and recognition',pj_h2:'What I am <em>building</em> and competing in.',pj_p:'Tap a card to see what each project is about.',pj_fin:'Finalist · 2026',d2a_t:'Data2AIChallenge 2.0, Open Data Charter',d2a_s:'Early warning for forest fires caused by agricultural burning, with open data and AI, with a proposed pilot in Curahuasi (Apurímac).',pj_more:'See details',pj_more2:'See details',pj_more3:'See details',pj_more4:'See details',pj_more5:'See details',d2a_k1:'Organizer',d2a_k2:'Funding',d2a_k3:'Status',d2a_k3v:'Finalist · selection pending',cies_tg:'Finalist · 2026',cies_t:'VII National Essay Competition CIES',cies_s:'“What does Peru need to achieve shared prosperity by 2031?” My essay: youth job training and a pilot.',asp_t:'Puente Salud Grau',asp_s:'Three-month pilot to support up to 30 rural families in Progreso (Grau) in accessing medical consultations, with guidance in Spanish and Quechua.',men_tg:'Volunteering · 2025',men_t:'PRONABEC scholar mentoring',men_s:'70 sessions and 210 hours of mentoring in economics and econometrics.',blo_s:'International trading competition with UPC’s team The Stochastics Fantastics.',brand_sub:'Finance · Mining · Data',l1e:'Corporate and project finance (Equilibrium)',l2c:'Monte Carlo simulation and scenario analysis',l2d:'Python, R, Stata and MATLAB',l2e:'Sensitivity and risk in project projections',l3b:'Execution by funding source with SIAF-SP: PIA, PIM and spending',l3c:'Budget deviation control with dashboards',l3d:'Public investment monitoring in education, health and infrastructure',l3e:'Matching requirements against the budget programming',n_perfil:'Profile',n_lineas:'Focus areas',n_proy:'Projects',n_ej:'Model',n_enf:'Approach',n_cont:'Contact',n_cv:'CV',
 h_eye:'Mining finance · Financial planning · Research',
 h_h1:'From data to <em>cash flow</em>: finance for <em>mining</em> investment decisions.',
 h_sub:'Economist (UPC, <b>top fifth of class</b>, former Beca 18 scholar) with experience in planning and budgeting, project finance and public investment. I am building my expertise in valuation and mining finance from <b>Apurímac</b>, Peru’s copper region.',
@@ -578,10 +633,10 @@ x_btn:'Write an email',x1:'Email',x4:'Résumé',x4v:'Download CV (PDF, Spanish)'
 var es={};
 var nodes=[].slice.call(document.querySelectorAll('[data-i]'));
 nodes.forEach(function(n){es[n.dataset.i]=n.innerHTML});
-function setLang(l){lang=l;document.documentElement.lang=l;
+function setLang(l){lang=l;window.lang=l;document.documentElement.lang=l;
 nodes.forEach(function(n){var k=n.dataset.i;var v=l==='en'?EN[k]:es[k];if(v!=null)n.innerHTML=v});
 [].forEach.call(document.querySelectorAll('.lang button'),function(b){b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false')});
-var ta=document.querySelector('[data-iph]');if(ta)ta.placeholder=l==='en'?EN.f_mp:'¿En qué te puedo ayudar?';charts();if(typeof cur!=='undefined'&&cur&&dlg.open)openP(cur);try{localStorage.setItem('lang',l)}catch(e){}}
+var ta=document.querySelector('[data-iph]');if(ta)ta.placeholder=l==='en'?EN.f_mp:'¿En qué te puedo ayudar?';charts();if(typeof cur!=='undefined'&&cur&&dlg.open)openP(cur);try{localStorage.setItem('lang',l)}catch(e){}if(window.lbRender)window.lbRender()}
 [].forEach.call(document.querySelectorAll('.lang button'),function(b){b.addEventListener('click',function(){setLang(b.dataset.lang)})});
 
 var C={neg:'#b4572b',pos:'#2e5d47',gold:'#c28a2c',ink:'#101b30',mut:'#5b6578',line:'#d8d0bd'};
@@ -827,6 +882,148 @@ function cnt(root){[].forEach.call(root.querySelectorAll('[data-n]'),function(b)
 function st(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1300);b.textContent=fm(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(st)}requestAnimationFrame(st)})}
 if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});return}
 var o=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('on');cnt(en.target);o.unobserve(en.target)}})},{threshold:.25});els.forEach(function(e){o.observe(e)})})();
+})();
+</script>
+<script src="lb-data.js"></script>
+<script>/* Las Bambas · dossier interactivo (datos en lb-data.js, generados desde proyectos/las-bambas/datos) */
+(function(){
+var root=document.getElementById('lbd');if(!root||!window.LB)return;
+var D=window.LB,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+var sel={y:2025,metal:'cobre',qy:2024,ev:0,src:'boletin'};
+function L(){return window.lang==='en'?'en':'es'}
+function t(a,b){return L()==='en'?b:a}
+function n(v,d){return v==null?'—':Number(v).toLocaleString(L()==='en'?'en-US':'es-PE',{maximumFractionDigits:d==null?0:d,minimumFractionDigits:d||0})}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function A(y){return D.anual.filter(function(r){return r.anio===y})[0]}
+function opv(k){return D.op[k]?D.op[k].v:null}
+/* contadores */
+function count(el){var to=+el.dataset.to,dec=+(el.dataset.dec||0),pre=el.dataset.pre||'',suf=el.dataset.suf||'';
+function fm(v){return pre+n(v,dec)+suf}if(reduce){el.textContent=fm(to);return}
+var t0=null;function st(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/1400);el.textContent=fm(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(st)}requestAnimationFrame(st)}
+/* SVG de barras */
+function bars(items,o){o=o||{};var W=640,H=o.h||280,pl=46,pr=14,pt=22,pb=34,iw=W-pl-pr,ih=H-pt-pb,max=o.max||Math.max.apply(null,items.map(function(i){return i.v||0}).concat([o.guide||0]));
+var step=o.step||nice(max,4);max=Math.ceil(max/step)*step;var bw=iw/items.length,s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(o.aria||'')+'">';
+for(var g=0;g<=max;g+=step){var y=pt+ih-ih*g/max;s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y+'" y2="'+y+'" class="gl"/><text x="'+(pl-6)+'" y="'+(y+3.5)+'" text-anchor="end" class="ax">'+(o.axf?o.axf(g):(o.fmt?o.fmt(g):n(g/1000)+'k'))+'</text>'}
+items.forEach(function(it,i){var x=pl+i*bw+bw*.16,w=bw*.68,h=it.v==null?0:ih*it.v/max,y=pt+ih-h,cls='br'+(it.on?' on':'')+(it.dash?' dash':'');
+if(it.v!=null)s+='<rect class="'+cls+'" data-k="'+it.k+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="2" style="transform-origin:'+(x+w/2)+'px '+(pt+ih)+'px;animation-delay:'+(i*.05)+'s" tabindex="0" role="button" aria-label="'+esc(it.label+': '+(o.fmt?o.fmt(it.v):n(it.v)))+'"/>';
+else s+='<text x="'+(x+w/2)+'" y="'+(pt+ih-6)+'" text-anchor="middle" class="ax">s/d</text>';
+s+='<text x="'+(x+w/2)+'" y="'+(H-pb+15)+'" text-anchor="middle" class="'+(it.on?'ax sel':'ax')+'">'+esc(it.label)+'</text>';
+if(o.vals&&it.v!=null)s+='<text x="'+(x+w/2)+'" y="'+(y-5)+'" text-anchor="middle" class="vl">'+esc(o.fmt?o.fmt(it.v):n(it.v/1000)+'k')+'</text>'});
+return s+'</svg>'}
+function nice(max,k){var r=max/k,p=Math.pow(10,Math.floor(Math.log10(r))),f=r/p;return(f<=1?1:f<=2?2:f<=5?5:10)*p}
+
+function render(){
+var an=D.anual,cu=A(2025);
+var kp=[[cu.cobre,0,'','',t('Cobre en concentrado, 2025','Copper in concentrate, 2025'),' t'],[opv('Mineral extraído 2025')/1e6,1,'','',t('Mineral extraído en 2025 (récord)','Ore mined in 2025 (record)'),' Mt'],
+[D.fin.filter(function(r){return r.anio===2025})[0].ingresos,0,'US$ ','',t('Ingresos 2025','Revenue 2025'),' M'],[64,0,'','',t('Margen EBITDA 2025','EBITDA margin 2025'),' %'],
+[400000,0,'≈ ','',t('Guía de cobre para 2026','Copper guidance for 2026'),' t'],[5791,0,'','',t('Empleos directos e indirectos (2019)','Direct and indirect jobs (2019)'),'']];
+var h='<div class="lbk">'+kp.map(function(k,i){return'<div class="kc" style="--d:'+i*.07+'s"><b data-to="'+k[0]+'" data-dec="'+k[1]+'" data-pre="'+k[2]+'" data-suf="'+k[5]+'">0</b><small>'+k[4]+'</small></div>'}).join('')+'</div>';
+
+/* producción anual */
+h+='<div class="lbc card3" id="lbProd"><div class="lbh"><div><h3>'+t('Producción anual de la mina','Annual mine output')+'</h3><p>'+t('Toca una barra para ver el detalle de ese año.','Tap a bar to see that year’s detail.')+'</p></div><div class="seg" role="tablist"><button data-metal="cobre" class="'+(sel.metal==='cobre'?'on':'')+'">'+t('Cobre','Copper')+'</button><button data-metal="moly" class="'+(sel.metal==='moly'?'on':'')+'">'+t('Molibdeno','Molybdenum')+'</button></div></div><div class="lbg"><div class="ch" id="lbBars"></div><div class="pn" id="lbPanel" aria-live="polite"></div></div><p class="src">'+t('Cobre y molibdeno contenidos en concentrado, toneladas. Fuente: informes de MMG (ver «Fuentes»). s/d: sin dato en las fuentes revisadas.','Contained copper and molybdenum in concentrate, tonnes. Source: MMG reports (see “Sources”). n/a: not in the sources reviewed.')+'</p></div>';
+
+/* trimestral */
+h+='<div class="lbc card3" id="lbQ"><div class="lbh"><div><h3>'+t('Trimestre a trimestre','Quarter by quarter')+'</h3><p>'+t('Los bloqueos y las nuevas fases del tajo se ven en los trimestres.','Blockades and new pit phases show up in the quarters.')+'</p></div><div class="seg" id="lbQy"></div></div><div class="ch" id="lbQb"></div><p class="src" id="lbQn"></p></div>';
+
+/* finanzas */
+h+='<div class="lbc card3" id="lbF"><div class="lbh"><div><h3>'+t('Ingresos, EBITDA y costo','Revenue, EBITDA and cost')+'</h3><p>'+t('Años con cifra publicada en los informes revisados.','Years with figures published in the reports reviewed.')+'</p></div></div><div class="lbg2"><div id="lbFin"></div><div id="lbC1"></div></div><p class="src">'+t('Ingresos y EBITDA en millones de US$; costo C1 en US$ por libra de cobre. ene–sep 2026: no auditado.','Revenue and EBITDA in US$ million; C1 cost in US$ per pound of copper. Jan–Sep 2026: unaudited.')+'</p></div>';
+
+/* línea de tiempo */
+h+='<div class="lbc card3" id="lbT"><div class="lbh"><div><h3>'+t('Hitos de la operación','Operating milestones')+'</h3><p>'+t('Cada hito con su cifra y su fuente.','Each milestone with its figure and source.')+'</p></div></div><div class="tlr" id="lbTl"></div><div class="tlc" id="lbTc" aria-live="polite"></div></div>';
+
+/* corredor */
+h+='<div class="lbc card3" id="lbR"><div class="lbh"><div><h3>'+t('Del tajo al puerto','From the pit to the port')+'</h3><p>'+t('El concentrado viaja por carretera y luego por tren.','The concentrate travels by road, then by rail.')+'</p></div></div>'+route()+'</div>';
+
+/* comunidad */
+var e19=D.emp.filter(function(r){return r.anio===2019});
+function emv(k,a){return D.emp.filter(function(r){return r.k===k&&r.anio===a})[0]}
+h+='<div class="lbc card3" id="lbE"><div class="lbh"><div><h3>'+t('Empleo y comunidad','Jobs and community')+'</h3><p>'+t('Cifras del Informe de Sostenibilidad de Las Bambas 2019 (último que revisé en detalle).','Figures from the Las Bambas 2019 Sustainability Report (the latest I reviewed in detail).')+'</p></div></div><div class="lbk sm">'+
+[[emv("Empleos directos e indirectos",2019).v,0,'',t('empleos directos e indirectos','direct and indirect jobs')],[emv('Empleados locales',2019).v,0,'',t('empleados locales','local employees')],[emv('Mujeres entre los empleados locales',2019).v,0,'',t('mujeres entre los locales','women among locals')],[16.0,1,'US$ ',t('M de inversión social, 2019','M social investment, 2019')],[emv('Familias del programa de cultivos andinos',2019).v,0,'+',t('familias en cultivos andinos','families in Andean crops')],[emv('Participantes del programa de becas',2019).v,0,'',t('participantes en becas','scholarship participants')]].map(function(k,i){return'<div class="kc" style="--d:'+i*.06+'s"><b data-to="'+k[0]+'" data-dec="'+k[1]+'" data-pre="'+k[2]+'">0</b><small>'+k[3]+'</small></div>'}).join('')+'</div>'+
+'<div class="loc"><span>'+t('Participación local en la plantilla','Local share of the workforce')+'</span><div class="bar"><i style="--w:24%"></i></div><b>24 %</b></div><p class="src">'+t('Inversión social 2019: US$ 16.05 M, frente a US$ 15.34 M en 2018. Para 2020, Andina recoge unos 6,369 empleos directos e indirectos, con 25 % de Apurímac.','Social investment 2019: US$ 16.05 M, vs US$ 15.34 M in 2018. For 2020, Andina reports about 6,369 direct and indirect jobs, 25% from Apurímac.')+'</p></div>';
+
+/* ficha + propiedad */
+h+='<div class="lbc card3" id="lbO"><div class="lbh"><div><h3>'+t('Ficha de la mina','Mine fact sheet')+'</h3></div></div><div class="own"><div class="ob" role="img" aria-label="'+t('Propiedad','Ownership')+'"><i style="--w:62.5%;--c:#b4572b" title="MMG 62.5 %"><span>MMG 62.5 %</span></i><i style="--w:22.5%;--c:#22365a" title="CNIC 22.5 %"><span>CNIC 22.5 %</span></i><i style="--w:15%;--c:#c28a2c" title="CITIC Metal 15 %"><span>CITIC 15 %</span></i></div></div><div class="fx">'+
+[[t('Ubicación','Location'),t('Apurímac: Challhuahuacho, Tambobamba y Coyllurqui (Cotabambas) y Progreso (Grau). A 3,800–4,600 m s. n. m., unos 75 km al suroeste de Cusco.','Apurímac: Challhuahuacho, Tambobamba and Coyllurqui (Cotabambas) and Progreso (Grau). At 3,800–4,600 m a.s.l., about 75 km southwest of Cusco.')],
+[t('Método','Method'),t('Tajo abierto con tres depósitos: Ferrobamba, Chalcobamba (en minado desde 2024) y Sulfobamba (futuro).','Open pit with three deposits: Ferrobamba, Chalcobamba (mined since 2024) and Sulfobamba (future).')],
+[t('Planta','Plant'),t('Concentradora de 145,000 t por día de capacidad instalada (Andina, 2022).','Concentrator with 145,000 t per day installed capacity (Andina, 2022).')],
+[t('Reservas','Reserves'),t('6.882 Mt de cobre en reservas y 10.649 Mt en recursos, al 30 de junio de 2018 (100 %). MMG hablaba de más de 20 años de vida con esas reservas.','6.882 Mt of copper in reserves and 10.649 Mt in resources, at 30 June 2018 (100% basis). MMG cited 20+ years of mine life on those reserves.')],
+[t('Operador','Operator'),t('MMG Limited (62.5 %), con CNIC (22.5 %) y CITIC Metal (15 %).','MMG Limited (62.5%), with CNIC (22.5%) and CITIC Metal (15%).')],
+[t('Inversión','Investment'),t('Unos US$ 10,000 millones invertidos para poner en marcha la mina (Andina, 2022).','About US$ 10,000 million invested to start the mine (Andina, 2022).')]].map(function(r){return'<div><small>'+r[0]+'</small><p>'+r[1]+'</p></div>'}).join('')+'</div></div>';
+
+/* fuentes */
+h+='<div class="lbc card3" id="lbS"><div class="lbh"><div><h3>'+t('Boletines, informes y noticias','Bulletins, reports and news')+'</h3><p>'+t('Enlaces a las fuentes de cada cifra de esta sección.','Links to the source of every figure in this section.')+'</p></div><div class="seg" id="lbSg"></div></div><ul class="lbsl" id="lbSl"></ul><div class="cdl"><b>'+t('Datos','Data')+'</b><span>'+t('Los CSV con cada cifra y su fuente, y los scripts de los gráficos, están en GitHub.','The CSVs with every figure and its source, and the chart scripts, are on GitHub.')+'</span><a class="b" href="https://github.com/EDWARD465454/portafolio/tree/main/proyectos/las-bambas" target="_blank" rel="noopener">GitHub ↗</a></div></div>';
+root.innerHTML=h;
+draw();
+}
+function route(){var tr=t('camión · más de 460 km','truck · 460+ km'),rl=t('ferrocarril','rail');
+return'<div class="rt"><svg viewBox="0 0 640 170" role="img" aria-label="'+t('Ruta del concentrado: mina, Pillones, Matarani','Concentrate route: mine, Pillones, Matarani')+'"><path id="rp1" d="M60 110 C 150 40, 250 140, 330 80" class="r1"/><path id="rp2" d="M330 80 C 420 30, 500 120, 580 70" class="r2"/>'+
+'<g class="nd" data-i="0" tabindex="0"><circle cx="60" cy="110" r="9"/><text x="60" y="140" text-anchor="middle">'+t('Mina','Mine')+'</text></g><g class="nd" data-i="1" tabindex="0"><circle cx="330" cy="80" r="9"/><text x="330" y="110" text-anchor="middle">Pillones</text></g><g class="nd" data-i="2" tabindex="0"><circle cx="580" cy="70" r="9"/><text x="580" y="100" text-anchor="middle">Matarani</text></g>'+
+'<text x="190" y="42" text-anchor="middle" class="rl">'+tr+'</text><text x="455" y="28" text-anchor="middle" class="rl">'+rl+'</text><circle r="4.5" class="tk"><animateMotion dur="5s" repeatCount="indefinite" path="M60 110 C 150 40, 250 140, 330 80"/></circle><circle r="4.5" class="tk t2"><animateMotion dur="4s" repeatCount="indefinite" path="M330 80 C 420 30, 500 120, 580 70"/></circle></svg><div class="rn" id="lbRn" aria-live="polite"></div></div><div class="lbk sm">'+
+[[3,t('regiones','regions')],[4,t('provincias','provinces')],[14,t('distritos','districts')],[49,t('comunidades por donde pasa','communities along the road')],[60,t('km de vía pública con micropavimento','km of public road micro-paved')]].map(function(k,i){return'<div class="kc" style="--d:'+i*.06+'s"><b data-to="'+k[0]+'">0</b><small>'+k[1]+'</small></div>'}).join('')+'</div><p class="src">'+t('Fuente: Informe de Sostenibilidad Las Bambas 2019. El esquema no está a escala.','Source: Las Bambas 2019 Sustainability Report. The diagram is not to scale.')+'</p>'}
+var RN=[function(){return t('Mina: tajo abierto en Cotabambas y Grau, entre 3,800 y 4,600 m de altitud.','Mine: open pit in Cotabambas and Grau, between 3,800 and 4,600 m altitude.')},function(){return t('Pillones (Arequipa): estación de transferencia. El tramo por carretera supera los 460 km y cruza 3 regiones, 4 provincias, 14 distritos y 49 comunidades.','Pillones (Arequipa): transfer station. The road leg exceeds 460 km and crosses 3 regions, 4 provinces, 14 districts and 49 communities.')},function(){return t('Matarani: desde Pillones el concentrado sigue por ferrocarril hasta el puerto de Matarani.','Matarani: from Pillones the concentrate continues by rail to the port of Matarani.')}];
+
+function draw(){
+/* barras anuales */
+var items,fm;
+if(sel.metal==='cobre'){items=D.anual.map(function(r){return{k:r.anio,label:String(r.anio),v:r.cobre,on:r.anio===sel.y}});items.push({k:2026,label:'2026',v:400000,dash:true,on:sel.y===2026});fm=null}
+else{items=D.anual.map(function(r){return{k:r.anio,label:String(r.anio),v:r.moly,on:r.anio===sel.y}});fm=null}
+var el=document.getElementById('lbBars');el.innerHTML=bars(items,{aria:t('Producción anual','Annual output'),guide:0,vals:false});
+[].forEach.call(el.querySelectorAll('.br'),function(b){var go=function(){sel.y=+b.dataset.k;draw()};b.addEventListener('click',go);b.addEventListener('mouseenter',function(){if(sel.y!==+b.dataset.k){sel.y=+b.dataset.k;panel();mark()}});b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+panel();
+/* trimestral */
+var ys=[2019,2022,2024,2025,2026],sg=document.getElementById('lbQy');sg.innerHTML=ys.map(function(y){return'<button data-y="'+y+'" class="'+(y===sel.qy?'on':'')+'">'+y+'</button>'}).join('');
+[].forEach.call(sg.querySelectorAll('button'),function(b){b.addEventListener('click',function(){sel.qy=+b.dataset.y;drawQ(sg)})});
+drawQ(sg);
+/* finanzas */
+var f=D.fin.filter(function(r){return r.ingresos!=null}),mx=Math.max.apply(null,f.map(function(r){return r.ingresos}));
+document.getElementById('lbFin').innerHTML='<div class="fb">'+f.map(function(r,i){return'<div class="fr" style="--d:'+i*.12+'s"><b>'+r.anio+'</b><div class="bb"><i class="rev" style="--w:'+(r.ingresos/mx*100)+'%"><span>'+n(r.ingresos)+'</span></i></div><div class="bb"><i class="ebt" style="--w:'+(r.ebitda/mx*100)+'%"><span>'+n(r.ebitda)+'</span></i></div><em>'+t('margen ','margin ')+n(r.ebitda/r.ingresos*100)+' %</em></div>'}).join('')+'<div class="lg"><i class="rev"></i>'+t('Ingresos','Revenue')+'<i class="ebt"></i>EBITDA</div></div>';
+var c=D.fin.filter(function(r){return r.c1!=null}),pts=c.map(function(r){return[String(r.anio),r.c1,false]});pts.push(['2026*',D.op['Costo C1 ene-sep 2026 (no auditado)'].v,true]);
+document.getElementById('lbC1').innerHTML=dots(pts);
+/* hitos */
+var tl=document.getElementById('lbTl');tl.innerHTML=D.hitos.map(function(r,i){return'<button class="'+(i===sel.ev?'on':'')+'" data-i="'+i+'"><i></i><span>'+r.anio+'</span></button>'}).join('');
+[].forEach.call(tl.querySelectorAll('button'),function(b){b.addEventListener('click',function(){sel.ev=+b.dataset.i;ev()})});ev();
+/* ruta */
+[].forEach.call(root.querySelectorAll('.nd'),function(g){var go=function(){document.getElementById('lbRn').innerHTML=RN[+g.dataset.i]();[].forEach.call(root.querySelectorAll('.nd'),function(x){x.classList.toggle('on',x===g)})};g.addEventListener('mouseenter',go);g.addEventListener('focus',go);g.addEventListener('click',go)});
+document.getElementById('lbRn').innerHTML=RN[0]();root.querySelector('.nd').classList.add('on');
+/* fuentes */
+var gs=[['boletin',t('Boletines','Bulletins')],['informe',t('Informes','Reports')],['sostenibilidad',t('Sostenibilidad','Sustainability')],['noticia',t('Noticias','News')],['datos',t('Datos','Data')],['sitio',t('Sitio','Site')]];
+var sgg=document.getElementById('lbSg');sgg.innerHTML=gs.map(function(g){return'<button data-g="'+g[0]+'" class="'+(g[0]===sel.src?'on':'')+'">'+g[1]+'</button>'}).join('');
+function sl(){document.getElementById('lbSl').innerHTML=D.fuentes.filter(function(r){return r.g===sel.src}).map(function(r){return'<li><a href="'+r.url+'" target="_blank" rel="noopener"><b>'+esc(r.t)+'</b><span>'+esc(r.e)+(r.ok?'':' · '+t('lectura sugerida','suggested reading'))+'</span><i>↗</i></a></li>'}).join('')}
+[].forEach.call(sgg.querySelectorAll('button'),function(b){b.addEventListener('click',function(){sel.src=b.dataset.g;[].forEach.call(sgg.querySelectorAll('button'),function(x){x.classList.toggle('on',x===b)});sl()})});sl();
+/* segmento metal */
+[].forEach.call(root.querySelectorAll('[data-metal]'),function(b){b.addEventListener('click',function(){sel.metal=b.dataset.metal;if(!A(sel.y)||A(sel.y)[sel.metal==='moly'?'moly':'cobre']==null)sel.y=2025;render();arm()})});
+arm()}
+function mark(){var el=document.getElementById('lbBars');[].forEach.call(el.querySelectorAll('.br'),function(b){b.classList.toggle('on',+b.dataset.k===sel.y)});[].forEach.call(el.querySelectorAll('text.ax'),function(x){x.classList.toggle('sel',x.textContent===String(sel.y))})}
+function panel(){var r=A(sel.y),p=document.getElementById('lbPanel'),k=sel.metal==='moly'?'moly':'cobre',nm=k==='moly'?t('Molibdeno','Molybdenum'):t('Cobre','Copper');
+if(sel.y===2026){p.innerHTML='<small>2026</small><b>≈ 400,000 t</b><span>'+t('Guía de MMG para el año (rango previo: 380,000–400,000 t).','MMG guidance for the year (earlier range: 380,000–400,000 t).')+'</span><em>'+t('Ene–sep 2026: ','Jan–Sep 2026: ')+n(opv('Cobre acumulado ene-sep 2026'))+' t · '+t('ene–sep 2025: ','Jan–Sep 2025: ')+n(opv('Cobre acumulado ene-sep 2025'))+' t</em><u>MMG · '+t('informe de producción 3T 2026','3Q 2026 production report')+'</u>';mark();return}
+if(!r){return}var prev=A(sel.y-1),d=prev&&prev[k]!=null&&r[k]!=null?(r[k]/prev[k]-1)*100:null,hs=D.hitos.filter(function(h){return h.anio===sel.y});
+p.innerHTML='<small>'+sel.y+' · '+nm+'</small><b>'+n(r[k])+' t</b>'+(d!=null?'<span class="'+(d>=0?'up':'dn')+'">'+(d>=0?'▲ ':'▼ ')+n(Math.abs(d),1)+' % '+t('frente a','vs')+' '+(sel.y-1)+'</span>':'<span>'+t('Sin año anterior comparable.','No comparable prior year.')+'</span>')+(hs.length&&k==='cobre'?'<em>'+hs.map(function(h){return esc(L()==='en'?h.t_en:h.t_es)}).join(' · ')+'</em>':'')+'<u>'+esc(r.fuente)+'</u>';mark()}
+function drawQ(sg){[].forEach.call(sg.querySelectorAll('button'),function(b){b.classList.toggle('on',+b.dataset.y===sel.qy)});
+var rows=D.trim.filter(function(r){return r.anio===sel.qy}),items=[1,2,3,4].map(function(q){var r=rows.filter(function(x){return x.q===q})[0];return{k:q,label:'T'+q+(L()==='en'?'':'')+' '+sel.qy,v:r?r.cobre:null,on:false}});
+if(L()==='en')items.forEach(function(i){i.label=i.label.replace('T','Q')});
+document.getElementById('lbQb').innerHTML=bars(items,{aria:t('Producción trimestral','Quarterly output'),vals:true,fmt:function(v){return v>=1000?n(v/1000,1)+'k':n(v)},axf:function(g){return n(g/1000)+'k'},step:25000,max:120000,h:250});
+var note='';if(sel.qy===2025)note=t('Los dos primeros trimestres de 2025 no figuran por separado en los informes revisados; juntos suman ','The first two quarters of 2025 are not shown separately in the reports reviewed; together they total ')+n(opv('Cobre acumulado ene-sep 2025')-D.trim.filter(function(r){return r.anio===2025&&r.q===3})[0].cobre)+' t.';
+else if(sel.qy===2026)note=t('Cuarto trimestre pendiente de publicación. Acumulado ene–sep: ','Fourth quarter not yet published. Jan–Sep total: ')+n(opv('Cobre acumulado ene-sep 2026'))+' t.';
+else if(sel.qy===2022)note=t('El segundo trimestre de 2022 cayó por un paro de más de 50 días.','The second quarter of 2022 fell because of a shutdown of over 50 days.');
+else if(sel.qy===2019)note=t('En 2019 la logística de salida estuvo restringida más de 100 días.','In 2019 outbound logistics were restricted for over 100 days.');
+else if(sel.qy===2024)note=t('El cuarto trimestre de 2024, con Chalcobamba, fue el mayor desde 2019.','Q4 2024, with Chalcobamba, was the highest since 2019.');
+document.getElementById('lbQn').innerHTML=t('Cobre contenido en concentrado, toneladas. ','Contained copper in concentrate, tonnes. ')+note;arm()}
+function dots(p){var W=320,H=200,pl=34,pr=14,pt=22,pb=30,iw=W-pl-pr,ih=H-pt-pb,mx=1.8,s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+t('Costo C1','C1 cost')+'">',pts=[];
+for(var g=0;g<=1.8;g+=.6){var y=pt+ih-ih*g/mx;s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y+'" y2="'+y+'" class="gl"/><text x="'+(pl-5)+'" y="'+(y+3.5)+'" text-anchor="end" class="ax">'+g.toFixed(1)+'</text>'}
+s+='<text x="'+pl+'" y="12" class="ax">'+t('Costo C1 (US$/lb)','C1 cost (US$/lb)')+'</text>';
+p.forEach(function(r,i){var x=pl+iw*(i+.5)/p.length,y=pt+ih-ih*r[1]/mx;pts.push([x,y,r])});
+var ln=pts.filter(function(q){return!q[2][2]}).map(function(q){return q[0]+','+q[1]}).join(' ');
+s+='<polyline points="'+ln+'" class="cl"/>';
+pts.forEach(function(q,i){s+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="5" class="cd'+(q[2][2]?' h':'')+'" style="animation-delay:'+(.4+i*.1)+'s"><title>'+q[2][0]+': US$ '+q[2][1].toFixed(2)+'/lb</title></circle><text x="'+q[0]+'" y="'+(q[1]-10)+'" text-anchor="middle" class="vl">'+q[2][1].toFixed(2)+'</text><text x="'+q[0]+'" y="'+(H-pb+15)+'" text-anchor="middle" class="ax">'+q[2][0]+'</text>'});
+return s+'</svg>'}
+function ev(){var tl=document.getElementById('lbTl');[].forEach.call(tl.querySelectorAll('button'),function(b){b.classList.toggle('on',+b.dataset.i===sel.ev)});var r=D.hitos[sel.ev],c=document.getElementById('lbTc');
+c.classList.remove('sw');void c.offsetWidth;c.classList.add('sw');c.innerHTML='<small>'+r.anio+'</small><h4>'+esc(L()==='en'?r.t_en:r.t_es)+'</h4><p>'+esc(L()==='en'?r.d_en:r.d_es)+'</p><u>'+esc(r.fuente)+'</u>'}
+/* animación al entrar en pantalla */
+var ob=null;
+function arm(){var cards=root.querySelectorAll('.lbk,.lbc');if(!('IntersectionObserver' in window)||reduce){[].forEach.call(cards,function(c){c.classList.add('in');[].forEach.call(c.querySelectorAll('b[data-to]'),function(b){if(!b.dataset.d){b.dataset.d=1;count(b)}})});return}
+if(ob)ob.disconnect();ob=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;var c=en.target;c.classList.add('in');[].forEach.call(c.querySelectorAll('b[data-to]'),function(b){if(!b.dataset.d){b.dataset.d=1;count(b)}});ob.unobserve(c)})},{threshold:.2});[].forEach.call(cards,function(c){if(!c.classList.contains('in'))ob.observe(c)})}
+window.lbRender=render;
+render();
 })();
 </script>
 </body>
