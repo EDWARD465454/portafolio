@@ -2,6 +2,8 @@
 Ilustran las ideas que se usan para pensar el riesgo; no son resultados del equipo."""
 import numpy as np
 import matplotlib.pyplot as plt
+import os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'comun'))
 from estilo import *
 
 aplicar()

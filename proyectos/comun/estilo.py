@@ -7,7 +7,7 @@ from PIL import Image
 INK, COBRE, VERDE, AZUL = "#101b30", "#b4572b", "#2e5d47", "#22365a"
 ARENA, GRIS, PAPEL, ORO = "#b9a98a", "#5b6578", "#f7f3ec", "#c28a2c"
 LINEA = "#e6e1d3"
-RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 
 def aplicar():
@@ -22,7 +22,7 @@ def aplicar():
         "xtick.color": GRIS, "ytick.color": GRIS,
         "font.size": 10.5, "text.color": INK,
         "legend.frameon": False, "legend.fontsize": 9.5,
-        "figure.dpi": 100, "savefig.dpi": 200,
+        "figure.dpi": 100, "savefig.dpi": 240,
     })
 
 
@@ -34,5 +34,5 @@ def guardar(fig, nombre, nota=None):
     os.makedirs(os.path.dirname(ruta), exist_ok=True)
     fig.savefig(ruta, facecolor="white")
     plt.close(fig)
-    Image.open(ruta).convert("RGB").quantize(192, dither=Image.NONE).save(ruta, optimize=True)
+    Image.open(ruta).convert("RGB").save(ruta, optimize=True)  # color completo, sin cuantizar
     print("guardado", ruta, os.path.getsize(ruta) // 1024, "KB")

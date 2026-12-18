@@ -1,13 +1,15 @@
-"""CIES · contexto Perú vs Colombia con datos REALES del Banco Mundial (datos/bm.csv).
+"""CIES · contexto Perú vs Colombia con datos REALES del Banco Mundial (../datos/bm.csv).
 Son series de contexto: no son los resultados del ensayo."""
 import csv, os
 import numpy as np
 import matplotlib.pyplot as plt
+import os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'comun'))
 from estilo import *
 
 aplicar()
 D = {}
-for r in csv.DictReader(open(os.path.join(os.path.dirname(__file__), "datos", "bm.csv"))):
+for r in csv.DictReader(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "datos", "bm.csv"))):
     D.setdefault((r["indicador"], r["pais"]), {})[int(r["anio"])] = float(r["valor"])
 NOTA = "Fuente: Banco Mundial, Indicadores del Desarrollo Mundial (API, descargado dic. 2026). Elaboración propia."
 C = {"PER": COBRE, "COL": AZUL}
@@ -18,7 +20,7 @@ def serie(ax, ind, titulo, ylab, marcar=True):
     for p in ("COL", "PER"):
         s = D[(ind, p)]; x = sorted(s); y = [s[a] for a in x]
         ax.plot(x, y, color=C[p], lw=2.4, marker="o" if len(x) < 15 else None, ms=4.5)
-        ax.annotate(f"{N[p]} {y[-1]:,.0f}".replace(",", " ") if y[-1] > 1000 else f"{N[p]} {y[-1]:.1f}", (x[-1], y[-1]), xytext=(7, 0) if x[-1] >= 2024 else (-2, 13),
+        ax.annotate(f"{N[p]} {y[-1]:,.0f}".replace(",", " ") if y[-1] > 1000 else f"{N[p]} {y[-1]:.1f}", (x[-1], y[-1]), xytext=(7, 0) if x[-1] >= 2024 else (0, -15),
                     textcoords="offset points", color=C[p], fontweight="bold", va="center", fontsize=10, ha="left" if x[-1] >= 2024 else "center")
     ax.set_title(titulo); ax.set_ylabel(ylab); ax.set_xlim(1999, 2029.5)
 
