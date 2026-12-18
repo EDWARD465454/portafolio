@@ -12,4 +12,4 @@ Economista: finanzas mineras, planificación financiera, inversión pública e i
 
 ## Proyectos
 
-Ver el [índice de proyectos](proyectos/README.md): Willakuy (Data2AIChallenge 2.0), ensayo CIES, Puente Salud Grau (Aspire), mentoría PRONABEC y Bloomberg Global Trading Challenge.
+Ver el [índice de proyectos](proyectos/README.md): Willakuy (Data2AIChallenge 2.0), ensayo CIES, cifras de Las Bambas, Puente Salud Grau (Aspire), mentoría PRONABEC y Bloomberg Global Trading Challenge.

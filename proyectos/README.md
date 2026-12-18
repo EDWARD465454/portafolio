@@ -7,6 +7,7 @@ Cada carpeta es un proyecto con su propio README, código, documentación y figu
 | [`willakuy/`](willakuy/) | Aviso semanal contra incendios en Curahuasi (Data2AIChallenge 2.0, finalista) | Sintéticos de ejemplo |
 | [`cies/`](cies/) | Ensayo CIES: jóvenes, capacitación y empleo; contexto Perú vs Colombia | Reales (Banco Mundial) |
 | [`puente-salud-grau/`](puente-salud-grau/) | Piloto de acompañamiento a familias rurales (Aspire Leaders Program) | Metas de diseño |
+| [`las-bambas/`](las-bambas/) | Cifras públicas de la mina Las Bambas, con la fuente de cada una | Reales (informes de MMG y otras fuentes) |
 | [`mentoria-pronabec/`](mentoria-pronabec/) | Mentoría a becarios (Talentos en Acción) | Cifras de la constancia |
 | [`bloomberg-trading-challenge/`](bloomberg-trading-challenge/) | Simulaciones de riesgo (Bloomberg Global Trading Challenge) | Sintéticos |
 
@@ -20,7 +21,7 @@ Lo que es resultado real se dice como real; lo que es ejemplo, simulación o dis
 
 ```bash
 pip install numpy matplotlib pillow
-for p in willakuy cies puente-salud-grau mentoria-pronabec bloomberg-trading-challenge; do
+for p in willakuy cies las-bambas puente-salud-grau mentoria-pronabec bloomberg-trading-challenge; do
   python3 proyectos/$p/codigo/figuras.py
 done
 ```
