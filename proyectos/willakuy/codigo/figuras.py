@@ -80,13 +80,60 @@ fig.tight_layout(rect=(0, .04, 1, 1)); guardar(fig, "willakuy-7-estacion", FUENT
 # D · Mapa de calor año × mes en Curahuasi
 c = d[d.distrito == "Curahuasi"]; m = c.groupby(["anio", "mes"]).size().unstack(fill_value=0).reindex(columns=range(1, 13), fill_value=0)
 fig, ax = plt.subplots(figsize=(10, 5.6))
-cm = LinearSegmentedColormap.from_list("w", ["#faf6ee", "#e9c9a7", COBRE, "#5a2410"])
+cm = LinearSegmentedColormap.from_list("w", ["#f4f6fa", "#c9d2e2", "#5b6f8f", "#101b30"])
 ax.imshow(m.values, cmap=cm, aspect="auto"); ax.grid(False)
 ax.set_xticks(range(12), MESES); ax.set_yticks(range(len(m)), m.index.astype(str))
 for i in range(m.shape[0]):
     for j in range(12):
         v = m.values[i, j]
-        if v >= 20: ax.text(j, i, str(v), ha="center", va="center", fontsize=8.5, color="white" if v > 60 else INK)
+        if v >= 20: ax.text(j, i, str(v), ha="center", va="center", fontsize=8.5, color="white" if v > 45 else INK)
 for s_ in ax.spines.values(): s_.set_visible(False)
 ax.set_title("Curahuasi: detecciones por mes y por año", pad=14)
 fig.tight_layout(rect=(0, .04, 1, 1)); guardar(fig, "willakuy-8-mapa-calor", FUENTE)
+
+# E · Línea de base «solo calendario» (validación año por año) -------------------------------
+# Pregunta: ¿cuánto se puede anticipar ya con el solo calendario? Para cada año se predice, con lo
+# ocurrido en los OTROS años, qué semanas de Curahuasi tendrán al menos una detección (semana con foco).
+# Cualquier modelo con clima y vegetación tendrá que superar esta línea de base.
+c = d[d.distrito == "Curahuasi"].copy()
+c["w"] = ((c.f.dt.dayofyear - 1) // 7).clip(upper=51)
+malla = pd.MultiIndex.from_product([range(2013, 2026), range(52)], names=["y", "w"])
+W = c.groupby(["anio", "w"]).size().rename("n").rename_axis(["y", "w"]).reindex(malla, fill_value=0).reset_index()
+W["foco"] = (W.n >= 1).astype(int)
+
+def auc(y, s):
+    y = np.asarray(y); s = np.asarray(s); pos, neg = s[y == 1], s[y == 0]
+    return float((pos[:, None] > neg[None, :]).mean() + .5 * (pos[:, None] == neg[None, :]).mean())
+
+pred = np.zeros(len(W))
+for y in W.y.unique():
+    otros = W[W.y != y]; p = otros.groupby("w").foco.mean().reindex(range(52)).fillna(0)
+    suav = p.rolling(3, center=True, min_periods=1).mean()      # suavizado de ±1 semana
+    pred[(W.y == y).values] = suav.reindex(W[W.y == y].w).values
+W["p"] = pred
+base = W.foco.mean()
+auc_total = auc(W.foco, W.p)
+brier = ((W.p - W.foco) ** 2).mean(); brier0 = ((base - W.foco) ** 2).mean()
+por_anio = {int(y): auc(g.foco, g.p) for y, g in W.groupby("y") if g.foco.nunique() == 2}
+print(f"Semanas: {len(W)} · con foco: {W.foco.sum()} ({base:.1%}) · AUC calendario: {auc_total:.3f} · "
+      f"Brier {brier:.3f} frente a {brier0:.3f} sin calendario · AUC por año {min(por_anio.values()):.2f}–{max(por_anio.values()):.2f}")
+temp = W[W.w.between(24, 45)]
+print(f"En semanas 25–46: dispersión (var/media) de detecciones = {temp.n.var() / temp.n.mean():.1f}")
+
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.8), gridspec_kw={"width_ratios": [1.5, 1]})
+clim = W.groupby("w").foco.mean(); suav_all = clim.rolling(3, center=True, min_periods=1).mean()
+a1.fill_between(clim.index, 0, suav_all.values * 100, color=ARENA, alpha=.6, zorder=2)
+a1.plot(suav_all.index, suav_all.values * 100, color=AZUL, lw=2.4, zorder=3)
+a1.set_xticks([0, 4.3, 8.7, 13, 17.3, 21.7, 26, 30.3, 34.7, 39, 43.3, 47.7], MESES, fontsize=9)
+a1.set_ylabel("% de los años con foco esa semana"); a1.set_title("Probabilidad por semana del año (calendario)")
+fpr_tpr = []
+for u in np.unique(W.p)[::-1]:
+    fpr_tpr.append((((W.p >= u) & (W.foco == 0)).sum() / (W.foco == 0).sum(), ((W.p >= u) & (W.foco == 1)).sum() / (W.foco == 1).sum()))
+fpr_tpr = np.array([(0, 0)] + fpr_tpr + [(1, 1)])
+a2.plot(fpr_tpr[:, 0], fpr_tpr[:, 1], color=AZUL, lw=2.4, zorder=3); a2.plot([0, 1], [0, 1], color=ARENA, ls=(0, (4, 3)))
+a2.set_xlabel("falsas alarmas"); a2.set_ylabel("semanas con foco detectadas"); a2.set_title(f"Línea de base: AUC = {auc_total:.2f}")
+a2.grid(True)
+fig.tight_layout(rect=(0, .05, 1, 1))
+guardar(fig, "willakuy-9-linea-base", "Semanas de Curahuasi 2013–2025. Cada año se predice con los otros 12 (validación dejando un año fuera). Fuente: NASA VIIRS.")
+pd.DataFrame({"semana_del_anio": clim.index + 1, "frecuencia_con_foco": clim.values.round(4)}).to_csv(
+    os.path.join(os.path.dirname(RUTA), "linea_base_calendario.csv"), index=False)

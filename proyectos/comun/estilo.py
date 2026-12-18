@@ -4,8 +4,8 @@ import matplotlib as mpl
 import matplotlib.pyplot as plt
 from PIL import Image
 
-INK, COBRE, VERDE, AZUL = "#101b30", "#b4572b", "#2e5d47", "#22365a"
-ARENA, GRIS, PAPEL, ORO = "#b9a98a", "#5b6578", "#f7f3ec", "#c28a2c"
+INK, COBRE, VERDE, AZUL = "#101b30", "#b4572b", "#5b6f8f", "#22365a"
+ARENA, GRIS, PAPEL, ORO = "#b9c0cc", "#5b6578", "#f7f3ec", "#8b97ac"
 LINEA = "#e6e1d3"
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 

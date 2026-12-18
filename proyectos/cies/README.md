@@ -19,6 +19,10 @@
 
 **«Más allá de los doce meses: persistencia formal e inclusión en la capacitación juvenil».** El indicador presupuestal 3691 del MEF solo registra el ingreso a planilla en los doce meses posteriores al curso, no cuánto dura ese empleo. A partir de la evaluación de Projoven (mejoras iniciales que no perduraron), la experiencia de Jóvenes en Acción en Colombia y una revisión de 207 estudios, propongo medir en un piloto los meses de empleo formal del segundo año y, si se valida, incorporarlos a «resultados previos» de Jóvenes Productivos, pesando más la persistencia con jóvenes de mayores barreras. Lectura completa en [`docs/ensayo.md`](docs/ensayo.md).
 
+## Cálculos propios
+
+Crecimiento anual del ingreso por persona 2000–2025 (Perú 3.0 %, Colombia 2.2 %), cambio del Gini y razón de desempleo juvenil, en [`docs/analisis-bm.md`](docs/analisis-bm.md); código en [`codigo/analisis.py`](codigo/analisis.py).
+
 ## Datos
 
 Banco Mundial, Indicadores del Desarrollo Mundial, descargados con la API pública en diciembre de 2026. Detalle en [`docs/fuentes-y-notas.md`](docs/fuentes-y-notas.md). Los datos crudos están en [`datos/bm.csv`](datos/bm.csv).
