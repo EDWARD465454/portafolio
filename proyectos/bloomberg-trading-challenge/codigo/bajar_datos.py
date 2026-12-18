@@ -7,8 +7,12 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 ACTIVOS = {  # símbolo: (nombre, clase)
     "SPY": ("S&P 500 (ETF)", "Índice"), "AAPL": ("Apple", "Acción"), "MSFT": ("Microsoft", "Acción"), "NVDA": ("Nvidia", "Acción"),
     "JPM": ("JPMorgan", "Acción"), "XOM": ("Exxon Mobil", "Acción"), "FCX": ("Freeport-McMoRan", "Acción minera"),
-    "SCCO": ("Southern Copper", "Acción minera"), "HG=F": ("Cobre (futuro)", "Commodity"), "GC=F": ("Oro (futuro)", "Commodity"),
-    "CL=F": ("Petróleo WTI (futuro)", "Commodity"), "^IRX": ("Letra del Tesoro 13 sem. (%)", "Tasa"),
+    "SCCO": ("Southern Copper", "Acción minera"), "EPU": ("Perú (ETF)", "Renta variable global"), "EEM": ("Mercados emergentes (ETF)", "Renta variable global"),
+    "TLT": ("Bonos del Tesoro 20+ años (ETF)", "Bonos"),
+    "HG=F": ("Cobre (futuro)", "Metales"), "GC=F": ("Oro (futuro)", "Metales"), "SI=F": ("Plata (futuro)", "Metales"),
+    "CL=F": ("Petróleo WTI (futuro)", "Energía"), "NG=F": ("Gas natural (futuro)", "Energía"),
+    "ZC=F": ("Maíz (futuro)", "Agricultura"), "ZS=F": ("Soya (futuro)", "Agricultura"), "ZW=F": ("Trigo (futuro)", "Agricultura"),
+    "KC=F": ("Café (futuro)", "Agricultura"), "CC=F": ("Cacao (futuro)", "Agricultura"), "^IRX": ("Letra del Tesoro 13 sem. (%)", "Tasa"),
 }
 def ts(s): return int(dt.datetime.strptime(s, "%Y-%m-%d").replace(tzinfo=dt.timezone.utc).timestamp())
 def bajar(sim, ini="2024-01-01", fin="2025-01-02"):

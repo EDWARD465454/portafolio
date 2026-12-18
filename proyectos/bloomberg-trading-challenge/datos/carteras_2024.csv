@@ -1,9 +1,9 @@
 tramo,cartera,retorno,ret_anualizado,volatilidad,sharpe,caida_maxima
-2024 completo (dentro de muestra),Pesos iguales,0.2874,0.2887,0.156,1.5326,-0.1145
-2024 completo (dentro de muestra),Mínima varianza,0.247,0.2481,0.1011,1.9641,-0.0561
-2024 completo (dentro de muestra),Máximo Sharpe,0.5519,0.5547,0.1379,3.6622,-0.078
+2024 completo (dentro de muestra),Pesos iguales,0.2976,0.2989,0.1213,2.0567,-0.0912
+2024 completo (dentro de muestra),Mínima varianza,0.1254,0.1259,0.0734,1.0408,-0.0314
+2024 completo (dentro de muestra),Máximo Sharpe,0.7105,0.7142,0.1384,4.8011,-0.079
 2024 completo (dentro de muestra),S&P 500 (ETF),0.2559,0.257,0.1258,1.6498,-0.0841
-jul–dic 2024 (fuera de muestra),Pesos iguales,-0.0129,-0.0255,0.1744,-0.4306,-0.1145
-jul–dic 2024 (fuera de muestra),Mínima varianza (est. ene–jun),0.0748,0.1551,0.1184,0.8913,-0.0652
-jul–dic 2024 (fuera de muestra),Máximo Sharpe (est. ene–jun),0.1003,0.2107,0.1637,0.9841,-0.084
+jul–dic 2024 (fuera de muestra),Pesos iguales,0.0677,0.14,0.1287,0.7031,-0.0876
+jul–dic 2024 (fuera de muestra),Mínima varianza (est. ene–jun),0.0409,0.0836,0.0813,0.4183,-0.0414
+jul–dic 2024 (fuera de muestra),Máximo Sharpe (est. ene–jun),0.1561,0.3366,0.1653,1.7367,-0.0938
 jul–dic 2024 (fuera de muestra),S&P 500 (ETF),0.0744,0.1543,0.1427,0.7346,-0.0841
