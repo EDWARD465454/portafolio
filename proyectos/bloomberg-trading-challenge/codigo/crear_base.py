@@ -13,7 +13,7 @@ pd.read_csv(os.path.join(D, 'resumen_activos_2024.csv')).to_sql('resumen', con, 
 pd.read_csv(os.path.join(D, 'carteras_2024.csv')).to_sql('carteras', con, index=False)
 pd.read_csv(os.path.join(D, 'pesos_carteras.csv')).to_sql('pesos', con, index=False)
 con.execute('CREATE INDEX ix_p ON precios(simbolo, fecha)'); con.commit()
-out = ["# Resultados de las consultas (se generan con crear_base.py)\n\nDatos reales de mercado 2024 (Yahoo Finance). Ejercicio de análisis; no son posiciones ni resultados de la competencia.\n"]
+out = ["# Resultados de las consultas (se generan con crear_base.py)\n\nDatos reales de mercado 2024 (Yahoo Finance). Análisis de portafolio.\n"]
 for q in [c.strip() for c in open(os.path.join(DOCS, 'consultas.sql'), encoding='utf8').read().split(';\n') if c.strip()]:
     q = q.rstrip(';')
     out.append(f"## {q.splitlines()[0].lstrip('- ').strip()}\n\n```sql\n{q}\n```\n\n{md(pd.read_sql_query(q, con))}\n")

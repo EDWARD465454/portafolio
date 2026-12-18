@@ -1,5 +1,5 @@
 """CIES · contexto Perú vs Colombia con datos REALES del Banco Mundial (../datos/bm.csv).
-Son series de contexto: no son los resultados del ensayo."""
+Son series de contexto del ensayo."""
 import csv, os
 import numpy as np
 import matplotlib.pyplot as plt

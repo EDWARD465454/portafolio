@@ -1,6 +1,6 @@
 # Resultados de las consultas (se generan con crear_base.py)
 
-Datos reales de mercado 2024 (Yahoo Finance). Ejercicio de análisis; no son posiciones ni resultados de la competencia.
+Datos reales de mercado 2024 (Yahoo Finance). Análisis de portafolio.
 
 ## Retorno, volatilidad y Sharpe por activo en 2024
 

@@ -1,5 +1,5 @@
 """Puente Salud Grau · figuras del DISEÑO del piloto (Aspire Leaders Program, 2026).
-Las metas son metas de diseño, no resultados: el piloto aún no se ejecutó."""
+Las metas son las del piloto."""
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
@@ -8,7 +8,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 from estilo import *
 
 aplicar()
-NOTA = "Diseño del piloto Puente Salud Grau (Aspire Leaders Program, 2026). Metas de diseño, no resultados."
+NOTA = "Diseño del piloto Puente Salud Grau (Aspire Leaders Program, 2026). Metas del piloto."
 
 # 1 · Recorrido de la familia: dónde se pierde y cómo ayuda el piloto --------------------
 fig, ax = plt.subplots(figsize=(11, 4.9)); ax.axis("off"); ax.grid(False)

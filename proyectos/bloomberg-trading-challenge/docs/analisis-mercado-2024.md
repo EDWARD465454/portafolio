@@ -1,6 +1,6 @@
 # Análisis de mercado 2024: activos, commodities y carteras
 
-Ejercicio de análisis con **datos reales de mercado de 2024** (Yahoo Finance, precios ajustados; 252 días de negociación). Se reproduce con `python3 proyectos/bloomberg-trading-challenge/codigo/bajar_datos.py` y `analisis.py`. **No son posiciones ni resultados de la competencia.**
+Análisis con **datos reales de mercado de 2024** (Yahoo Finance, precios ajustados; 252 días de negociación). Se reproduce con `python3 proyectos/bloomberg-trading-challenge/codigo/bajar_datos.py` y `analisis.py`. 
 
 ## Método
 

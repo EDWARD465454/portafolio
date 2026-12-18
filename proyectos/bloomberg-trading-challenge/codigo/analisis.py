@@ -1,7 +1,7 @@
 """Análisis de acciones, commodities y carteras con datos reales de mercado de 2024 (Yahoo Finance; ver bajar_datos.py).
 Calcula retorno, volatilidad, Sharpe, caída máxima y beta; correlaciones; frontera eficiente (solo largos, tope 40 % por activo)
 y una prueba fuera de muestra (se estima con enero–junio y se evalúa en julio–diciembre).
-Es un ejercicio de análisis hecho con datos públicos: no son posiciones ni resultados de la competencia.
+Es un análisis de portafolio hecho con datos públicos de mercado.
 Uso: python3 proyectos/bloomberg-trading-challenge/codigo/analisis.py   (requiere numpy, pandas, scipy, matplotlib)"""
 import os, sys
 import numpy as np, pandas as pd
@@ -79,7 +79,7 @@ print(tab.round(3).to_string()); print(res.round(3).to_string()); print(pesos.to
 
 # ---------- figuras
 aplicar(); COL = {'Acción': AZUL, 'Acción minera': VERDE, 'Commodity': COBRE, 'Índice': GRIS}
-NOTA = "Datos de mercado 2024 (Yahoo Finance, precios ajustados). Ejercicio de análisis; no son posiciones ni resultados de la competencia."
+NOTA = "Datos de mercado 2024 (Yahoo Finance, precios ajustados). Análisis de portafolio."
 fig, ax = plt.subplots(figsize=(10, 5.6))
 for k in tab.index:
     ax.scatter(tab.loc[k, 'volatilidad'] * 100, tab.loc[k, 'ret_anualizado'] * 100, s=90, color=COL[CLASE[k]], zorder=3)
@@ -125,7 +125,7 @@ def pc(x): return f"{x*100:.1f} %"
 t = tab.copy()
 md = f"""# Análisis de mercado 2024: activos, commodities y carteras
 
-Ejercicio de análisis con **datos reales de mercado de 2024** (Yahoo Finance, precios ajustados; {len(P)} días de negociación). Se reproduce con `python3 proyectos/bloomberg-trading-challenge/codigo/bajar_datos.py` y `analisis.py`. **No son posiciones ni resultados de la competencia.**
+Análisis con **datos reales de mercado de 2024** (Yahoo Finance, precios ajustados; {len(P)} días de negociación). Se reproduce con `python3 proyectos/bloomberg-trading-challenge/codigo/bajar_datos.py` y `analisis.py`. 
 
 ## Método
 

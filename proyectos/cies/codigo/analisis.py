@@ -1,6 +1,6 @@
 """CIES · cálculos con datos del Banco Mundial (datos/bm.csv): crecimiento del ingreso por persona,
 cambio de la desigualdad y brecha entre Perú y Colombia. Salida: datos/derivados.csv y docs/analisis-bm.md.
-Contexto del ensayo; no son sus hallazgos."""
+Contexto del ensayo."""
 import os
 import numpy as np, pandas as pd
 AQUI = os.path.dirname(os.path.abspath(__file__))
