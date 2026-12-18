@@ -71,7 +71,7 @@ h+='<div class="lbc card3" id="lbS"><div class="lbh"><div><h3>'+t('Boletines, in
 h+='</div>';
 root.innerHTML=h;
 var tg=document.getElementById('lbToggle'),lab=function(){tg.textContent=root.classList.contains('openmore')?t('Ocultar el panel completo','Hide the full panel'):t('Ver el panel completo','Show the full panel')};lab();tg.addEventListener('click',function(){root.classList.toggle('openmore');lab()});
-[].forEach.call(root.querySelectorAll('[data-zl]'),function(im){im.addEventListener('click',function(){var d=document.getElementById('lb');d.classList.add('wide');d.querySelector('img').src=im.getAttribute('src');try{d.showModal()}catch(e){d.setAttribute('open','')}})});
+[].forEach.call(root.querySelectorAll('[data-zl]'),function(im){im.addEventListener('click',function(){window.openLb(im.getAttribute('src'),im.alt)})});
 draw();
 }
 function analisis(){var cu={},f={};D.anual.forEach(function(r){cu[r.anio]=r.cobre});D.fin.forEach(function(r){f[r.anio]=r});
