@@ -16,7 +16,7 @@
 | Versión del aviso en quechua | En preparación |
 | Selección final del reto | Pendiente |
 
-**Todos los gráficos de esta carpeta usan datos sintéticos de ejemplo (semilla fija) y están rotulados así. No son resultados.** Sirven para mostrar la metodología y se reemplazarán por los reales cuando la base esté lista.
+**Todavía no hay resultados del modelo.** Esta carpeta muestra el diseño del sistema y el avance de la base de datos; los resultados se publicarán aquí cuando existan.
 
 ## El problema
 
@@ -34,15 +34,7 @@ Un aviso semanal, corto, en castellano y quechua, dirigido a las familias agricu
 4. **Aviso** breve en castellano y quechua.
 5. **Familias**, por SMS, WhatsApp o radio.
 
-## Figuras de ejemplo (datos sintéticos)
-
-| | |
-|---|---|
-| ![Semáforo](../../img/fig/willakuy-3-semaforo.png) | Un semáforo por semana durante seis temporadas simuladas. |
-| ![Estacionalidad](../../img/fig/willakuy-2-estacionalidad.png) | Qué mes concentra el riesgo, con temporadas simuladas. |
-| ![Modelo](../../img/fig/willakuy-4-modelo.png) | Cómo se evaluará el modelo: curva ROC e importancia de variables. |
-
-## Herramientas previstas
+## Herramientas
 
 Python · pandas · geopandas · scikit-learn · matplotlib.
 
@@ -51,13 +43,13 @@ Python · pandas · geopandas · scikit-learn · matplotlib.
 ```
 willakuy/
 ├── README.md
-├── codigo/figuras.py        # genera las 4 figuras de ejemplo
+├── codigo/figuras.py        # genera el esquema del sistema
 └── docs/
     ├── diseno-de-la-base.md
     └── enfoque-del-modelo.md
 ```
 
-## Cómo reproducir las figuras
+## Cómo reproducir el esquema
 
 ```bash
 pip install numpy matplotlib pillow
