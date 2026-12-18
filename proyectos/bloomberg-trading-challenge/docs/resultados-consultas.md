@@ -12,16 +12,26 @@ SELECT simbolo, activo, clase, ROUND(retorno*100,1) AS retorno_pct, ROUND(volati
 | simbolo | activo | clase | retorno_pct | vol_pct | sharpe |
 |---|---|---|---|---|---|
 | NVDA | Nvidia | Acción | 178.9 | 52.5 | 3.33 |
+| CC=F | Cacao (futuro) | Agricultura | 173.1 | 71.0 | 2.38 |
+| KC=F | Café (futuro) | Agricultura | 68.2 | 35.8 | 1.78 |
 | SPY | S&P 500 (ETF) | Índice | 25.6 | 12.6 | 1.65 |
 | JPM | JPMorgan | Acción | 42.6 | 23.5 | 1.61 |
-| GC=F | Oro (futuro) | Commodity | 27.4 | 15.3 | 1.47 |
+| GC=F | Oro (futuro) | Metales | 27.4 | 15.3 | 1.47 |
 | AAPL | Apple | Acción | 35.6 | 22.4 | 1.37 |
+| EPU | Perú (ETF) | Renta variable global | 22.9 | 20.0 | 0.9 |
+| SI=F | Plata (futuro) | Metales | 21.9 | 31.2 | 0.55 |
 | MSFT | Microsoft | Acción | 14.5 | 20.0 | 0.48 |
+| NG=F | Gas natural (futuro) | Energía | 41.5 | 79.0 | 0.47 |
 | XOM | Exxon Mobil | Acción | 8.7 | 19.1 | 0.2 |
+| EEM | Mercados emergentes (ETF) | Renta variable global | 7.8 | 15.5 | 0.18 |
 | SCCO | Southern Copper | Acción minera | 11.3 | 37.2 | 0.17 |
-| HG=F | Cobre (futuro) | Commodity | 3.0 | 22.6 | -0.09 |
-| CL=F | Petróleo WTI (futuro) | Commodity | 1.9 | 28.8 | -0.11 |
+| HG=F | Cobre (futuro) | Metales | 3.0 | 22.6 | -0.09 |
+| CL=F | Petróleo WTI (futuro) | Energía | 1.9 | 28.8 | -0.11 |
+| ZC=F | Maíz (futuro) | Agricultura | -1.1 | 20.3 | -0.3 |
 | FCX | Freeport-McMoRan | Acción minera | -8.4 | 34.9 | -0.38 |
+| ZW=F | Trigo (futuro) | Agricultura | -9.1 | 26.8 | -0.53 |
+| TLT | Bonos del Tesoro 20+ años (ETF) | Bonos | -7.5 | 14.2 | -0.88 |
+| ZS=F | Soya (futuro) | Agricultura | -21.6 | 18.4 | -1.45 |
 
 ## Mejor y peor día de cada acción minera y del cobre
 
@@ -67,11 +77,11 @@ SELECT tramo, cartera, ROUND(retorno*100,1) AS retorno_pct, ROUND(volatilidad*10
 
 | tramo | cartera | retorno_pct | vol_pct | sharpe | caida_max_pct |
 |---|---|---|---|---|---|
-| 2024 completo (dentro de muestra) | Máximo Sharpe | 55.2 | 13.8 | 3.66 | -7.8 |
-| 2024 completo (dentro de muestra) | Mínima varianza | 24.7 | 10.1 | 1.96 | -5.6 |
+| 2024 completo (dentro de muestra) | Máximo Sharpe | 71.0 | 13.8 | 4.8 | -7.9 |
+| 2024 completo (dentro de muestra) | Pesos iguales | 29.8 | 12.1 | 2.06 | -9.1 |
 | 2024 completo (dentro de muestra) | S&P 500 (ETF) | 25.6 | 12.6 | 1.65 | -8.4 |
-| 2024 completo (dentro de muestra) | Pesos iguales | 28.7 | 15.6 | 1.53 | -11.5 |
-| jul–dic 2024 (fuera de muestra) | Máximo Sharpe (est. ene–jun) | 10.0 | 16.4 | 0.98 | -8.4 |
-| jul–dic 2024 (fuera de muestra) | Mínima varianza (est. ene–jun) | 7.5 | 11.8 | 0.89 | -6.5 |
+| 2024 completo (dentro de muestra) | Mínima varianza | 12.5 | 7.3 | 1.04 | -3.1 |
+| jul–dic 2024 (fuera de muestra) | Máximo Sharpe (est. ene–jun) | 15.6 | 16.5 | 1.74 | -9.4 |
 | jul–dic 2024 (fuera de muestra) | S&P 500 (ETF) | 7.4 | 14.3 | 0.73 | -8.4 |
-| jul–dic 2024 (fuera de muestra) | Pesos iguales | -1.3 | 17.4 | -0.43 | -11.5 |
+| jul–dic 2024 (fuera de muestra) | Pesos iguales | 6.8 | 12.9 | 0.7 | -8.8 |
+| jul–dic 2024 (fuera de muestra) | Mínima varianza (est. ene–jun) | 4.1 | 8.1 | 0.42 | -4.1 |

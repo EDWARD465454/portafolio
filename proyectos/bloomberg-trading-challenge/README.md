@@ -17,12 +17,12 @@
 
 ## Análisis de mercado 2024
 
-Diez activos (Apple, Microsoft, Nvidia, JPMorgan, Exxon, Freeport, Southern Copper, futuros de cobre, oro y petróleo) y el S&P 500 de referencia. Resultados completos en [`docs/analisis-mercado-2024.md`](docs/analisis-mercado-2024.md).
+Veinte activos de siete clases (acciones, mineras de cobre, ETF de Perú y emergentes, bonos del Tesoro, metales, energía y agricultura) y el S&P 500 de referencia. Resultados completos en [`docs/analisis-mercado-2024.md`](docs/analisis-mercado-2024.md).
 
 1. ![Riesgo y retorno](../../img/fig/bloomberg-4-riesgo-retorno.png)
 2. ![Correlaciones](../../img/fig/bloomberg-5-correlaciones.png)
 3. ![Frontera eficiente](../../img/fig/bloomberg-6-frontera.png)
-4. **Prueba fuera de muestra:** pesos estimados con enero–junio y evaluados de julio a diciembre: máximo Sharpe +10.0 %, mínima varianza +7.5 %, S&P 500 +7.4 %, pesos iguales −1.3 %. Las cifras dentro de muestra son favorables por construcción.
+4. **Prueba fuera de muestra:** pesos estimados con enero–junio y evaluados de julio a diciembre: máximo Sharpe +15.6 %, S&P 500 +7.4 %, pesos iguales +6.8 %, mínima varianza +4.1 %. Las cifras dentro de muestra son favorables por construcción.
 
    ![Fuera de muestra](../../img/fig/bloomberg-7-fuera-de-muestra.png)
 

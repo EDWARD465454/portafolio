@@ -9,7 +9,7 @@ from estilo import *
 from analisis import R, U, RF, A, ports, stats
 NOTA = "Datos de mercado 2024 (Yahoo Finance, precios ajustados). Pesos de cada mes estimados solo con los 3 meses anteriores; sin costos de transacción."
 
-# ---------- 1. backtest mensual (ventana móvil de 3 meses, tope 40 %)
+# ---------- 1. backtest mensual (ventana móvil de 3 meses, tope 25 %)
 meses = sorted(set(R.index.to_period('M')))
 res = {k: [] for k in ('Pesos iguales', 'Mínima varianza', 'Máximo Sharpe', 'S&P 500 (ETF)')}
 idx = []
@@ -43,7 +43,7 @@ tabla.round(4).to_csv(os.path.join(AQUI, '..', 'datos', 'backtest_mensual_bootst
 from analisis import corte
 tr = R.iloc[:corte]; te = R.iloc[corte:]
 sens = []
-for tope in (.2, .3, .4, .5, 1.0):
+for tope in (.15, .25, .35, .5, 1.0):
     mv, ms = ports(tr[U].mean().values * A, tr[U].cov().values * A, RF, tope)
     for nom, w in (('Mínima varianza', mv), ('Máximo Sharpe', ms)):
         s = stats(te[U] @ w); sens.append(dict(tope=tope, cartera=nom, retorno=s['retorno'], sharpe=s['sharpe'], caida_maxima=s['caida_maxima']))
@@ -67,7 +67,7 @@ fig.tight_layout(rect=(0, .05, 1, 1)); guardar(fig, 'bloomberg-8-backtest-bootst
 
 pc = lambda x: f"{x*100:.1f}"
 md = ["# Robustez del análisis de mercado 2024\n",
- "Backtest mensual con ventana móvil de 3 meses (abril–diciembre, tope 40 % por activo), intervalos de confianza por bootstrap de bloques (5 días, 4,000 réplicas) y sensibilidad al tope por activo.\n",
+ "Backtest mensual con ventana móvil de 3 meses (abril–diciembre, tope 25 % por activo), intervalos de confianza por bootstrap de bloques (5 días, 4,000 réplicas) y sensibilidad al tope por activo.\n",
  "## Backtest mensual (abril–diciembre 2024)\n", "| Cartera | Retorno % | Volatilidad % | Sharpe | IC 95 % del Sharpe | Caída máx. % | Prob. de superar al S&P 500 |", "|---|---|---|---|---|---|---|"]
 for k in cols:
     t = tabla.loc[k]; md.append(f"| {k} | {pc(t.retorno)} | {pc(t.volatilidad)} | {t.sharpe:.2f} | [{t.sharpe_ic_inf:.2f}; {t.sharpe_ic_sup:.2f}] | {pc(t.caida_maxima)} | {'—' if k=='S&P 500 (ETF)' else pc(t.prob_mejor_que_SPY)+' %'} |")

@@ -1,11 +1,21 @@
 activo,simbolo,pesos_iguales,min_varianza,max_sharpe,min_var_ene_jun,max_sharpe_ene_jun
-Apple,AAPL,0.1,0.1257,0.1582,0.1296,0.1197
-Microsoft,MSFT,0.1,0.1448,0.0,0.1184,0.0
-Nvidia,NVDA,0.1,0.0,0.1624,0.02,0.1897
-JPMorgan,JPM,0.1,0.1392,0.2794,0.2063,0.2426
-Exxon Mobil,XOM,0.1,0.1741,0.0,0.0819,0.1404
-Freeport-McMoRan,FCX,0.1,0.0,0.0,0.0,0.0
-Southern Copper,SCCO,0.1,0.0,0.0,0.0,0.0
-Cobre (futuro),HG=F,0.1,0.0504,0.0,0.007,0.0
-Oro (futuro),GC=F,0.1,0.3426,0.4,0.3331,0.2226
-Petróleo WTI (futuro),CL=F,0.1,0.0233,0.0,0.1038,0.085
+Apple,AAPL,0.05,0.0599,0.1034,0.051,0.1046
+Microsoft,MSFT,0.05,0.0749,0.0,0.0751,0.0185
+Nvidia,NVDA,0.05,0.0,0.1295,0.0124,0.1706
+JPMorgan,JPM,0.05,0.1037,0.2403,0.1311,0.2458
+Exxon Mobil,XOM,0.05,0.0787,0.0,0.0352,0.1154
+Freeport-McMoRan,FCX,0.05,0.0,0.0,0.0,0.0
+Southern Copper,SCCO,0.05,0.0,0.0,0.0,0.0
+Perú (ETF),EPU,0.05,0.0,0.0,0.0,0.0134
+Mercados emergentes (ETF),EEM,0.05,0.0308,0.0,0.0402,0.0
+Bonos del Tesoro 20+ años (ETF),TLT,0.05,0.25,0.0,0.2318,0.0
+Cobre (futuro),HG=F,0.05,0.0,0.0,0.0,0.0
+Oro (futuro),GC=F,0.05,0.1176,0.25,0.1047,0.06
+Plata (futuro),SI=F,0.05,0.0,0.0,0.0,0.0109
+Petróleo WTI (futuro),CL=F,0.05,0.0568,0.0,0.1067,0.0875
+Gas natural (futuro),NG=F,0.05,0.0008,0.0472,0.0066,0.0229
+Maíz (futuro),ZC=F,0.05,0.0658,0.0181,0.0562,0.0
+Soya (futuro),ZS=F,0.05,0.0701,0.0,0.0912,0.0
+Trigo (futuro),ZW=F,0.05,0.0443,0.0,0.0097,0.0
+Café (futuro),KC=F,0.05,0.0274,0.1341,0.0324,0.0989
+Cacao (futuro),CC=F,0.05,0.0193,0.0773,0.0157,0.0516

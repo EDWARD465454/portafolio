@@ -1,5 +1,5 @@
 """Análisis de acciones, commodities y carteras con datos reales de mercado de 2024 (Yahoo Finance; ver bajar_datos.py).
-Calcula retorno, volatilidad, Sharpe, caída máxima y beta; correlaciones; frontera eficiente (solo largos, tope 40 % por activo)
+Calcula retorno, volatilidad, Sharpe, caída máxima y beta; correlaciones; frontera eficiente (solo largos, tope 25 % por activo)
 y una prueba fuera de muestra (se estima con enero–junio y se evalúa en julio–diciembre).
 Es un análisis de portafolio hecho con datos públicos de mercado.
 Uso: python3 proyectos/bloomberg-trading-challenge/codigo/analisis.py   (requiere numpy, pandas, scipy, matplotlib)"""
@@ -14,7 +14,7 @@ from bajar_datos import ACTIVOS
 
 P = pd.read_csv(os.path.join(AQUI, '..', 'datos', 'precios_2024.csv'), index_col=0, parse_dates=True)
 RF = P['^IRX'].mean() / 100                      # tasa libre de riesgo: promedio 2024 de la letra a 13 semanas
-U = ['AAPL', 'MSFT', 'NVDA', 'JPM', 'XOM', 'FCX', 'SCCO', 'HG=F', 'GC=F', 'CL=F']   # universo de la cartera
+U = [k for k in ACTIVOS if k not in ('SPY', '^IRX')]   # universo de la cartera
 NOM = {k: v[0] for k, v in ACTIVOS.items()}; CLASE = {k: v[1] for k, v in ACTIVOS.items()}
 R = P[U + ['SPY']].pct_change().dropna()
 A = 252
@@ -32,14 +32,14 @@ tab.insert(0, 'clase', [CLASE[k] for k in tab.index]); tab.insert(0, 'activo', [
 tab.round(4).to_csv(os.path.join(AQUI, '..', 'datos', 'resumen_activos_2024.csv'), index_label='simbolo')
 
 # ---------- carteras
-def ports(mu, S, rf, tope=.4):
+def ports(mu, S, rf, tope=.25):
     n = len(mu); b = [(0, tope)] * n; c = ({'type': 'eq', 'fun': lambda w: w.sum() - 1},)
     w0 = np.ones(n) / n
     f = lambda w: (w @ mu - rf) / np.sqrt(w @ S @ w)
     mv = minimize(lambda w: w @ S @ w, w0, bounds=b, constraints=c, method='SLSQP').x
     ms = minimize(lambda w: -f(w), w0, bounds=b, constraints=c, method='SLSQP').x
     return mv, ms
-def frontera(mu, S, tope=.4, k=40):
+def frontera(mu, S, tope=.25, k=40):
     n = len(mu); b = [(0, tope)] * n; pts = []
     for t in np.linspace(mu.min() + .02, mu.max() * .9, k):
         c = ({'type': 'eq', 'fun': lambda w: w.sum() - 1}, {'type': 'eq', 'fun': lambda w, t=t: w @ mu - t})
@@ -50,7 +50,7 @@ mu = R[U].mean().values * A; S = R[U].cov().values * A
 w_mv, w_ms = ports(mu, S, RF)
 w_eq = np.ones(len(U)) / len(U)
 rng = np.random.default_rng(2024)
-W = rng.dirichlet(np.ones(len(U)), 6000); W = W[(W <= .4).all(1)]
+W = rng.dirichlet(np.ones(len(U)), 6000); W = W[(W <= .25).all(1)]
 nube = np.c_[np.sqrt(np.einsum('ij,jk,ik->i', W, S, W)), W @ mu]
 fr = frontera(mu, S)
 def pt(w): return np.sqrt(w @ S @ w), w @ mu
@@ -78,22 +78,26 @@ pesos.to_csv(os.path.join(AQUI, '..', 'datos', 'pesos_carteras.csv'), index=Fals
 print(tab.round(3).to_string()); print(res.round(3).to_string()); print(pesos.to_string())
 
 # ---------- figuras
-aplicar(); COL = {'Acción': AZUL, 'Acción minera': VERDE, 'Commodity': COBRE, 'Índice': GRIS}
+aplicar(); COL = {'Acción': AZUL, 'Acción minera': VERDE, 'Renta variable global': ORO, 'Bonos': GRIS, 'Metales': COBRE, 'Energía': INK, 'Agricultura': '#d49a6a', 'Índice': ARENA}
 NOTA = "Datos de mercado 2024 (Yahoo Finance, precios ajustados). Análisis de portafolio."
 fig, ax = plt.subplots(figsize=(10, 5.6))
 for k in tab.index:
     ax.scatter(tab.loc[k, 'volatilidad'] * 100, tab.loc[k, 'ret_anualizado'] * 100, s=90, color=COL[CLASE[k]], zorder=3)
-    ax.annotate(NOM[k].replace(' (futuro)', '').replace(' (ETF)', ''), (tab.loc[k, 'volatilidad'] * 100, tab.loc[k, 'ret_anualizado'] * 100), (7, 5), textcoords='offset points', fontsize=9.5)
+    if k in ('NVDA', 'CC=F', 'KC=F', 'NG=F', 'JPM', 'GC=F', 'SPY', 'FCX', 'SCCO', 'TLT', 'EPU', 'SI=F'):
+        nombre = {'TLT': 'Bonos largos', 'SPY': 'S&P 500', 'EPU': 'Perú (ETF)', 'GC=F': 'Oro', 'HG=F': 'Cobre'}.get(k, NOM[k].replace(' (futuro)', '').replace(' (ETF)', ''))
+        dx, dy = {'GC=F': (-8, 8), 'SPY': (4, -18), 'HG=F': (6, -15), 'TLT': (8, -12), 'EPU': (7, 6)}.get(k, (7, 5))
+        ax.annotate(nombre, (tab.loc[k, 'volatilidad'] * 100, tab.loc[k, 'ret_anualizado'] * 100), (dx, dy), textcoords='offset points', fontsize=9.5, ha='right' if k == 'GC=F' else 'left')
 ax.axhline(RF * 100, color=ARENA, ls=(0, (4, 3))); ax.text(ax.get_xlim()[1], RF * 100 + 2, ' tasa libre de riesgo', ha='right', fontsize=9, color=GRIS)
 ax.set_xlabel("volatilidad anual (%)"); ax.set_ylabel("retorno anualizado (%)"); ax.set_title("Riesgo y retorno de cada activo, 2024", pad=14)
 from matplotlib.lines import Line2D
-ax.legend(handles=[Line2D([], [], marker='o', ls='', color=c, label=l) for l, c in COL.items()], loc='upper left')
+ax.legend(handles=[Line2D([], [], marker='o', ls='', color=c, label=l) for l, c in COL.items()], loc='center right', fontsize=9)
 fig.tight_layout(rect=(0, .04, 1, 1)); guardar(fig, "bloomberg-4-riesgo-retorno", NOTA)
 
 C = R[U].corr()
-fig, ax = plt.subplots(figsize=(8.2, 6.6)); ax.grid(False)
+fig, ax = plt.subplots(figsize=(9.6, 8.2)); ax.grid(False)
 im = ax.imshow(C.values, cmap=plt.matplotlib.colors.LinearSegmentedColormap.from_list('c', ['#f4f6fa', '#9aa6b8', '#101b30']), vmin=-.2, vmax=1)
 nm = [NOM[k].replace(' (futuro)', '').replace('Petróleo WTI', 'Petróleo').replace('Freeport-McMoRan', 'Freeport').replace('Southern Copper', 'S. Copper') for k in U]
+nm = [x.replace('Mercados emergentes (ETF)', 'Emergentes').replace('Bonos del Tesoro 20+ años (ETF)', 'Bonos largos').replace('Perú (ETF)', 'Perú') for x in nm]
 ax.set_xticks(range(len(U)), nm, rotation=40, ha='right', fontsize=9.5); ax.set_yticks(range(len(U)), nm, fontsize=9.5)
 for i in range(len(U)):
     for j in range(len(U)): ax.text(j, i, f"{C.values[i, j]:.2f}", ha='center', va='center', fontsize=8.5, color='white' if C.values[i, j] > .55 else INK)
@@ -102,12 +106,12 @@ ax.set_title("Correlación de los retornos diarios, 2024", pad=14)
 fig.tight_layout(rect=(0, .04, 1, 1)); guardar(fig, "bloomberg-5-correlaciones", NOTA)
 
 fig, ax = plt.subplots(figsize=(10, 5.6))
-ax.scatter(nube[:, 0] * 100, nube[:, 1] * 100, s=7, color=ARENA, alpha=.6, label="carteras al azar (tope 40 %)", zorder=2)
+ax.scatter(nube[:, 0] * 100, nube[:, 1] * 100, s=7, color=ARENA, alpha=.6, label="carteras al azar (tope 25 %)", zorder=2)
 ax.plot(fr[:, 0] * 100, fr[:, 1] * 100, color=AZUL, lw=2.6, label="frontera eficiente", zorder=4)
 for w, l, m, c in [(w_eq, 'pesos iguales', 's', GRIS), (w_mv, 'mínima varianza', 'D', AZUL), (w_ms, 'máximo Sharpe', '*', COBRE)]:
     x, y = pt(w); ax.scatter(x * 100, y * 100, s=170 if m == '*' else 90, marker=m, color=c, zorder=5, label=l)
 x, y = R['SPY'].std() * np.sqrt(A), stats(R['SPY'])['ret_anualizado']; ax.scatter(x * 100, y * 100, s=90, marker='o', color='white', edgecolor=INK, zorder=5, label="S&P 500")
-ax.set_xlabel("volatilidad anual (%)"); ax.set_ylabel("retorno anualizado (%)"); ax.set_title("Frontera eficiente con 10 activos, 2024 (dentro de muestra)", pad=14)
+ax.set_xlabel("volatilidad anual (%)"); ax.set_ylabel("retorno anualizado (%)"); ax.set_title("Frontera eficiente con 20 activos, 2024 (dentro de muestra)", pad=14)
 ax.legend(loc='lower right', fontsize=9.5); fig.tight_layout(rect=(0, .04, 1, 1)); guardar(fig, "bloomberg-6-frontera", NOTA + " Pesos estimados con los mismos datos.")
 
 fig, (a1, a2) = plt.subplots(2, 1, figsize=(10, 6.6), sharex=True, gridspec_kw={'height_ratios': [2, 1]})
@@ -131,7 +135,7 @@ Análisis con **datos reales de mercado de 2024** (Yahoo Finance, precios ajusta
 
 - Retornos diarios simples; anualización con 252 días. Tasa libre de riesgo: promedio de 2024 de la letra del Tesoro a 13 semanas (^IRX), {RF*100:.2f} %.
 - Sharpe = (retorno anualizado − tasa libre) / volatilidad anual. Caída máxima = peor descenso desde un máximo previo.
-- Carteras de solo posiciones largas, con tope de 40 % por activo, sobre 10 activos: Apple, Microsoft, Nvidia, JPMorgan, Exxon, Freeport, Southern Copper y los futuros de cobre, oro y petróleo WTI.
+- Carteras de solo posiciones largas, con tope de 25 % por activo, sobre 20 activos: 7 acciones (Apple, Microsoft, Nvidia, JPMorgan, Exxon, Freeport, Southern Copper), ETF de Perú y de mercados emergentes, bonos del Tesoro de largo plazo, metales (cobre, oro, plata), energía (petróleo, gas natural) y agricultura (maíz, soya, trigo, café, cacao) WTI.
 - Frontera eficiente y carteras de mínima varianza y máximo Sharpe con optimización (SLSQP).
 - **Prueba fuera de muestra:** los pesos se estiman con enero–junio y se evalúan en julio–diciembre.
 
