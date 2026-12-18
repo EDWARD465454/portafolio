@@ -14,7 +14,7 @@ El nivel de riesgo de incendio por quemas agrícolas de la semana siguiente en u
 4. **Calibración.** Verificar que «riesgo alto» signifique lo mismo en distintas temporadas.
 5. **Importancia de variables.** Explicar qué variables mueven la alerta, para poder contárselo a las familias y a las autoridades.
 
-Las figuras del README muestran el *formato* de estas evaluaciones con datos sintéticos.
+Aún no hay resultados del modelo; esta carpeta documenta el diseño y el avance de la base.
 
 ## Del número al aviso
 
