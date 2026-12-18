@@ -7,7 +7,7 @@
 | Carpeta | Contenido |
 |---|---|
 | [`datos/`](datos/) | CSV con cada cifra y la fuente de cada fila |
-| [`codigo/`](codigo/) | `figuras.py` (gráficos) y `exportar_datos.py` (genera `lb-data.js`, que usa el sitio) |
+| [`codigo/`](codigo/) | `figuras.py` (gráficos), `analisis.py` (cálculos) y `exportar_datos.py` (genera `lb-data.js`, que usa el sitio) |
 | [`docs/`](docs/metodologia-y-fuentes.md) | Metodología, notas de lectura y lista de fuentes |
 
 ## Producción de cobre y molibdeno
@@ -30,6 +30,12 @@
 
 - Ingresos de 2025: **US$ 4,447 M**; EBITDA: **US$ 2,831 M** (margen de 64 %).
 - El costo C1 bajó de US$ 1.60 por libra (2023) a US$ 1.12 (2025); entre enero y septiembre de 2026 es de US$ 0.68 (no auditado).
+
+## Análisis cuantitativo (cálculo propio)
+
+![Análisis](../../img/fig/lasbambas-4-analisis.png)
+
+A partir de las cifras de arriba, sin supuestos adicionales: crecimiento anual compuesto de la producción 2016–2025 (**2.5 %**), caída del pico de 2017 al valle de 2022 (**−43.8 %**), recuperación 2022–2025 (**+61.2 %**), EBITDA por tonelada de cobre (**US$ 3,481 en 2018 → US$ 6,891 en 2025**) y apalancamiento operativo en 2025 (**2.8 veces**: el EBITDA subió 77.6 % con 27.2 % más de producción). El salto de 2025 mezcla volumen, precios y un menor costo C1; con tres años con dato no se separa cada efecto. Detalle y límites en [`docs/analisis-cuantitativo.md`](docs/analisis-cuantitativo.md); código en [`codigo/analisis.py`](codigo/analisis.py); resultados en [`datos/derivados.csv`](datos/derivados.csv).
 
 ## Operación y comunidad
 

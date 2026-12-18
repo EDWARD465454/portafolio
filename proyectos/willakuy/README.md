@@ -13,7 +13,8 @@
 | Base de detecciones de calor VIIRS 2013–2025 en Apurímac | **Hecho** ([`datos/`](datos/)) |
 | Análisis: dónde y cuándo se concentra el fuego | **Hecho** (figuras abajo) |
 | Base ampliada con clima, vegetación e historial de quemas | En curso (ver [`docs/diseno-de-la-base.md`](docs/diseno-de-la-base.md)) |
-| Modelo de riesgo semanal | Pendiente (ver [`docs/enfoque-del-modelo.md`](docs/enfoque-del-modelo.md)) |
+| Línea de base «solo calendario» (AUC 0.82) | **Hecho** |
+| Modelo de riesgo semanal con clima y vegetación | Pendiente (ver [`docs/enfoque-del-modelo.md`](docs/enfoque-del-modelo.md)) |
 | Prototipo: mapa de propagación y aviso semanal | Diseño; **aún no construido** |
 | Versión del aviso en quechua | En preparación |
 | Anuncio de los 12 equipos seleccionados | Enero 2027 |
@@ -51,6 +52,12 @@ Un aviso semanal, corto, en castellano y quechua, dirigido a las familias agricu
 | ![Calor](../../img/fig/willakuy-8-mapa-calor.png) | Curahuasi, mes por mes |
 
 **Fuente y método:** NASA VIIRS 375 m vía Global Forest Watch (`nasa_viirs_fire_alerts`, v20240815, consultado el 16 de diciembre de 2026), cruzado con los límites distritales del INEI 2021. Detalle en la hoja «Fuentes y método» de [`datos/focos_viirs_apurimac_2013-2025.xlsx`](datos/focos_viirs_apurimac_2013-2025.xlsx). Es una reconstrucción independiente de la base: sus cifras pueden diferir de conteos hechos con otras reglas de satélite, confianza o cartografía.
+
+## Línea de base: cuánto se anticipa solo con el calendario
+
+![Línea de base](../../img/fig/willakuy-9-linea-base.png)
+
+Para cada año se predijo qué semanas de Curahuasi tendrían al menos una detección usando solo lo ocurrido en los otros 12 años (validación dejando un año fuera; 676 semanas, 186 con foco). Resultado: **AUC 0.82** (0.74 a 0.95 según el año) y error de predicción (Brier) **0.145 frente a 0.199** sin calendario. En la temporada, las detecciones semanales están muy dispersas (varianza ≈ 21 veces el promedio). Un modelo con clima y vegetación tendrá que superar esta línea de base. Código en [`codigo/figuras.py`](codigo/figuras.py); frecuencias por semana en [`datos/linea_base_calendario.csv`](datos/linea_base_calendario.csv).
 
 ## Herramientas
 
