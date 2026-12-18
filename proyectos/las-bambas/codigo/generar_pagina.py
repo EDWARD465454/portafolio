@@ -54,6 +54,7 @@ var EN={{{en}}};
 </script>
 <script src="lb-data.js"></script>
 <script src="las-bambas/lb.js"></script>
+<script src="lightbox.js"></script>
 <script>
 (function(){{
 var nodes=[].slice.call(document.querySelectorAll('[data-i]')),es={{}};nodes.forEach(function(n){{es[n.dataset.i]=n.innerHTML}});
@@ -62,10 +63,7 @@ function setLang(l){{window.lang=l;document.documentElement.lang=l;nodes.forEach
 try{{localStorage.setItem('lang',l)}}catch(e){{}}if(window.lbRender)window.lbRender()}}
 [].forEach.call(document.querySelectorAll('.lang button'),function(b){{b.addEventListener('click',function(){{setLang(b.dataset.lang)}})}});
 if(window.lang==='en')setLang('en');
-var lb=document.getElementById('lb');
-function open(src,alt,wide){{lb.classList.toggle('wide',!!wide);lb.querySelector('img').src=src;lb.querySelector('img').alt=alt||'';try{{lb.showModal()}}catch(e){{lb.setAttribute('open','')}}}}
-[].forEach.call(document.querySelectorAll('[data-zoom]'),function(f){{f.addEventListener('click',function(){{var im=f.querySelector('img');open(f.dataset.zoom,im?im.alt:'')}})}});
-lb.addEventListener('click',function(){{lb.close()}});document.getElementById('lbx').addEventListener('click',function(){{lb.close()}});
+[].forEach.call(document.querySelectorAll('[data-zoom]'),function(f){{f.addEventListener('click',function(){{var im=f.querySelector('img');window.openLb(f.dataset.zoom,im?im.alt:'')}})}});
 var rv=[].slice.call(document.querySelectorAll('.rv'));
 if('IntersectionObserver' in window){{rv.forEach(function(e){{if(e.getBoundingClientRect().top>innerHeight*.92)e.classList.add('pre')}});
 var io=new IntersectionObserver(function(x){{x.forEach(function(en){{if(en.isIntersecting){{en.target.classList.remove('pre');io.unobserve(en.target)}}}})}},{{threshold:.1}});
