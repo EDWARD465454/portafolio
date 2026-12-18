@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=JetBrains+Mono:wght@400;500&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* Papel crema, tinta azul marino y cobre. Una sola jugada fuerte: el hero con la hoja de cálculo viva (tornado y Monte Carlo). */
-:root{--paper:#f2eee4;--paper2:#e9e3d4;--card:#fbf9f3;--ink:#101b30;--muted:#5b6578;--line:#d8d0bd;--cu:#b4572b;--cu2:#c9743f;--navy:#0d192b;--navy2:#13233b;--gold:#d8a64b;--green:#2e5d47;--sand:#b9a98a;
+:root{--paper:#f2eee4;--paper2:#e9e3d4;--card:#fbf9f3;--ink:#101b30;--muted:#5b6578;--line:#d8d0bd;--cu:#b4572b;--cu2:#c9743f;--navy:#0d192b;--navy2:#13233b;--gold:#d8a64b;--green:#3b4f73;--sand:#b9a98a;
 --display:"Newsreader",Georgia,"Times New Roman",serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;--body:"Geist","Segoe UI",system-ui,Arial,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
@@ -64,7 +64,7 @@ header.nav{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(242,23
 .win{background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 24px 50px -22px rgba(16,27,48,.35);overflow:hidden;animation:rise 1s .35s both}
 .win .bar{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--paper2);font-family:var(--mono);font-size:11px;color:var(--muted)}
 .win .bar i{width:10px;height:10px;border-radius:50%;display:block}
-.win .bar i:nth-child(1){background:#d8624a}.win .bar i:nth-child(2){background:#e0b04a}.win .bar i:nth-child(3){background:#6aa26f}
+.win .bar i:nth-child(1){background:#d8624a}.win .bar i:nth-child(2){background:#e0b04a}.win .bar i:nth-child(3){background:#7f93b8}
 .win .bar span{margin-left:8px}
 .win .body{padding:16px 16px 12px}
 .win .lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
@@ -176,7 +176,7 @@ dialog#dlg[open]{animation:dl .35s cubic-bezier(.2,.7,.2,1)}
 @media (prefers-reduced-motion:reduce){.pv .dr{stroke-dashoffset:0}.pv .fa,.pv .dt,.pv .dd{opacity:1;transform:none}.pv .fa{opacity:.1}}
 .pcd{overflow:hidden}.pcd::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#22365a,#8b97ac);transform:scaleX(0);transform-origin:0 50%;transition:transform .45s cubic-bezier(.2,.7,.2,1)}.pcd:hover::after,.pcd:focus-visible::after{transform:scaleX(1)}
 </style><style>
-.pv svg .t{font-size:6.9px;fill:#5b6578;letter-spacing:.07em;text-transform:uppercase}.pv svg .tb{fill:#101b30}.pv svg .tc{fill:#b4572b}.pv svg .tg{fill:#2e5d47}.pv svg .tw{fill:#f7f3ec}.pv svg .tn{font-size:7.1px}.pv svg .t:not(.tw){paint-order:stroke;stroke:#f9f6ee;stroke-width:2.2px;stroke-linejoin:round}.pv svg .tm{fill:#8a8472}
+.pv svg .t{font-size:6.9px;fill:#5b6578;letter-spacing:.07em;text-transform:uppercase}.pv svg .tb{fill:#101b30}.pv svg .tc{fill:#b4572b}.pv svg .tg{fill:#3b4f73}.pv svg .tw{fill:#f7f3ec}.pv svg .tn{font-size:7.1px}.pv svg .t:not(.tw){paint-order:stroke;stroke:#f9f6ee;stroke-width:2.2px;stroke-linejoin:round}.pv svg .tm{fill:#8a8472}
 .pv{padding:8px 8px 4px;background:#f7f3ec}
 .pv .ct2{stroke-dasharray:1;stroke-dashoffset:1}.pcd.on .pv .ct2{animation:draw 1.8s cubic-bezier(.4,0,.2,1) forwards}
 .pv .rb,.pv .fa2{opacity:0}.pcd.on .pv .rb,.pcd.on .pv .fa2{animation:fin .9s forwards}
@@ -345,7 +345,7 @@ footer{padding:30px 0 50px;font-family:var(--mono);font-size:12px;color:var(--mu
 .fm input:focus,.fm textarea:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px rgba(216,166,75,.18)}
 .fm .sub{font:inherit;font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;background:var(--gold);color:#101b30;border:0;border-radius:6px;padding:17px;cursor:pointer;display:flex;justify-content:center;gap:10px;transition:transform .2s,filter .2s}
 .fm .sub:hover{filter:brightness(1.07);transform:translateY(-2px)}.fm .sub b{transition:transform .2s}.fm .sub:hover b{transform:translateX(4px)}
-.fok{margin:0;font-size:13.5px;color:#9fd0b4;min-height:1em}
+.fok{margin:0;font-size:13.5px;color:#b9c4dc;min-height:1em}
 @media (max-width:900px){.cg{grid-template-columns:1fr;gap:34px}}
 </style><style>
 #contacto{background:#0a1322;color:#e8edf6;padding:104px 0 10px;margin-top:90px;position:relative}
@@ -395,11 +395,6 @@ footer{padding:30px 0 50px;font-family:var(--mono);font-size:12px;color:var(--mu
 <div class="sh rv"><div class="eyebrow" data-i="bm_e">Caso de estudio · Apurímac</div><h2 data-i="bm_h" data-h>Las Bambas, el <em>cobre</em> que conozco de cerca.</h2><p data-i="bm_p">Una mina de cobre a tajo abierto en mi región. Reúno aquí cifras públicas de producción, finanzas, empleo y logística, cada una con su fuente, para entender cómo se valora, se financia y se gestiona.</p></div>
 <div class="df lk" style="margin:22px 0 30px"><a class="b" href="./">← <span data-i="lb_back">Portafolio</span></a><a class="b" href="https://github.com/EDWARD465454/portafolio/tree/main/proyectos/las-bambas" target="_blank" rel="noopener"><span data-i="lb_gh">Datos y código en GitHub</span> ↗</a></div><div class="bm rv">
 <figure class="bmv ph" data-zoom="img/bambas-aerea.jpg"><img src="img/bambas-aerea.jpg" alt="Vista aérea de la planta y el entorno de Las Bambas, Apurímac" loading="lazy"><div class="bmc"><span class="chip3"><img src="img/mmg-las-bambas.jpg" alt="MMG Las Bambas"></span></div></figure>
-<div class="gal">
-<figure class="ph" data-zoom="img/bambas-equipo.jpg"><img src="img/bambas-equipo.jpg" alt="Equipo en terreno con equipo de topografía en Las Bambas" loading="lazy"></figure>
-<figure class="ph" data-zoom="img/bambas-compromiso.jpg"><img src="img/bambas-compromiso.jpg" alt="Equipo reunido con una pancarta «Compromiso cumplido»" loading="lazy"></figure>
-
-</div>
 <div class="bmi">
 <div class="bf"><small data-i="bm_l1">Ubicación</small><span data-i="bm_v1">Apurímac · provincia de Cotabambas · distrito de Challhuahuacho</span></div>
 <div class="bf"><small data-i="bm_l2">Mineral</small><span data-i="bm_v2">Cobre</span></div>
@@ -407,13 +402,13 @@ footer{padding:30px 0 50px;font-family:var(--mono);font-size:12px;color:var(--mu
 <div class="bf"><small data-i="bm_l4">Mi vínculo</small><span data-i="bm_v4">Natural de la zona. Trabajé en la Municipalidad Distrital de Challhuahuacho, haciendo seguimiento de inversión pública.</span></div>
 <div class="bq"><small data-i="bm_l5">Qué miro en un proyecto como este</small>
 <div class="bt"><a href="./#ejercicio"><b>Cu</b><span data-i="bm_t1">Precio del cobre</span></a><a href="./#ejercicio"><b>%</b><span data-i="bm_t2">Ley de cabeza</span></a><a href="./#ejercicio"><b>$</b><span data-i="bm_t3">OPEX y CAPEX</span></a><a href="./#ejercicio"><b>↗</b><span data-i="bm_t4">Recuperación</span></a></div></div>
-<p class="bn" data-i="bm_n">Información pública, con la fuente de cada cifra en la sección de abajo. Mi ejercicio de modelo (más arriba) es un ejemplo metodológico y no usa datos de la mina.</p>
+<p class="bn" data-i="bm_n">Cifras públicas, cada una con su fuente en la página de Las Bambas. El ejercicio de modelo de más arriba usa supuestos propios.</p>
 </div></div><div class="lbd openmore" id="lbd"></div></div></section>
 </main>
 <dialog id="lb" aria-label="Imagen ampliada"><button id="lbx" type="button" aria-label="Cerrar">×</button><div class="lbw"><img alt=""></div></dialog>
 <script>
 var lang='es';try{lang=localStorage.getItem('lang')==='en'?'en':'es'}catch(e){}window.lang=lang;
-var EN={bm_e:"Case study · Apurímac",bm_h:"Las Bambas, the <em>copper</em> I know up close.",bm_l1:"Location",bm_l2:"Mineral",bm_l3:"Operator",bm_l4:"My link",bm_l5:"What I look at in a project like this",bm_n:"Public information, with the source of each figure in the section below. My model exercise (above) is a methodological example and does not use mine data.",bm_p:"An open-pit copper mine in my region. I gather here public figures on output, finance, jobs and logistics, each with its source, to understand how it is valued, financed and managed.",bm_t1:"Copper price",bm_t2:"Head grade",bm_t3:"OPEX and CAPEX",bm_t4:"Recovery",bm_v1:"Apurímac · Cotabambas province · Challhuahuacho district",bm_v2:"Copper",bm_v4:"From the area. I worked at the Challhuahuacho District Municipality, monitoring public investment.",n_bam:"Las Bambas",lb_back:"Portfolio",lb_gh:"Data and code on GitHub"};
+var EN={bm_e:"Case study · Apurímac",bm_h:"Las Bambas, the <em>copper</em> I know up close.",bm_l1:"Location",bm_l2:"Mineral",bm_l3:"Operator",bm_l4:"My link",bm_l5:"What I look at in a project like this",bm_n:"Public figures, each with its source on the Las Bambas page. The model exercise above uses my own assumptions.",bm_p:"An open-pit copper mine in my region. I gather here public figures on output, finance, jobs and logistics, each with its source, to understand how it is valued, financed and managed.",bm_t1:"Copper price",bm_t2:"Head grade",bm_t3:"OPEX and CAPEX",bm_t4:"Recovery",bm_v1:"Apurímac · Cotabambas province · Challhuahuacho district",bm_v2:"Copper",bm_v4:"From the area. I worked at the Challhuahuacho District Municipality, monitoring public investment.",n_bam:"Las Bambas",lb_back:"Portfolio",lb_gh:"Data and code on GitHub"};
 </script>
 <script src="lb-data.js"></script>
 <script src="las-bambas/lb.js"></script>
