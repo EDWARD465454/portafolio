@@ -1,0 +1,12 @@
+simbolo,activo,clase,retorno,ret_anualizado,volatilidad,sharpe,caida_maxima,beta_SPY,corr_cobre
+AAPL,Apple,Acción,0.3556,0.3572,0.2242,1.3723,-0.1535,0.9559,0.1275
+MSFT,Microsoft,Acción,0.145,0.1456,0.1995,0.4817,-0.1549,1.1871,0.0692
+NVDA,Nvidia,Acción,1.7887,1.8002,0.5251,3.3338,-0.2705,2.6526,0.1655
+JPM,JPMorgan,Acción,0.4263,0.4283,0.2352,1.6105,-0.1013,0.807,-0.0562
+XOM,Exxon Mobil,Acción,0.0867,0.0871,0.1914,0.1963,-0.1515,0.1958,0.1964
+FCX,Freeport-McMoRan,Acción minera,-0.0838,-0.0841,0.3493,-0.3826,-0.3017,1.1824,0.7065
+SCCO,Southern Copper,Acción minera,0.1127,0.1132,0.3719,0.1711,-0.2785,1.1536,0.7015
+HG=F,Cobre (futuro),Commodity,0.0302,0.0304,0.2255,-0.085,-0.2308,0.3222,1.0
+GC=F,Oro (futuro),Commodity,0.2738,0.275,0.1533,1.4702,-0.0824,0.2005,0.414
+CL=F,Petróleo WTI (futuro),Commodity,0.019,0.0191,0.2885,-0.1055,-0.2435,0.0533,0.2457
+SPY,S&P 500 (ETF),Índice,0.2559,0.257,0.1258,1.6498,-0.0841,1.0,0.1797
