@@ -3,6 +3,8 @@ Las metas son metas de diseño, no resultados: el piloto aún no se ejecutó."""
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
+import os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'comun'))
 from estilo import *
 
 aplicar()
@@ -31,13 +33,13 @@ guardar(fig, "grau-1-recorrido", NOTA)
 
 # 2 · Calendario del piloto (Gantt) ------------------------------------------------------
 act = [("Línea de base", [(0, 1)], AZUL), ("Orientación y preparación", [(0, 12)], VERDE), ("Transporte", [(0, 12)], VERDE),
-       ("Seguimiento semanal", [(1, 12)], COBRE), ("Resumen mensual", [(4, 1), (8, 1), (12, 1)], ORO), ("Evaluación final", [(11, 1)], AZUL)]
+       ("Seguimiento semanal", [(1, 11)], COBRE), ("Resumen mensual", [(3, 1), (7, 1), (11, 1)], ORO), ("Evaluación final", [(11, 1)], AZUL)]
 fig, ax = plt.subplots(figsize=(11, 4.2))
 for i, (n, tr, c) in enumerate(act):
     for ini, dur in tr: ax.barh(i, dur, left=ini, height=.56, color=c)
 ax.set_yticks(range(len(act)), [a[0] for a in act]); ax.invert_yaxis()
-ax.set_xticks([0, 4, 8, 12], ["Semana 0", "Mes 1", "Mes 2", "Mes 3"]); ax.set_xlim(0, 12.2)
-ax.grid(axis="y", visible=False); ax.set_title("Calendario del piloto: 3 meses (12 semanas)")
+ax.set_xticks([2, 6, 10], ["Mes 1", "Mes 2", "Mes 3"]); ax.set_xlim(0, 12)
+ax.grid(visible=False); ax.set_title("Calendario del piloto: 3 meses (12 semanas)")
 for x in (4, 8): ax.axvline(x, color=ARENA, lw=1, ls=(0, (4, 3)))
 fig.tight_layout(rect=(0, .05, 1, 1)); guardar(fig, "grau-2-calendario", NOTA)
 

@@ -1,5 +1,5 @@
-"""Descarga indicadores del Banco Mundial (Perú y Colombia) a datos/bm.csv."""
-import csv, json, subprocess, time
+"""Descarga indicadores del Banco Mundial (Perú y Colombia) a ../datos/bm.csv."""
+import csv, json, os, subprocess, time
 IND = {'SI.POV.GINI': 'Índice de Gini', 'SL.UEM.1524.ZS': 'Desempleo juvenil (15-24, %)',
        'NY.GDP.PCAP.PP.KD': 'PIB per cápita (PPA, USD const. 2021)',
        'SL.UEM.NEET.ZS': 'Jóvenes que ni estudian ni trabajan (%)',
@@ -16,5 +16,6 @@ for ind in IND:
         filas += [(ind, pais, int(x['date']), x['value']) for x in datos if x['value'] is not None]
         print(ind, pais, len(datos))
 filas.sort()
-with open('datos/bm.csv', 'w', newline='') as f:
+SALIDA = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'datos', 'bm.csv')
+with open(SALIDA, 'w', newline='') as f:
     w = csv.writer(f); w.writerow(['indicador', 'pais', 'anio', 'valor']); w.writerows(filas)

@@ -1,0 +1,53 @@
+# Mentoría a becarios de PRONABEC · Talentos en Acción
+
+> Voluntariado como **Talento Guía Académico** en *Talentos en Acción*, el programa de PRONABEC donde becarios se acompañan entre sí.
+
+![Portada](../../img/cover/men.jpg)
+
+## Estado del proyecto
+
+| Parte | Estado |
+|---|---|
+| Voluntariado realizado | Hecho (constancia emitida) |
+| Cifras de esta carpeta | Tomadas de la constancia |
+| Evidencias de las reuniones mensuales | No publicadas |
+
+## Mi rol
+
+Según la constancia, el rol tenía tres acciones: identificar las necesidades de los becarios, planificar actividades de mentoría con reuniones mensuales reportadas con evidencias, y reportar a tiempo las situaciones que requerían atención.
+
+![Rol](../../img/fig/pronabec-3-rol.png)
+
+## Las cifras
+
+- **70 sesiones** de mentoría.
+- **3 horas** por sesión, en promedio.
+- **210 horas** en total.
+- **Temas:** economía y econometría.
+
+![Sesiones](../../img/fig/pronabec-1-sesiones.png)
+
+![Horas acumuladas](../../img/fig/pronabec-2-horas.png)
+
+La curva de horas usa el promedio de 3 horas por sesión; no es el registro sesión por sesión.
+
+## Estructura
+
+```
+mentoria-pronabec/
+├── README.md
+└── codigo/figuras.py
+```
+
+## Cómo reproducir
+
+```bash
+pip install numpy matplotlib pillow
+python3 proyectos/mentoria-pronabec/codigo/figuras.py
+```
+
+## Enlaces
+
+- [Talentos en Acción, el voluntariado de PRONABEC](https://www.gob.pe/institucion/pronabec/noticias/987970-talentos-en-accion-descubre-el-voluntariado-del-pronabec-que-promueve-el-apoyo-entre-becarios-para-su-exito-academico-y-profesional)
+- [PRONABEC en gob.pe](https://www.gob.pe/institucion/pronabec/)
+- [Portafolio](https://edward465454.github.io/portafolio/)
