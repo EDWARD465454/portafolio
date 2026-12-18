@@ -55,3 +55,11 @@ python3 proyectos/mentoria-pronabec/codigo/figuras.py
 ## Contexto
 
 Matrícula bruta en educación superior de Perú y Colombia (Banco Mundial): `datos/matricula_superior_bm.csv`, `codigo/contexto.py`, figura `img/fig/pronabec-4-matricula.png`.
+
+## Evidencia publicada
+
+- `codigo/evidencia.py` grafica la deserción de becarios que reporta PRONABEC (38 % en 2012, 26 % en 2015, 9 % en 2018, 0.1 % en 2024; nota de Andina, 2024). Datos en `datos/desercion_pronabec.csv`.
+- Bettinger y Baker (NBER w16881): estudio aleatorizado de acompañamiento estudiantil en ocho universidades (más de 13,500 estudiantes).
+- Mapas: `proyectos/comun/mapas.py` (límites INEI/IGN simplificados).
+
+Pendiente de aportar: promedios antes y después, asistencia y gestiones resueltas del grupo (≈10 becarios).
