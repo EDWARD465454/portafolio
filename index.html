@@ -316,6 +316,7 @@ dialog#dlg{max-width:min(1000px,calc(100% - 24px))}
 .mk p{font-size:14px;margin:14px 0 10px;color:#e6e1d3}.mkq{border-top:1px dashed rgba(255,255,255,.25);padding-top:10px;font-size:12px;opacity:.8}.mkq small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
 .mkl{display:flex;gap:8px;justify-content:center;margin-top:14px}.mkl span{width:14px;height:14px;border-radius:50%;opacity:.3}.mkl .g{background:#5b6f8f}.mkl .y{background:#8b97ac}.mkl .r{background:#dfe5ef}.mkl .on{opacity:1}
 .mini{font-size:14px!important;color:var(--muted)}.todo2{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--cu)}
+.rsm{margin:18px 0 6px;display:grid;gap:12px}.rsm h4{font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
 .end{border-top:1px solid var(--line);padding-top:20px;display:grid;gap:14px}.nt{font-size:14px!important;color:var(--muted);border-left:3px solid var(--gold);padding-left:12px}
 .cdl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:12px 16px}.cdl b{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--cu)}.cdl span{flex:1 1 280px;font-size:14px;color:var(--muted)}
 dialog#lb{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh}dialog#lb::backdrop{background:rgba(8,14,26,.94)}
@@ -678,6 +679,7 @@ if(t){tip.textContent=t.getAttribute('data-tip');tip.style.opacity=1;tip.style.l
 
 /* Detalle de proyectos */
 function esc(s){return s}
+function RS(t,a,n){return '<div class="rsm"><h4>'+t+'</h4>'+stats(a)+'<p class="nt">'+n+'</p></div>'}
 function stats(a){return '<div class="stat">'+a.map(function(x){return '<div><b>'+x[0]+'</b><small>'+x[1]+'</small></div>'}).join('')+'</div>'}
 function bars(a){return '<div class="mb">'+a.map(function(x,i){return '<div class="mr"><span>'+x[0]+'</span><i><u style="width:'+x[1]+'%;animation-delay:'+(i*.12)+'s"></u></i><em>'+x[2]+'</em></div>'}).join('')+'</div>'}
 function flow(a){return '<div class="fw">'+a.map(function(x,i){return '<div class="fs2" style="animation-delay:'+(i*.1)+'s"><small>'+(i+1<10?'0':'')+(i+1)+'</small><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('')+'</div>'}
@@ -701,6 +703,7 @@ var S={};
 S.d2a={es:{tg:'Data2AIChallenge 2.0 · Finalista · 2026',t:'Willakuy: un aviso semanal contra incendios',cv:'img/cover/d2a.jpg',
 lead:'«Willakuy» significa «aviso» en quechua. La idea: que las familias agricultoras de Curahuasi (Abancay, Apurímac) reciban cada semana un mensaje corto, en castellano y quechua, que les diga qué tan alto es el riesgo de incendio.',
 st:[['ok','Finalista del reto · pitch virtual el 17 dic 2026'],['ok','Base de focos de calor 2013–2025 armada (Apurímac)'],['ok','Análisis de dónde y cuándo se concentra el fuego'],['ok','Línea de base del calendario medida: AUC 0.82'],['sim','Prototipo (mapa y aviso): diseño, aún sin construir'],['todo','Quechua: en preparación'],['todo','Selección de los 12 equipos: enero 2027']],
+rs:RS('Avances y resultados',[['1,254','detecciones de calor en Curahuasi, 2013–2025 (NASA VIIRS)'],['91 %','cae entre junio y octubre'],['AUC 0.82','línea de base solo con calendario']],'Análisis propio sobre datos abiertos de focos de calor. Falta el modelo con clima y vegetación y el prototipo, aún no construidos. No es resultado oficial del reto.'),
 ch:[
 ['El problema','En zonas agrícolas como Curahuasi, las quemas para preparar el terreno pueden salirse de control y volverse incendios. Hoy una familia no tiene una forma simple de saber en qué semanas el riesgo es mayor. Este es el lugar y la lámina con que presentamos la propuesta.',PH(Ph+'curahuasi-mapa.png','Distrito de Curahuasi (ubigeo 03100), provincia de Abancay, Apurímac.')+PH(Ph+'willakuy-lamina.png','Lámina de nuestra propuesta ante el reto.')],
 ['La idea, paso a paso','Datos abiertos entran por un lado y sale un aviso por el otro. En el medio, un modelo estima el riesgo de cada semana en tres niveles: bajo, medio y alto.',flow([['Datos','Clima, focos de calor, vegetación e historial de quemas'],['Base','Limpieza y unión por distrito y por semana'],['Modelo','Riesgo semanal: bajo, medio o alto'],['Aviso','Mensaje corto en castellano y quechua'],['Familias','SMS, WhatsApp o radio en Curahuasi']])+'<p class="mini">Los tres primeros pasos son trabajo con datos; los dos últimos son lo que recibe la familia.</p>'],
@@ -718,6 +721,7 @@ logos:LG,note:'Los gráficos usan detecciones reales de calor NASA VIIRS (2013�
 en:{tg:'Data2AIChallenge 2.0 · Finalist · 2026',t:'Willakuy: a weekly alert against fires',cv:'img/cover/d2a.jpg',
 lead:'“Willakuy” means “notice” in Quechua. The idea: farming families in Curahuasi (Abancay, Apurímac) get a short weekly message, in Spanish and Quechua, telling them how high the fire risk is.',
 st:[['ok','Challenge finalist · virtual pitch on Dec 17, 2026'],['ok','Heat-detection base 2013–2025 built (Apurímac)'],['ok','Analysis of where and when fire concentrates'],['ok','Calendar baseline measured: AUC 0.82'],['sim','Prototype (map and notice): design, not built yet'],['todo','Quechua: in preparation'],['todo','Selection of the 12 teams: January 2027']],
+rs:RS('Progress and results',[['1,254','heat detections in Curahuasi, 2013–2025 (NASA VIIRS)'],['91%','fall between June and October'],['AUC 0.82','calendar-only baseline']],'My own analysis of open heat-detection data. The model with weather and vegetation and the prototype are not built yet. Not an official challenge result.'),
 ch:[
 ['The problem','In farming areas like Curahuasi, burning to prepare the land can get out of control and become wildfires. Families have no simple way to know which weeks are riskier. This is the place and the slide we used to present the proposal.',PH(Ph+'curahuasi-mapa.png','Curahuasi district (ubigeo 03100), Abancay province, Apurímac.')+PH(Ph+'willakuy-lamina.png','Slide from our proposal to the challenge.')],
 ['The idea, step by step','Open data goes in at one end and a notice comes out the other. In between, a model estimates each week’s risk on three levels: low, medium and high.',flow([['Data','Weather, heat hotspots, vegetation and burn history'],['Base','Cleaning and joining by district and week'],['Model','Weekly risk: low, medium or high'],['Notice','Short message in Spanish and Quechua'],['Families','SMS, WhatsApp or radio in Curahuasi']])+'<p class=\"mini\">The first three steps are data work; the last two are what the family receives.</p>'],
@@ -735,6 +739,7 @@ logos:LG,note:'Charts use real NASA VIIRS heat detections (2013–2025). They ar
 S.cies={es:{tg:'VII Concurso Nacional de Ensayos · Finalista · 2026',t:'CIES: jóvenes, capacitación y primer empleo',cv:'img/cover/cies.jpg',
 lead:'La pregunta del concurso fue: ¿qué necesita el Perú para alcanzar una prosperidad compartida hacia el 2031? Mi ensayo se enfoca en los jóvenes: cómo pasar de la capacitación a un empleo productivo.',
 st:[['ok','Ensayo presentado (23 nov 2026) · finalista'],['ok','Texto completo y referencias publicados'],['ok','Contexto con datos reales (Banco Mundial)'],['todo','Piloto propuesto: aún sin ejecutar']],
+rs:RS('Avances y resultados',[['84.9 %','de ocupados de 14 a 24 años con empleo informal, 2025 (INEI)'],['12 meses','ventana del indicador 3691 del MEF'],['2.º año','propuesta: medir empleo formal posterior']],'Ensayo y cálculos propios con datos del Banco Mundial e INEI. El piloto propuesto aún no se ejecutó.'),
 ch:[
 ['La pregunta del concurso','El CIES (Consorcio de Investigación Económica y Social) convoca a jóvenes menores de 30 años. El primer premio es de S/ 2,000 más una beca de un programa de extensión.',PH(Ph+'cies-afiche-2.jpg','Afiche de la convocatoria.')+PH(Ph+'cies-afiche-1.jpg','Afiche con las bases.')],
 ['Mi ensayo','Se titula «Más allá de los doce meses: persistencia formal e inclusión en la capacitación juvenil». La pregunta que me hice: cuando el Estado capacita a jóvenes para el trabajo, ¿cómo sabe que el empleo conseguido dura y que llega también a quienes tienen más barreras?',stats([['84.9 %','de los ocupados de 14 a 24 años tenía empleo informal en 2025 (INEI)'],['12 meses','es la ventana del indicador 3691 del MEF'],['207','estudios revisados por Card, Kluve y Weber (2018)']])],
@@ -753,6 +758,7 @@ note:'Las cifras del ensayo vienen de las fuentes citadas en su lista de referen
 en:{tg:'VII National Essay Competition · Finalist · 2026',t:'CIES: youth, training and first jobs',cv:'img/cover/cies.jpg',
 lead:'The contest asked: what does Peru need to achieve shared prosperity by 2031? My essay focuses on young people: how to move from training into productive employment.',
 st:[['ok','Essay submitted (Nov 23, 2026) · finalist'],['ok','Full text and references published'],['ok','Context with real data (World Bank)'],['todo','Proposed pilot: not yet run']],
+rs:RS('Progress and results',[['84.9%','of employed aged 14–24 in informal work, 2025 (INEI)'],['12 months','window of MEF indicator 3691'],['Year 2','proposal: measure later formal employment']],'Essay and own calculations with World Bank and INEI data. The proposed pilot has not been run.'),
 ch:[
 ['The contest question','CIES (Economic and Social Research Consortium) invites people under 30. First prize is S/ 2,000 plus a scholarship for an extension program.',PH(Ph+'cies-afiche-2.jpg','Call for entries poster.')+PH(Ph+'cies-afiche-1.jpg','Poster with the rules.')],
 ['My essay','Titled “Beyond twelve months: formal persistence and inclusion in youth training”. The question I asked: when the State trains young people for work, how does it know the job lasts and also reaches those with the most barriers?',stats([['84.9%','of employed 14–24-year-olds held informal jobs in 2025 (INEI)'],['12 months','is the window of the MEF’s indicator 3691'],['207','studies reviewed by Card, Kluve and Weber (2018)']])],
@@ -771,6 +777,7 @@ note:'Essay figures come from the sources in its reference list. Charts use real
 S.asp={es:{tg:'Aspire Leaders Program · Cohorte 4 · 2026',t:'Puente Salud Grau',cv:'img/cover/asp.jpg',
 lead:'Un piloto de tres meses para acompañar a hasta 30 familias rurales de Progreso (provincia de Grau, Apurímac) en todos los pasos hasta una consulta médica especializada, en español y quechua.',
 st:[['ok','Propuesta diseñada (actividades, presupuesto, indicadores)'],['sim','Metas de diseño, no resultados'],['todo','Piloto aún sin ejecutar']],
+rs:RS('Avances y resultados',[['30','familias como máximo en el piloto'],['12','semanas de acompañamiento'],['≥ 70 %','asistencia a citas (meta de diseño)']],'Propuesta diseñada con actividades, presupuesto e indicadores. Las cifras son metas de diseño, no resultados: el piloto no se ha ejecutado.'),
 ch:[
 ['El lugar','Grau es una provincia de Apurímac. La propuesta se pensó para familias rurales de Progreso, donde el idioma y el transporte hacen difícil llegar a la atención.',PH(Ph+'grau-arco.jpg','Entrada a la provincia de Grau.')+PH(Ph+'grau-mapa.png','Grau, dentro de Apurímac.')],
 ['Dónde se pierde la familia','Ir a una consulta especializada parece un solo paso, pero son cuatro, y en cada uno puede quedarse atrás una familia. El piloto pone una ayuda concreta en cada uno.',REC([['Orientación','¿A dónde voy y qué documentos llevo?','Sesiones y guías en español y quechua'],['Preparación','Trámites y citas que se olvidan','Lista de verificación y recordatorios'],['Transporte','Llegar al establecimiento cuesta tiempo y dinero','Ayuda para organizar el traslado'],['Seguimiento','Nadie registra si la familia asistió','Llamada y registro de dificultades']],'es')],
@@ -780,6 +787,7 @@ links:[['Aspire Leaders Program','https://www.aspireleaders.org/']],logos:LGs('a
 en:{tg:'Aspire Leaders Program · Cohort 4 · 2026',t:'Puente Salud Grau',cv:'img/cover/asp.jpg',
 lead:'A three-month pilot to guide up to 30 rural families in Progreso (Grau province, Apurímac) through every step to a specialist medical appointment, in Spanish and Quechua.',
 st:[['ok','Proposal designed (activities, budget, indicators)'],['sim','Design targets, not results'],['todo','Pilot not yet run']],
+rs:RS('Progress and results',[['30','families at most in the pilot'],['12','weeks of support'],['≥ 70%','appointment attendance (design target)']],'Proposal designed with activities, budget and indicators. Figures are design targets, not results: the pilot has not been run.'),
 ch:[
 ['The place','Grau is a province of Apurímac. The proposal was designed for rural families in Progreso, where language and transport make it hard to reach care.',PH(Ph+'grau-arco.jpg','Entrance to Grau province.')+PH(Ph+'grau-mapa.png','Grau, within Apurímac.')],
 ['Where families get lost','Getting to a specialist looks like one step but it is four, and a family can fall behind at any of them. The pilot puts concrete help at each.',REC([['Orientation','Where do I go and what documents do I bring?','Sessions and guides in Spanish and Quechua'],['Preparation','Paperwork and appointments that get forgotten','Checklist and reminders'],['Transport','Getting to the facility costs time and money','Help organizing the trip'],['Follow-up','Nobody records whether the family attended','Phone call and log of difficulties']],'en')],
@@ -789,6 +797,7 @@ links:[['Aspire Leaders Program','https://www.aspireleaders.org/']],logos:LGs('a
 S.men={es:{tg:'Voluntariado · PRONABEC · 2025',t:'Mentoría a becarios de PRONABEC',cv:'img/cover/men.jpg',
 lead:'Fui Talento Guía Académico en Talentos en Acción, el voluntariado de PRONABEC donde becarios se acompañan entre sí: 70 sesiones de mentoría en economía y econometría, unas 210 horas.',
 st:[['ok','Voluntariado realizado'],['ok','Cifras tomadas de mi constancia']],
+rs:RS('Avances y resultados',[['70','sesiones de mentoría'],['210','horas'],['Economía y econometría','áreas acompañadas']],'Cifras tomadas de mi constancia de voluntariado.'),
 ch:[
 ['El programa','Talentos en Acción es el voluntariado de PRONABEC que promueve el apoyo entre becarios para su éxito académico y profesional.',PH(Ph+'talentos-banner.jpg','Talentos en Acción, PRONABEC.')],
 ['Mi rol','Según mi constancia, mi labor tenía tres acciones: identificar necesidades de los becarios, planificar actividades de mentoría con reuniones mensuales reportadas con evidencias, y reportar a tiempo las situaciones que requerían atención.',flow([['Identificar','Las necesidades de cada becario'],['Planificar','Actividades de mentoría con reuniones mensuales y evidencias'],['Reportar','A tiempo, las situaciones que requieren atención']])],
@@ -798,6 +807,7 @@ links:[['Talentos en Acción, el voluntariado de PRONABEC','https://www.gob.pe/i
 en:{tg:'Volunteering · PRONABEC · 2025',t:'PRONABEC scholar mentoring',cv:'img/cover/men.jpg',
 lead:'I was an Academic Guide Talent in Talentos en Acción, PRONABEC’s volunteer program where scholars support each other: 70 mentoring sessions in economics and econometrics, about 210 hours.',
 st:[['ok','Volunteering completed'],['ok','Figures taken from my certificate']],
+rs:RS('Progress and results',[['70','mentoring sessions'],['210','hours'],['Economics and econometrics','areas covered']],'Figures taken from my volunteering certificate.'),
 ch:[
 ['The program','Talentos en Acción is PRONABEC’s volunteer program promoting peer support among scholars for academic and professional success.',PH(Ph+'talentos-banner.jpg','Talentos en Acción, PRONABEC.')],
 ['My role','According to my certificate, my work had three actions: identify scholars’ needs, plan mentoring activities with monthly meetings reported with evidence, and report on time any situation needing attention.',flow([['Identify','Each scholar’s needs'],['Plan','Mentoring activities with monthly meetings and evidence'],['Report','On time, any situation needing attention']])],
@@ -807,6 +817,7 @@ links:[['Talentos en Acción, PRONABEC’s volunteer program','https://www.gob.p
 S.blo={es:{tg:'Bloomberg for Education · 2024',t:'Bloomberg Global Trading Challenge',cv:'img/cover/blo.jpg',
 lead:'Competencia internacional de trading para estudiantes. Participación del equipo The Stochastics Fantastics de la UPC, que integré.',
 st:[['ok','Participación en la competencia (equipo de la UPC)'],['ok','Análisis de acciones y commodities con datos reales de 2024 (hecho ahora, con código y base de datos)'],['todo','Posiciones y resultados del equipo: se agregarán con sus datos reales']],
+rs:RS('Avances y resultados',[['10 activos','más el S&P 500; 252 días de 2024'],['+10.0 %','cartera máx. Sharpe jul–dic fuera de muestra'],['+7.4 %','S&P 500 en el mismo tramo']],'Análisis del método con datos públicos de mercado. No son posiciones ni resultados oficiales del equipo.'),
 ch:[
 ['La competencia','Impulsada por Bloomberg for Education. El equipo The Stochastics Fantastics, de la Universidad Peruana de Ciencias Aplicadas (UPC), reunió a cinco estudiantes y un asesor docente. Fue un trabajo en equipo.',PH(Ph+'bloomberg-gtc.jpg','Bloomberg Global Trading Challenge.')+PH(Ph+'bloomberg-sala.jpg','Sala con terminales de trading (foto aportada).')],
 ['Qué muestra y qué no','Las siguientes secciones son un análisis del método de portafolio con precios reales de 2024 (Yahoo Finance, precios ajustados, 252 días) de 10 activos: Apple, Microsoft, Nvidia, JPMorgan, Exxon, Freeport, Southern Copper y futuros de cobre, oro y petróleo, más el S&P 500 como referencia. No son las posiciones ni los resultados oficiales del equipo en la competencia.'],
@@ -820,6 +831,7 @@ links:[['Nota de Bloomberg sobre el Global Trading Challenge','https://www.bloom
 en:{tg:'Bloomberg for Education · 2024',t:'Bloomberg Global Trading Challenge',cv:'img/cover/blo.jpg',
 lead:'An international student trading competition. The UPC team The Stochastics Fantastics took part, and I was a member.',
 st:[['ok','Took part in the competition (UPC team)'],['ok','Analysis of stocks and commodities with real 2024 data (done now, with code and database)'],['todo','Team positions and results: to be added with real data']],
+rs:RS('Progress and results',[['10 assets','plus the S&P 500; 252 days of 2024'],['+10.0%','max-Sharpe portfolio, Jul–Dec out of sample'],['+7.4%','S&P 500 over the same period']],'Analysis of the method on public market data. Not the team’s official positions or results.'),
 ch:[
 ['The competition','Run by Bloomberg for Education. The Stochastics Fantastics team of Universidad Peruana de Ciencias Aplicadas (UPC) brought together five students and a faculty advisor. It was team work.',PH(Ph+'bloomberg-gtc.jpg','Bloomberg Global Trading Challenge.')+PH(Ph+'bloomberg-sala.jpg','Room with trading terminals (supplied photo).')],
 ['What this shows and what it does not','The sections below are an analysis of the portfolio method on real 2024 prices (Yahoo Finance, adjusted, 252 trading days) for 10 assets: Apple, Microsoft, Nvidia, JPMorgan, Exxon, Freeport, Southern Copper and copper, gold and oil futures, with the S&P 500 as a benchmark. They are not the team’s official positions or results in the competition.'],
@@ -831,7 +843,7 @@ ch:[
 ['Official team results','Still to be added: positions, returns and ranking in the competition. They will be published only from the team’s official information.']],
 links:[['Bloomberg note on the Global Trading Challenge','https://www.bloomberg.com/company/press/8400-students-compete-in-bloomberg-global-trading-challenge-building-real-world-investing-skills']],logos:'',note:'Real 2024 market data (Yahoo Finance); an analysis exercise, not the team’s positions or results. Weights come from optimisation on the same data; no costs or commissions.'}};
 var P={};Object.keys(S).forEach(function(k){P[k]={};['es','en'].forEach(function(l){var x=S[k][l];
-P[k][l]={tg:x.tg,t:x.t,b:'<div class="dhero"><img src="'+x.cv+'" alt="'+x.t+'"></div><p class="lead">'+x.lead+'</p>'+ST(x.st)+x.ch.map(function(c,i){return CH(i+1,c[0],c[1],c[2])}).join('')+'<div class="end">'+(x.logos||'')+'<p class="nt">'+x.note+'</p>'+LK(x.links)+CODE(l,k)+'</div>'}})});
+P[k][l]={tg:x.tg,t:x.t,b:'<div class="dhero"><img src="'+x.cv+'" alt="'+x.t+'"></div><p class="lead">'+x.lead+'</p>'+ST(x.st)+(x.rs||'')+x.ch.map(function(c,i){return CH(i+1,c[0],c[1],c[2])}).join('')+'<div class="end">'+(x.logos||'')+'<p class="nt">'+x.note+'</p>'+LK(x.links)+CODE(l,k)+'</div>'}})});
 
 var dlg=document.getElementById('dlg'),dc=document.getElementById('dc'),cur=null;
 function openP(k){cur=k;var x=P[k][lang];dc.innerHTML='<div class="dh"><span class="eyebrow">'+x.tg+'</span><h3>'+x.t+'</h3></div><div class="db">'+x.b+'</div>';
