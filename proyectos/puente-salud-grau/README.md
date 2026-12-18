@@ -72,3 +72,7 @@ python3 proyectos/puente-salud-grau/codigo/figuras.py
 
 - [Aspire Leaders Program](https://www.aspireleaders.org/)
 - [Portafolio](https://edward465454.github.io/portafolio/)
+
+## Contexto de salud
+
+Médicos por 1,000 habitantes y gasto de bolsillo (Perú, Colombia y América Latina), con datos del Banco Mundial: `datos/contexto_salud_bm.csv`, `codigo/contexto.py`, figura `img/fig/grau-4-contexto.png`. Son cifras nacionales.
