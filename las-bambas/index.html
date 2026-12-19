@@ -7,7 +7,7 @@
 <meta name="description" content="Producción, finanzas, empleo y logística de la mina Las Bambas (Apurímac), con la fuente de cada cifra, datos y código.">
 <base href="../">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=JetBrains+Mono:wght@400;500&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=JetBrains+Mono:wght@400;500&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* Papel crema, tinta azul marino y cobre. Una sola jugada fuerte: el hero con la hoja de cálculo viva (tornado y Monte Carlo). */
 :root{--paper:#f2eee4;--paper2:#e9e3d4;--card:#fbf9f3;--ink:#101b30;--muted:#5b6578;--line:#d8d0bd;--cu:#b4572b;--cu2:#c9743f;--navy:#0d192b;--navy2:#13233b;--gold:#d8a64b;--green:#3b4f73;--sand:#b9a98a;
@@ -394,6 +394,61 @@ footer{padding:30px 0 50px;font-family:var(--mono);font-size:12px;color:var(--mu
 #contacto .fm .sub{background:#c9a45c;border-radius:3px;padding:19px;font-weight:700;letter-spacing:.1em;font-size:15px;margin-top:10px}
 #contacto footer{border-top:1px solid rgba(255,255,255,.08);margin-top:84px;padding:26px 0 34px;color:#7f8ba2}
 @media (max-width:900px){#contacto .cg{grid-template-columns:1fr;gap:44px}#contacto .fm{padding:30px 24px}}
+</style><style>
+/* ===== Tipografía, ritmo y simetría (dic 2026) =====
+   Serif con peso para titulares, cursiva cobre como acento, mono en rótulos, sans en el cuerpo.
+   Escala: rótulo 11.5 · cuerpo 17 · lead 18 · h3 24–31 · h2 33–50 · h1 40–62. Ritmo vertical en múltiplos de 8. */
+h1,h2,h3{font-weight:500;letter-spacing:-.018em}
+h1 em,h2 em,h3 em{font-weight:500}
+.eyebrow{font-size:11.5px;letter-spacing:.22em;gap:16px}
+.eyebrow::before{width:32px}
+#inicio{padding:144px 0 88px}
+.hero{grid-template-columns:1.12fr .88fr;gap:64px}
+.hero h1{font-size:clamp(2.5rem,4.4vw,3.85rem);line-height:1.05;letter-spacing:-.024em;margin:24px 0 24px}
+.hero p.sub{font-size:1.125rem;line-height:1.72;max-width:32em;color:#4a5366}
+.btns{margin-top:32px}
+section.s{padding:120px 0 0}
+.sh{max-width:880px;margin-bottom:48px}
+.sh h2{font-size:clamp(2.05rem,3.8vw,3.1rem);line-height:1.1;margin-top:20px}
+.sh p{font-size:1.09rem;line-height:1.72;color:#4a5366;max-width:64ch;margin-top:18px}
+/* Perfil: foto grande, cita arriba, párrafos aireados */
+.perfil{grid-template-columns:380px 1fr;gap:72px}
+.perfil p{font-size:1.065rem;line-height:1.78;color:#3f4859;margin:0 0 18px;max-width:60ch}
+.perfil p b{color:var(--ink);font-weight:600}
+.perfil p.big{font-size:clamp(1.35rem,2.1vw,1.62rem);line-height:1.4;color:var(--ink);padding-left:24px;margin:0 0 32px;max-width:none}
+/* Ficha: cuadrícula simétrica de 3 × 2 */
+.ficha{margin-top:72px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:32px 40px 8px}
+.fh{display:flex;justify-content:space-between;gap:16px;font-family:var(--mono);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--cu);padding-bottom:22px;border-bottom:1px solid var(--line)}
+.fh span+span{letter-spacing:.06em;text-transform:none;color:var(--muted)}
+.ficha .data{grid-template-columns:repeat(3,1fr);margin-top:0;border-top:0}
+.ficha .data div{padding:24px 28px;border-left:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ficha .data div:nth-child(3n+1){border-left:0;padding-left:0}
+.ficha .data div:nth-child(n+4){border-bottom:0}
+.ficha .data small{color:var(--muted);font-size:10.5px;letter-spacing:.18em;margin-bottom:8px}
+.ficha .data span{display:block;font-family:var(--display);font-size:1.13rem;line-height:1.38;color:var(--ink)}
+/* Declaración: una idea, una línea de acento */
+.stmt{margin-top:72px;border-left:3px solid var(--cu);border-radius:3px;padding:40px 0 40px 56px}
+.stmt h3{font-size:clamp(1.45rem,2.3vw,1.9rem);line-height:1.22}
+.stmt h3 em{font-style:normal;color:var(--cu)}
+.stmt p{font-size:1.065rem;line-height:1.75;color:#4a5366;max-width:76ch;margin:14px 0 18px}
+.stmt .tags{font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--cu)}
+/* Herramientas: píldoras mono */
+.tools{margin-top:40px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.tools b{font-weight:600;font-size:15px;color:#3f4859;margin-right:6px}
+.tools span{font-family:var(--mono);font-size:12.5px;padding:7px 16px;border:1px solid var(--line);border-radius:999px;color:var(--ink)}
+/* Tarjetas y bloques: títulos con el mismo peso */
+.ln{padding:32px 28px}
+.ln h3{font-size:1.6rem}
+.ln .t{font-size:15.5px;line-height:1.6}
+#contacto .fm textarea{font-family:var(--body)}
+@media (max-width:900px){#inicio{padding:112px 0 64px}.hero{grid-template-columns:1fr;gap:40px}}
+@media (max-width:860px){section.s{padding:88px 0 0}.perfil{grid-template-columns:1fr;gap:36px}
+.ficha{margin-top:48px;padding:24px 22px 4px}.ficha .data{grid-template-columns:1fr 1fr}
+.ficha .data div,.ficha .data div:nth-child(n){border-left:0;border-bottom:1px solid var(--line);padding:18px 16px 18px 0}
+.ficha .data div:nth-last-child(-n+2){border-bottom:0}
+.stmt{margin-top:48px;padding:28px 0 28px 24px}}
+@media (max-width:520px){.ficha .data{grid-template-columns:1fr}.ficha .data div:nth-last-child(2){border-bottom:1px solid var(--line)}.fh{flex-direction:column;gap:6px}}
+
 </style>
 <link rel="stylesheet" href="las-bambas/lb.css">
 <style>#lbToggle,.lbcta{display:none!important}</style>
@@ -429,7 +484,7 @@ footer{padding:30px 0 50px;font-family:var(--mono);font-size:12px;color:var(--mu
 <dialog id="lb" aria-label="Imagen ampliada"><button id="lbx" type="button" aria-label="Cerrar">×</button><div class="lbw"><img alt=""></div></dialog>
 <script>
 var lang='es';try{lang=localStorage.getItem('lang')==='en'?'en':'es'}catch(e){}window.lang=lang;
-var EN={bm_e:"Case study · Apurímac",bm_h:"Las Bambas, the <em>copper</em> I know up close.",bm_l1:"Location",bm_l2:"Mineral",bm_l3:"Operator",bm_l4:"My link",bm_l5:"What I look at in a project like this",bm_n:"Public figures, each with its source on the Las Bambas page. The model exercise above uses my own assumptions.",bm_p:"An open-pit copper mine in my region. I gather here public figures on output, finance, jobs and logistics, each with its source, to understand how it is valued, financed and managed.",bm_t1:"Copper price",bm_t2:"Head grade",bm_t3:"OPEX and CAPEX",bm_t4:"Recovery",bm_v1:"Apurímac · Cotabambas province · Challhuahuacho district",bm_v2:"Copper",bm_v4:"From the area. I worked at the Challhuahuacho District Municipality, monitoring public investment.",n_bam:"Las Bambas",lb_back:"Portfolio",lb_gh:"Data and code on GitHub"};
+var EN={bm_e:"Case study · Apurímac",bm_h:"Las Bambas, the <em>copper</em> I know up close.",bm_l1:"Location",bm_l2:"Mineral",bm_l3:"Operator",bm_l4:"My link",bm_l5:"What I look at in a project like this",bm_n:"Public figures, each with its source on the Las Bambas page. The model exercise above uses my own assumptions.",bm_p:"An open-pit copper mine in my region. I gather here public figures on output, finance, jobs and logistics, each with its source, to understand how it is valued, financed and managed.",bm_t1:"Copper price",bm_t2:"Head grade",bm_t3:"OPEX and CAPEX",bm_t4:"Recovery",bm_v1:"Apurímac · Cotabambas province · Challhuahuacho district",bm_v2:"Copper",bm_v4:"I worked at the Challhuahuacho District Municipality, monitoring public investment.",n_bam:"Las Bambas",lb_back:"Portfolio",lb_gh:"Data and code on GitHub"};
 </script>
 <script src="lb-data.js"></script>
 <script src="las-bambas/lb.js"></script>
