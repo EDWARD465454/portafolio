@@ -25,7 +25,7 @@ for ax, (i, t) in zip(axs, IND.items()):
     for y, p in zip(ys, NOM):
         ax.barh(y, v[p].valor, color=COBRE if p == 'PER' else ARENA, height=.55)
         ax.text(v[p].valor + max(x.valor for x in v.values()) * .02, y, f"{v[p].valor:.1f} ({int(v[p].anio)})", va='center', fontsize=10.5)
-    ax.set_yticks(ys); ax.set_yticklabels([NOM[p] for p in NOM], fontsize=10.5); ax.set_title(t, pad=12, fontsize=12)
+    ax.set_yticks(ys); ax.set_yticklabels([NOM[p] for p in NOM], fontsize=10.5); ax.set_title(t.replace(' del gasto en salud', ''), pad=12, fontsize=12)
     ax.set_xlim(0, max(x.valor for x in v.values()) * 1.35); ax.grid(False); ax.spines[['top', 'right']].set_visible(False)
 fig.tight_layout(rect=(0, .06, 1, 1)); guardar(fig, 'grau-4-contexto', 'Fuente: Banco Mundial (OMS y cuentas nacionales de salud), último año disponible. Cifras nacionales.')
 print(d.groupby(['indicador', 'pais']).tail(1).to_string())

@@ -1,6 +1,6 @@
 # Proyectos
 
-Cada carpeta es un proyecto con su propio README, código, documentación y figuras. Los gráficos se guardan en `img/fig/` y alimentan el [portafolio](https://edward465454.github.io/portafolio/).
+Cada carpeta es un proyecto con su propio README, código, documentación y figuras. Los gráficos se guardan en `img/fig/` como SVG (vectorial, con versión `-m` para celular) y alimentan el [portafolio](https://edward465454.github.io/portafolio/).
 
 | Proyecto | Qué es | Datos de los gráficos |
 |---|---|---|
@@ -13,7 +13,7 @@ Cada carpeta es un proyecto con su propio README, código, documentación y figu
 
 Willakuy, CIES, Las Bambas y trading incluyen una base SQLite (`datos/*.sqlite`) con consultas en `docs/consultas.sql` y sus resultados en `docs/resultados-consultas.md` (se crean con `codigo/crear_base.py`). Las Bambas tiene además su [página propia](https://edward465454.github.io/portafolio/las-bambas/). No hay scripts en R porque R no está disponible en el entorno de trabajo.
 
-`comun/estilo.py` define el estilo compartido de los gráficos. Cada figura lleva una nota al pie que dice de dónde salen sus datos.
+`comun/estilo.py` define el estilo compartido de los gráficos y `comun/titulares.py` el titular (la conclusión), el subtítulo con la unidad, la fuente y la nota de cada figura, con el formato de los informes de bancos centrales y organismos multilaterales.
 
 ## Regla de honestidad
 
@@ -22,7 +22,7 @@ Lo que es resultado real se dice como real; lo que es ejemplo, simulación o dis
 ## Reproducir todo
 
 ```bash
-pip install numpy matplotlib pillow
+pip install numpy pandas matplotlib adjustText scipy statsmodels
 for p in willakuy cies las-bambas puente-salud-grau mentoria-pronabec bloomberg-trading-challenge; do
   python3 proyectos/$p/codigo/figuras.py
 done

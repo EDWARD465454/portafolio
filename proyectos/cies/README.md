@@ -29,17 +29,17 @@ Banco Mundial, Indicadores del Desarrollo Mundial, descargados con la API públi
 
 ## Lo que muestran los datos
 
-![Desigualdad y PIB](../../img/fig/cies-1-desigualdad-pib.png)
+![Desigualdad y PIB](../../img/fig/cies-1-desigualdad-pib.svg)
 
 - **Desigualdad (Gini):** el Perú bajó de 49.1 (2000) a 40.1 (2024); Colombia pasó de 58.4 a 54.4.
 - **Ingreso por persona** (PPA, USD constantes 2021): ambos crecieron; en 2025, Colombia 18,766 y Perú 16,079.
 
-![Jóvenes](../../img/fig/cies-2-jovenes.png)
+![Jóvenes](../../img/fig/cies-2-jovenes.svg)
 
 - **Desempleo juvenil** (15–24 años, estimación modelada de la OIT) en 2025: Perú 9.5 %, Colombia 17.7 %.
 - **Jóvenes que ni estudian ni trabajan:** Perú 22.8 % (2022, último dato) y Colombia 22.0 % (2025). Un desempleo juvenil menor no implica menos jóvenes fuera del estudio y del trabajo.
 
-![Educación superior](../../img/fig/cies-3-comparacion.png)
+![Educación superior](../../img/fig/cies-3-comparacion.svg)
 
 - **Matrícula bruta en educación superior** en 2024: Perú 83.2 %, Colombia 57.7 %. La serie del Perú tiene pocos años con dato (las líneas rectas unen años con dato) y la matrícula bruta puede superar 100 %, por lo que se lee como tendencia.
 

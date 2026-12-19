@@ -18,7 +18,7 @@
 
 Ir a una consulta médica especializada parece un solo paso, pero son cuatro, y en cada uno una familia puede quedarse atrás, sobre todo cuando el idioma o el transporte dificultan llegar a la atención.
 
-![Recorrido](../../img/fig/grau-1-recorrido.png)
+![Recorrido](../../img/fig/grau-1-recorrido.svg)
 
 ## El piloto
 
@@ -33,11 +33,11 @@ Ir a una consulta médica especializada parece un solo paso, pero son cuatro, y 
 | Transporte | Ayuda para organizar el traslado de familias con dificultades para llegar |
 | Seguimiento | Contacto telefónico para registrar si asistieron y qué dificultades encontraron |
 
-![Calendario](../../img/fig/grau-2-calendario.png)
+![Calendario](../../img/fig/grau-2-calendario.svg)
 
 ## Metas del diseño
 
-![Metas](../../img/fig/grau-3-metas.png)
+![Metas](../../img/fig/grau-3-metas.svg)
 
 | Indicador | Meta |
 |---|---|
@@ -75,4 +75,4 @@ python3 proyectos/puente-salud-grau/codigo/figuras.py
 
 ## Contexto de salud
 
-Médicos por 1,000 habitantes y gasto de bolsillo (Perú, Colombia y América Latina), con datos del Banco Mundial: `datos/contexto_salud_bm.csv`, `codigo/contexto.py`, figura `img/fig/grau-4-contexto.png`. Son cifras nacionales.
+Médicos por 1,000 habitantes y gasto de bolsillo (Perú, Colombia y América Latina), con datos del Banco Mundial: `datos/contexto_salud_bm.csv`, `codigo/contexto.py`, figura `img/fig/grau-4-contexto.svg`. Son cifras nacionales.

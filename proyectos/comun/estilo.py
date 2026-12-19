@@ -1,8 +1,9 @@
 """Estilo común de las figuras del portafolio (matplotlib)."""
-import os
+import os, re, textwrap
 import matplotlib as mpl
 import matplotlib.pyplot as plt
-from PIL import Image
+from matplotlib.patches import Rectangle
+from matplotlib.lines import Line2D
 
 INK, COBRE, VERDE, AZUL = "#101b30", "#b4572b", "#5b6f8f", "#22365a"
 ARENA, GRIS, PAPEL, ORO = "#b9c0cc", "#5b6578", "#f7f3ec", "#8b97ac"
@@ -13,90 +14,158 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 def aplicar():
     mpl.rcParams.update({
         "figure.facecolor": "white", "axes.facecolor": "white",
-        "axes.edgecolor": "#c9c2b0", "axes.linewidth": .8,
-        "axes.grid": True, "grid.color": LINEA, "grid.linewidth": .8,
-        "axes.spines.top": False, "axes.spines.right": False,
-        "axes.titlesize": 12.5, "axes.titleweight": "bold",
-        "axes.titlelocation": "left", "axes.titlepad": 12,
-        "axes.labelcolor": GRIS, "axes.labelsize": 10,
+        "axes.edgecolor": "#8a93a3", "axes.linewidth": .8,
+        "axes.grid": True, "axes.grid.axis": "y", "grid.color": "#e4e7ec", "grid.linewidth": .7,
+        "axes.axisbelow": True,
+        "axes.spines.top": False, "axes.spines.right": False, "axes.spines.left": False,
+        "axes.titlesize": 10.5, "axes.titleweight": "bold",
+        "axes.titlelocation": "left", "axes.titlepad": 9,
+        "axes.labelcolor": GRIS, "axes.labelsize": 9.5,
         "xtick.color": GRIS, "ytick.color": GRIS,
-        "font.size": 10.5, "text.color": INK,
+        "xtick.major.size": 3, "ytick.major.size": 0, "xtick.labelsize": 9.5, "ytick.labelsize": 9.5,
+        "font.family": "Inter", "font.size": 10, "text.color": INK,
         "legend.frameon": False, "legend.fontsize": 9.5,
-        "figure.dpi": 100, "savefig.dpi": 240,
+        "figure.dpi": 100, "savefig.dpi": 300,
+        "svg.fonttype": "path", "svg.hashsalt": "portafolio",
     })
 
 
-def guardar(fig, nombre, nota=None):
-    """Guarda en img/fig/<nombre>.png con una nota al pie (fuente o aviso de datos)."""
+# ---- Marco editorial: titular que enuncia la conclusión, subtítulo con la unidad, fuente y nota al pie ----
+def _ajustar_rejilla(fig):
+    for a in fig.axes:
+        if a.get_label() == "<colorbar>" or a.images or not a.axison:
+            continue
+        etiquetas = [t.get_text() for t in a.get_yticklabels()]
+        categorico = any(re.search(r"[A-Za-zÁÉÍÓÚáéíóúñ]", e) for e in etiquetas)
+        if categorico:
+            a.grid(False); a.grid(axis="x", visible=True)
+            a.tick_params(axis="y", length=0)
+        for c in a.collections:
+            try:
+                if len(c.get_offsets()) > 400: c.set_rasterized(True)
+            except Exception:
+                pass
+
+
+def _lineas(texto, ancho_pulg, pt, factor=.52):
+    n = max(20, int(ancho_pulg * 72 / (pt * factor)))
+    return textwrap.wrap(texto, n) or [""]
+
+
+def _marco(fig, titulo, sub, nota, movil):
+    """Agrega el encabezado y el pie; devuelve una función que lo deshace."""
+    W, H0 = fig.get_size_inches()
+    tp, sp, np_ = (12.5, 8.8, 7.6) if movil else (15.5, 10.2, 8.4)
+    lt, ls, ln = tp * 1.28 / 72, sp * 1.42 / 72, np_ * 1.45 / 72
+    ancho = W - .3
+    tl = _lineas(titulo, ancho, tp, .56) if titulo else []
+    sl = _lineas(sub, ancho, sp) if sub else []
+    nl = []
     if nota:
-        fig.text(.012, .012, nota, fontsize=8.2, color=GRIS, ha="left", va="bottom")
-    ruta = os.path.join(RAIZ, "img", "fig", nombre + ".png")
-    os.makedirs(os.path.dirname(ruta), exist_ok=True)
-    fig.savefig(ruta, facecolor="white")
-    Image.open(ruta).convert("RGB").save(ruta, optimize=True)  # color completo, sin cuantizar
-    # Versión para celular (-m): lienzo angosto, de modo que el texto se vea más grande al ajustarse al ancho.
-    import textwrap
-    w, h = fig.get_size_inches()
-    axs = [a for a in fig.axes if a.get_visible() and a.get_label() != '<colorbar>']
+        for par in nota.split("\n"):
+            nl += _lineas(par, ancho, np_, .5)
+    hh = (.30 + len(tl) * lt + (.07 + len(sl) * ls if sl else 0) + .16) if tl else .06
+    fb = (.16 + len(nl) * ln + .14) if nl else .1
+    H1 = H0 + hh + fb
+    guardado = [(a, a.get_position().frozen()) for a in fig.axes]
+    textos = [(t, t.get_position()) for t in fig.texts]
+    for a, p in guardado:
+        a.set_position([p.x0, (p.y0 * H0 + fb) / H1, p.width, p.height * H0 / H1])
+    for t, (x, y) in textos:
+        t.set_y((y * H0 + fb) / H1)
+    fig.set_size_inches(W, H1)
+    art = []
+    x0 = .14 / W
+    yy = H1 - .10
+    if tl:
+        art.append(fig.add_artist(Rectangle((x0, (H1 - .13) / H1), .42 / W, .05 / H1, transform=fig.transFigure, color=COBRE, lw=0)))
+        yy = H1 - .30
+        for l in tl:
+            art.append(fig.text(x0, yy / H1, l, fontsize=tp, fontweight="bold", va="top", ha="left", color=INK)); yy -= lt
+        yy -= .07
+        for l in sl:
+            art.append(fig.text(x0, yy / H1, l, fontsize=sp, va="top", ha="left", color=GRIS)); yy -= ls
+    if nl:
+        art.append(fig.add_artist(Line2D([x0, 1 - x0], [(fb - .06) / H1] * 2, transform=fig.transFigure, color="#d7dbe3", lw=.7)))
+        yy = fb - .16
+        for l in nl:
+            art.append(fig.text(x0, yy / H1, l, fontsize=np_, va="top", ha="left", color=GRIS)); yy -= ln
+
+    def deshacer():
+        for z in art: z.remove()
+        fig.set_size_inches(W, H0)
+        for a, p in guardado: a.set_position(p)
+        for t, (x, y) in textos: t.set_y(y)
+    return deshacer
+
+
+def _salvar(fig, ruta):
+    fig.savefig(ruta, facecolor="white", format="svg", metadata={"Date": None, "Creator": "matplotlib"})
+
+
+def guardar(fig, nombre, nota=None):
+    """Guarda img/fig/<nombre>.svg (y <nombre>-m.svg para celular) con titular, subtítulo, fuente y nota."""
+    from titulares import TITULARES
+    t = TITULARES.get(nombre, (None, None))
+    titulo, sub = t[0], t[1]
+    if len(t) > 2: nota = t[2]
+    axs = [a for a in fig.axes if a.get_visible() and a.get_label() != "<colorbar>"]
     diagrama = bool(axs) and all(not x.axison for x in axs)
-    if diagrama:        # diagramas sin ejes: la versión móvil es la misma imagen
-        fig.savefig(ruta[:-4] + '-m.png', facecolor='white'); plt.close(fig); print('guardado', ruta); return
-    if len(axs) == 2:   # dos paneles: se apilan uno sobre otro
-        fig.set_size_inches(6.0, 9.2)
-        axs[0].set_position([.17, .57, .68, .34]); axs[1].set_position([.17, .10, .68, .34])
+    sup = getattr(fig, "_suptitle", None)
+    if sup is not None:
+        titulo = titulo or sup.get_text(); sup.remove(); fig._suptitle = None
+    if len(axs) == 1 and not diagrama:
+        titulo = titulo or axs[0].get_title(); axs[0].set_title("")
+    if not diagrama:
+        _ajustar_rejilla(fig)
+    ruta = os.path.join(RAIZ, "img", "fig", nombre + ".svg")
+    os.makedirs(os.path.dirname(ruta), exist_ok=True)
+    if nota and not nota.startswith(("Fuente", "Nota")) and "Fuente:" not in nota:
+        nota = "Nota: " + nota
+    W0, H0 = fig.get_size_inches()
+    if W0 > 9.6 and not diagrama:   # lienzo de 9.6 pulgadas: el texto se lee mejor al ajustarse a la página
+        fig.set_size_inches(9.6, H0 * .92)
+        try: fig.tight_layout(rect=(0, .03, 1, 1))
+        except Exception: pass
+    deshacer = _marco(fig, titulo, sub, nota, False)
+    _salvar(fig, ruta)
+    deshacer()
+    sub_m = sub.replace("Izquierda", "Arriba").replace("Derecha", "Abajo") if (sub and len(axs) == 2) else sub
+    if diagrama and len(axs) == 2:     # mapas de dos paneles: se apilan en el celular
+        fig.set_size_inches(6.0, 8.4)
+        axs[0].set_position([.06, .56, .88, .34]); axs[1].set_position([.06, .08, .88, .40])
+        _marco(fig, titulo, sub_m, nota, True); _salvar(fig, ruta[:-4] + "-m.svg"); plt.close(fig); print("guardado", ruta); return
+    if diagrama:
+        _marco(fig, titulo, sub, nota, False); _salvar(fig, ruta[:-4] + "-m.svg"); plt.close(fig); print("guardado", ruta); return
+    # Versión para celular (-m): lienzo angosto; dos paneles se apilan.
+    w, h = fig.get_size_inches()
+    if len(axs) == 2:
+        fig.set_size_inches(6.0, 9.0)
+        axs[0].set_position([.17, .57, .70, .34]); axs[1].set_position([.17, .10, .70, .34])
     else:
-        fig.set_size_inches(6.0, max(h, 4.6) * 1.02)
-        try:
-            fig.tight_layout(rect=(0, .07, 1, 1))
-        except Exception:
-            pass
-    for t in fig.texts:
-        if nota and t.get_text() == nota:
-            t.set_text(textwrap.fill(nota, 78)); t.set_fontsize(7.6)
+        fig.set_size_inches(6.0, max(h, 4.6))
+        try: fig.tight_layout(rect=(0, .03, 1, 1))
+        except Exception: pass
     try:
-        fig.canvas.draw(); ancho = fig.bbox.width; alto = fig.bbox.height; envuelto = False
-        # textos dentro de los ejes que se salen: se parten en líneas
+        fig.canvas.draw(); ancho = fig.bbox.width
         for a in fig.axes:
             for t in a.texts:
-                if t.get_window_extent().x1 > ancho and '\n' not in t.get_text() and len(t.get_text()) > 30:
-                    t.set_text(textwrap.fill(t.get_text(), 34))
-                elif t.get_window_extent().x1 > ancho:
-                    t.set_text(textwrap.fill(t.get_text().replace('\n', ' '), 34))
-        # mapas con muchas casillas: números más chicos
-        for a in fig.axes:
+                if t.get_window_extent().x1 > ancho and len(t.get_text()) > 30:
+                    t.set_text(textwrap.fill(t.get_text().replace("\n", " "), 34))
             if len(a.texts) > 100:
                 for t in a.texts: t.set_fontsize(5.6)
-        # títulos que se cortan: se parten en dos líneas
         for a in axs:
             for tt in (a.title, a._left_title, a._right_title):
-                if tt.get_text():
-                    bb = tt.get_window_extent()
-                    if bb.x1 > ancho - 4 or bb.x0 < 4:
-                        tt.set_text(textwrap.fill(tt.get_text(), 40)); tt.set_ha('left'); tt.set_x(0)
-                        envuelto = True
-        if envuelto and len(axs) != 2:
-            fig.tight_layout(rect=(0, .07, 1, 1))
+                if tt.get_text() and (tt.get_window_extent().x1 > ancho - 4):
+                    tt.set_text(textwrap.fill(tt.get_text(), 40))
         fig.canvas.draw()
-        # etiquetas de ejes que se salen por la izquierda: se mueve el panel hacia adentro
         for a in axs:
             bb = a.get_tightbbox(); d = 6 - bb.x0
             if d > 0:
                 p = a.get_position(); a.set_position([p.x0 + d / ancho, p.y0, max(.2, p.width - d / ancho), p.height])
-        fig.canvas.draw()
-        # pie de nota que choca con el eje x: se sube el panel inferior
-        pie = [t for t in fig.texts if nota and t.get_text().startswith(textwrap.fill(nota, 78)[:20])]
-        if pie:
-            y1 = pie[0].get_window_extent().y1
-            bajo = min(axs, key=lambda a: a.get_position().y0)
-            d = y1 + 8 - bajo.get_tightbbox().y0
-            if d > 0:
-                p = bajo.get_position(); bajo.set_position([p.x0, p.y0 + d / alto, p.width, max(.12, p.height - d / alto)])
     except Exception as e:
-        print('ajuste de texto móvil:', e)
-    try:
-        fig.savefig(ruta[:-4] + "-m.png", facecolor="white")
-        Image.open(ruta[:-4] + "-m.png").convert("RGB").save(ruta[:-4] + "-m.png", optimize=True)
-    except Exception as e:
-        print("sin versión móvil:", e)
+        print("ajuste móvil:", e)
+    _marco(fig, titulo, sub_m, nota, True)
+    _salvar(fig, ruta[:-4] + "-m.svg")
     plt.close(fig)
     print("guardado", ruta, os.path.getsize(ruta) // 1024, "KB")

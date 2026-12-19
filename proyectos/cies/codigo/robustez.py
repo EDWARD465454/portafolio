@@ -7,6 +7,7 @@ import matplotlib.pyplot as plt
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, '..', '..', 'comun'))
 from estilo import *
+aplicar()
 d = pd.read_csv(os.path.join(AQUI, '..', 'datos', 'bm.csv'))
 g = {p: d[(d.indicador == 'NY.GDP.PCAP.PP.KD') & (d.pais == p)].set_index('anio').valor.dropna() for p in ('PER', 'COL')}
 NOM = {'PER': 'Perú', 'COL': 'Colombia'}

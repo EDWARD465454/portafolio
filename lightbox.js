@@ -20,11 +20,11 @@
     if (!keep) { wrap.scrollLeft = cx * k - wrap.clientWidth / 2; wrap.scrollTop = cy * k - wrap.clientHeight / 2; }
     out.textContent = Math.round(z * 100) + ' %';
   }
-  function movil(src) { return window.innerWidth <= 640 && /img\/fig\/[^/]+\.png$/.test(src) && !/-m\.png$/.test(src) ? src.replace('.png', '-m.png') : src; }
+  function movil(src) { return window.innerWidth <= 640 && /img\/fig\/[^/]+\.(png|svg)$/.test(src) && !/-m\.(png|svg)$/.test(src) ? src.replace(/\.(png|svg)$/, '-m.$1') : src; }
   window.openLb = function (src, alt) {
     z = 1; img.style.width = ''; img.alt = alt || '';
     img.onload = function () { layout(); wrap.scrollLeft = 0; wrap.scrollTop = 0; };
-    img.onerror = function () { if (/-m\.png$/.test(img.src)) img.src = img.src.replace('-m.png', '.png'); };
+    img.onerror = function () { if (/-m\.(png|svg)$/.test(img.src)) img.src = img.src.replace(/-m\.(png|svg)$/, '.$1'); };
     img.src = movil(src);
     try { dlg.showModal(); } catch (e) { dlg.setAttribute('open', ''); }
     if (img.complete) layout();

@@ -6,6 +6,7 @@ import matplotlib.pyplot as plt
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, '..', '..', 'comun'))
 from estilo import *
+aplicar()
 d = pd.read_csv(os.path.join(AQUI, '..', 'datos', 'focos_viirs_apurimac_2013-2025.csv'), encoding='utf-8-sig')
 d['f'] = pd.to_datetime(d['fecha_peru']); d['anio'] = d.f.dt.year
 def auc(y, s):
