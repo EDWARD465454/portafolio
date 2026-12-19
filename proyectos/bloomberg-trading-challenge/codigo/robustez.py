@@ -6,6 +6,7 @@ import matplotlib.pyplot as plt
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, '..', '..', 'comun'))
 from estilo import *
+aplicar()
 from analisis import R, U, RF, A, ports, stats
 NOTA = "Datos de mercado 2024 (Yahoo Finance, precios ajustados). Pesos de cada mes estimados solo con los 3 meses anteriores; sin costos de transacción."
 

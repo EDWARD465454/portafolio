@@ -30,7 +30,7 @@ En zonas agrícolas como Curahuasi (provincia de Abancay, Apurímac; ubigeo 0310
 
 Un aviso semanal, corto, en castellano y quechua, dirigido a las familias agricultoras, que indique el nivel de riesgo de la semana: **bajo, medio o alto**.
 
-![Flujo](../../img/fig/willakuy-1-flujo.png)
+![Flujo](../../img/fig/willakuy-1-flujo.svg)
 
 1. **Datos abiertos** (clima, focos de calor, vegetación, historial de quemas).
 2. **Base** unificada por distrito y semana.
@@ -46,16 +46,16 @@ Un aviso semanal, corto, en castellano y quechua, dirigido a las familias agricu
 
 | | |
 |---|---|
-| ![Distritos](../../img/fig/willakuy-5-distritos.png) | Distritos con más detecciones |
-| ![Años](../../img/fig/willakuy-6-anios.png) | Curahuasi y Huanipaca año por año |
-| ![Estación](../../img/fig/willakuy-7-estacion.png) | Porcentaje por mes |
-| ![Calor](../../img/fig/willakuy-8-mapa-calor.png) | Curahuasi, mes por mes |
+| ![Distritos](../../img/fig/willakuy-5-distritos.svg) | Distritos con más detecciones |
+| ![Años](../../img/fig/willakuy-6-anios.svg) | Curahuasi y Huanipaca año por año |
+| ![Estación](../../img/fig/willakuy-7-estacion.svg) | Porcentaje por mes |
+| ![Calor](../../img/fig/willakuy-8-mapa-calor.svg) | Curahuasi, mes por mes |
 
 **Fuente y método:** NASA VIIRS 375 m vía Global Forest Watch (`nasa_viirs_fire_alerts`, v20240815, consultado el 16 de diciembre de 2026), cruzado con los límites distritales del INEI 2021. Detalle en la hoja «Fuentes y método» de [`datos/focos_viirs_apurimac_2013-2025.xlsx`](datos/focos_viirs_apurimac_2013-2025.xlsx). Es una reconstrucción independiente de la base: sus cifras pueden diferir de conteos hechos con otras reglas de satélite, confianza o cartografía.
 
 ## Línea de base: cuánto se anticipa solo con el calendario
 
-![Línea de base](../../img/fig/willakuy-9-linea-base.png)
+![Línea de base](../../img/fig/willakuy-9-linea-base.svg)
 
 Para cada año se predijo qué semanas de Curahuasi tendrían al menos una detección usando solo lo ocurrido en los otros 12 años (validación dejando un año fuera; 676 semanas, 186 con foco). Resultado: **AUC 0.82** (0.74 a 0.95 según el año) y error de predicción (Brier) **0.145 frente a 0.199** sin calendario. En la temporada, las detecciones semanales están muy dispersas (varianza ≈ 21 veces el promedio). Un modelo con clima y vegetación tendrá que superar esta línea de base. Código en [`codigo/figuras.py`](codigo/figuras.py); frecuencias por semana en [`datos/linea_base_calendario.csv`](datos/linea_base_calendario.csv).
 

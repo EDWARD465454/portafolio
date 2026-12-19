@@ -81,16 +81,19 @@ print(tab.round(3).to_string()); print(res.round(3).to_string()); print(pesos.to
 aplicar(); COL = {'Acción': AZUL, 'Acción minera': VERDE, 'Renta variable global': ORO, 'Bonos': GRIS, 'Metales': COBRE, 'Energía': INK, 'Agricultura': '#d49a6a', 'Índice': ARENA}
 NOTA = "Datos de mercado 2024 (Yahoo Finance, precios ajustados). Análisis de portafolio."
 fig, ax = plt.subplots(figsize=(10, 5.6))
+from adjustText import adjust_text
+textos = []
 for k in tab.index:
-    ax.scatter(tab.loc[k, 'volatilidad'] * 100, tab.loc[k, 'ret_anualizado'] * 100, s=90, color=COL[CLASE[k]], zorder=3)
-    if k in ('NVDA', 'CC=F', 'KC=F', 'NG=F', 'JPM', 'GC=F', 'SPY', 'FCX', 'SCCO', 'TLT', 'EPU', 'SI=F'):
-        nombre = {'TLT': 'Bonos largos', 'SPY': 'S&P 500', 'EPU': 'Perú (ETF)', 'GC=F': 'Oro', 'HG=F': 'Cobre'}.get(k, NOM[k].replace(' (futuro)', '').replace(' (ETF)', ''))
-        dx, dy = {'GC=F': (-8, 8), 'SPY': (4, -18), 'HG=F': (6, -15), 'TLT': (8, -12), 'EPU': (7, 6)}.get(k, (7, 5))
-        ax.annotate(nombre, (tab.loc[k, 'volatilidad'] * 100, tab.loc[k, 'ret_anualizado'] * 100), (dx, dy), textcoords='offset points', fontsize=9.5, ha='right' if k == 'GC=F' else 'left')
-ax.axhline(RF * 100, color=ARENA, ls=(0, (4, 3))); ax.text(ax.get_xlim()[1], RF * 100 + 2, ' tasa libre de riesgo', ha='right', fontsize=9, color=GRIS)
+    xv, yv = tab.loc[k, 'volatilidad'] * 100, tab.loc[k, 'ret_anualizado'] * 100
+    ax.scatter(xv, yv, s=70, color=COL[CLASE[k]], zorder=3)
+    nombre = {'TLT': 'Bonos largos', 'SPY': 'S&P 500', 'EPU': 'Perú (ETF)', 'GC=F': 'Oro', 'HG=F': 'Cobre', 'EEM': 'Emergentes'}.get(k, NOM[k].replace(' (futuro)', '').replace(' (ETF)', ''))
+    textos.append(ax.text(xv, yv, nombre, fontsize=9, color=INK, zorder=4))
+ax.set_xlim(8, 84); ax.set_ylim(-32, 195)
+adjust_text(textos, ax=ax, expand=(1.3, 1.6), arrowprops=dict(arrowstyle='-', color='#9aa3b2', lw=.6), time_lim=3)
+ax.axhline(RF * 100, color=ARENA, ls=(0, (4, 3))); ax.text(83, RF * 100 + 3, 'tasa libre de riesgo', ha='right', fontsize=9, color=GRIS)
 ax.set_xlabel("volatilidad anual (%)"); ax.set_ylabel("retorno anualizado (%)"); ax.set_title("Riesgo y retorno de cada activo, 2024", pad=14)
 from matplotlib.lines import Line2D
-ax.legend(handles=[Line2D([], [], marker='o', ls='', color=c, label=l) for l, c in COL.items()], loc='center right', fontsize=9)
+ax.legend(handles=[Line2D([], [], marker='o', ls='', color=c, label=l) for l, c in COL.items()], loc='upper right', bbox_to_anchor=(1, .76), fontsize=9)
 fig.tight_layout(rect=(0, .04, 1, 1)); guardar(fig, "bloomberg-4-riesgo-retorno", NOTA)
 
 C = R[U].corr()
@@ -121,8 +124,8 @@ for nom, r in curv.items():
     a1.plot(c.index, c.values, color=col, lw=lw, label=nom, zorder=3)
     dd = (c / c.cummax() - 1) * 100; a2.plot(dd.index, dd.values, color=col, lw=lw * .8)
 a1.axhline(100, color=ARENA, ls=(0, (4, 3)), lw=1); a1.set_ylabel("valor (inicio = 100)"); a1.legend(loc='upper left', fontsize=9)
-a1.set_title("Prueba fuera de muestra: pesos estimados con enero–junio, evaluados de julio a diciembre", pad=14)
-a2.set_ylabel("caída desde el máximo (%)"); fig.tight_layout(rect=(0, .04, 1, 1)); guardar(fig, "bloomberg-7-fuera-de-muestra", NOTA)
+a1.set_title("Valor acumulado (inicio = 100)", pad=8); a2.set_title("Caída desde el máximo previo (%)", pad=6)
+a2.set_ylabel(""); fig.tight_layout(rect=(0, .04, 1, 1)); guardar(fig, "bloomberg-7-fuera-de-muestra", NOTA)
 
 # ---------- documento
 def pc(x): return f"{x*100:.1f} %"

@@ -12,13 +12,13 @@
 
 ## Producción de cobre y molibdeno
 
-![Producción anual](../../img/fig/lasbambas-1-produccion.png)
+![Producción anual](../../img/fig/lasbambas-1-produccion.svg)
 
 - La producción pasó de **330,227 t** (2016, año del inicio de la producción comercial) a un máximo de **453,749 t** en 2017.
 - Cayó a **254,836 t** en 2022, un año con paralizaciones y bloqueos en la vía de transporte, y se recuperó a **410,834 t** en 2025, la segunda mayor de la serie.
 - La guía de MMG para 2026 es de unas 400,000 t; entre enero y septiembre de 2026 acumula 310,484 t.
 
-![Trimestres](../../img/fig/lasbambas-2-trimestres.png)
+![Trimestres](../../img/fig/lasbambas-2-trimestres.svg)
 
 - En 2019 la logística de salida estuvo restringida más de 100 días y MMG estimó una pérdida de más de 20,000 t.
 - El segundo trimestre de 2022 produjo solo 32,042 t, por un paro de más de 50 días.
@@ -26,14 +26,14 @@
 
 ## Ingresos, EBITDA y costo
 
-![Finanzas](../../img/fig/lasbambas-3-finanzas.png)
+![Finanzas](../../img/fig/lasbambas-3-finanzas.svg)
 
 - Ingresos de 2025: **US$ 4,447 M**; EBITDA: **US$ 2,831 M** (margen de 64 %).
 - El costo C1 bajó de US$ 1.60 por libra (2023) a US$ 1.12 (2025); entre enero y septiembre de 2026 es de US$ 0.68 (no auditado).
 
 ## Análisis cuantitativo (cálculo propio)
 
-![Análisis](../../img/fig/lasbambas-4-analisis.png)
+![Análisis](../../img/fig/lasbambas-4-analisis.svg)
 
 A partir de las cifras de arriba, sin supuestos adicionales: crecimiento anual compuesto de la producción 2016–2025 (**2.5 %**), caída del pico de 2017 al valle de 2022 (**−43.8 %**), recuperación 2022–2025 (**+61.2 %**), EBITDA por tonelada de cobre (**US$ 3,481 en 2018 → US$ 6,891 en 2025**) y apalancamiento operativo en 2025 (**2.8 veces**: el EBITDA subió 77.6 % con 27.2 % más de producción). El salto de 2025 mezcla volumen, precios y un menor costo C1; con tres años con dato no se separa cada efecto. Detalle y límites en [`docs/analisis-cuantitativo.md`](docs/analisis-cuantitativo.md); código en [`codigo/analisis.py`](codigo/analisis.py); resultados en [`datos/derivados.csv`](datos/derivados.csv).
 

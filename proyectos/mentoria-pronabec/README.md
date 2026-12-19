@@ -16,7 +16,7 @@
 
 Mi labor consistió en tres acciones: identificar las necesidades de los becarios, planificar actividades de mentoría con reuniones mensuales reportadas con evidencias, y reportar a tiempo las situaciones que requerían atención.
 
-![Rol](../../img/fig/pronabec-3-rol.png)
+![Rol](../../img/fig/pronabec-3-rol.svg)
 
 ## Las cifras
 
@@ -25,9 +25,9 @@ Mi labor consistió en tres acciones: identificar las necesidades de los becario
 - **210 horas** en total.
 - **Temas:** economía y econometría.
 
-![Sesiones](../../img/fig/pronabec-1-sesiones.png)
+![Sesiones](../../img/fig/pronabec-1-sesiones.svg)
 
-![Horas acumuladas](../../img/fig/pronabec-2-horas.png)
+![Horas acumuladas](../../img/fig/pronabec-2-horas.svg)
 
 La curva de horas usa el promedio de 3 horas por sesión; no es el registro sesión por sesión.
 
@@ -54,7 +54,7 @@ python3 proyectos/mentoria-pronabec/codigo/figuras.py
 
 ## Contexto
 
-Matrícula bruta en educación superior de Perú y Colombia (Banco Mundial): `datos/matricula_superior_bm.csv`, `codigo/contexto.py`, figura `img/fig/pronabec-4-matricula.png`.
+Matrícula bruta en educación superior de Perú y Colombia (Banco Mundial): `datos/matricula_superior_bm.csv`, `codigo/contexto.py`, figura `img/fig/pronabec-4-matricula.svg`.
 
 ## Evidencia publicada
 

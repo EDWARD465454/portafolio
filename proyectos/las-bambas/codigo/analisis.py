@@ -1,7 +1,7 @@
 """Las Bambas · análisis cuantitativo con las cifras publicadas por MMG (datos/*.csv).
 Calcula, sin supuestos adicionales: crecimiento y caída acumulada de la producción, volatilidad
 interanual, margen EBITDA, EBITDA por tonelada de cobre y apalancamiento operativo.
-Salida: datos/derivados.csv, docs/analisis-cuantitativo.md y img/fig/lasbambas-4-analisis.png."""
+Salida: datos/derivados.csv, docs/analisis-cuantitativo.md y img/fig/lasbambas-4-analisis.svg."""
 import os, sys
 import numpy as np, pandas as pd
 import matplotlib.pyplot as plt

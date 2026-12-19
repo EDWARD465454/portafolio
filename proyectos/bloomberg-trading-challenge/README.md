@@ -19,12 +19,12 @@
 
 Veinte activos de siete clases (acciones, mineras de cobre, ETF de Perú y emergentes, bonos del Tesoro, metales, energía y agricultura) y el S&P 500 de referencia. Resultados completos en [`docs/analisis-mercado-2024.md`](docs/analisis-mercado-2024.md).
 
-1. ![Riesgo y retorno](../../img/fig/bloomberg-4-riesgo-retorno.png)
-2. ![Correlaciones](../../img/fig/bloomberg-5-correlaciones.png)
-3. ![Frontera eficiente](../../img/fig/bloomberg-6-frontera.png)
+1. ![Riesgo y retorno](../../img/fig/bloomberg-4-riesgo-retorno.svg)
+2. ![Correlaciones](../../img/fig/bloomberg-5-correlaciones.svg)
+3. ![Frontera eficiente](../../img/fig/bloomberg-6-frontera.svg)
 4. **Prueba fuera de muestra:** pesos estimados con enero–junio y evaluados de julio a diciembre: máximo Sharpe +15.6 %, S&P 500 +7.4 %, pesos iguales +6.8 %, mínima varianza +4.1 %. Las cifras dentro de muestra son favorables por construcción.
 
-   ![Fuera de muestra](../../img/fig/bloomberg-7-fuera-de-muestra.png)
+   ![Fuera de muestra](../../img/fig/bloomberg-7-fuera-de-muestra.svg)
 
 Consultas SQL sobre la base `datos/trading.sqlite`: [`docs/consultas.sql`](docs/consultas.sql) y sus resultados en [`docs/resultados-consultas.md`](docs/resultados-consultas.md).
 

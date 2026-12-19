@@ -44,8 +44,7 @@ def mapa(nombre, distrito, provincia, titulo):
     b.set_title('Apurímac por distritos', fontsize=10.5, color=INK)
     cx, cy = centro(d)
     b.annotate(f'Distrito de {distrito.title()}\n(provincia de {provincia.title()})', (cx, cy), (x0 + .02, y0 + .05) if cx > (x0 + x1) / 2 else (x1 - .55, y0 + .05), fontsize=10, color=COBRE, arrowprops=dict(arrowstyle='-', color=COBRE, lw=.8))
-    fig.suptitle(titulo, fontsize=13, color=INK, y=.98)
-    fig.tight_layout(rect=(0, .05, 1, .94))
+    fig.tight_layout(rect=(0, .03, 1, 1))
     guardar(fig, nombre, 'Límites: INEI/IGN, versión simplificada (repositorio juaneladio/peru-geojson). Gris azulado: provincia; cobre: distrito.')
 
 if __name__ == '__main__':
