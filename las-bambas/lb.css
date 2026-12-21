@@ -55,3 +55,10 @@
 .pn span.up{color:#22365a}.r2{stroke:#5b6f8f}
 .bb,.loc .bar{background:var(--trk,#e8eaef)}
 .seg{background:#fff}
+/* Estilo de informe académico: esquinas rectas, recuadros de trazo fino, encabezados azul acero */
+.card3,.kc,.pn,.tlc,.lbsl a,.rt svg,.lbfig,.seg,.seg button,.bq a,.bt a{border-radius:3px!important}
+.card3{border:1px solid #c9ced6!important;box-shadow:none!important}
+.lbh h3{font:700 1.15rem/1.3 var(--body);color:#2e6a94;letter-spacing:0}
+.lbh p{color:#5f8db0}
+.lbfig{border:1px solid #c9ced6}
+.br{fill:#1f4e79}

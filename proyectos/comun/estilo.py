@@ -5,24 +5,27 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
 from matplotlib.lines import Line2D
 
-INK, COBRE, VERDE, AZUL = "#101b30", "#b4572b", "#5b6f8f", "#22365a"
-ARENA, GRIS, PAPEL, ORO = "#b9c0cc", "#5b6578", "#f7f3ec", "#8b97ac"
-LINEA = "#e6e1d3"
+# Paleta de informe: azul acero, azul noche, rojo apagado y grises; sin verdes.
+INK, COBRE, VERDE, AZUL = "#1b1f27", "#b5302a", "#4a8bad", "#1f4e79"
+ARENA, GRIS, PAPEL, ORO = "#c3ccd6", "#4d5563", "#ffffff", "#8aa4bd"
+LINEA = "#e3e3e3"
+TITULO, SUBTIT = "#2e6a94", "#5f8db0"   # encabezado de la figura, como en los informes del FMI
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 
 def aplicar():
     mpl.rcParams.update({
         "figure.facecolor": "white", "axes.facecolor": "white",
-        "axes.edgecolor": "#8a93a3", "axes.linewidth": .8,
-        "axes.grid": True, "axes.grid.axis": "y", "grid.color": "#e4e7ec", "grid.linewidth": .7,
+        "axes.edgecolor": "#262a31", "axes.linewidth": .8,
+        "axes.grid": True, "axes.grid.axis": "both", "grid.color": "#e3e3e3", "grid.linewidth": .6,
         "axes.axisbelow": True,
-        "axes.spines.top": False, "axes.spines.right": False, "axes.spines.left": False,
+        "axes.spines.top": True, "axes.spines.right": True, "axes.spines.left": True,
         "axes.titlesize": 10.5, "axes.titleweight": "bold",
         "axes.titlelocation": "left", "axes.titlepad": 9,
-        "axes.labelcolor": GRIS, "axes.labelsize": 9.5,
-        "xtick.color": GRIS, "ytick.color": GRIS,
-        "xtick.major.size": 3, "ytick.major.size": 0, "xtick.labelsize": 9.5, "ytick.labelsize": 9.5,
+        "axes.labelcolor": INK, "axes.labelsize": 9.5,
+        "xtick.color": "#262a31", "ytick.color": "#262a31", "xtick.labelcolor": INK, "ytick.labelcolor": INK,
+        "xtick.direction": "out", "ytick.direction": "out",
+        "xtick.major.size": 3.5, "ytick.major.size": 3.5, "xtick.labelsize": 9.5, "ytick.labelsize": 9.5,
         "font.family": "Inter", "font.size": 10, "text.color": INK,
         "legend.frameon": False, "legend.fontsize": 9.5,
         "figure.dpi": 100, "savefig.dpi": 300,
@@ -39,7 +42,6 @@ def _ajustar_rejilla(fig):
         categorico = any(re.search(r"[A-Za-zÁÉÍÓÚáéíóúñ]", e) for e in etiquetas)
         if categorico:
             a.grid(False); a.grid(axis="x", visible=True)
-            a.tick_params(axis="y", length=0)
         for c in a.collections:
             try:
                 if len(c.get_offsets()) > 400: c.set_rasterized(True)
@@ -78,18 +80,16 @@ def _marco(fig, titulo, sub, nota, movil):
     x0 = .14 / W
     yy = H1 - .10
     if tl:
-        art.append(fig.add_artist(Rectangle((x0, (H1 - .13) / H1), .42 / W, .05 / H1, transform=fig.transFigure, color=COBRE, lw=0)))
-        yy = H1 - .30
+        yy = H1 - .22
         for l in tl:
-            art.append(fig.text(x0, yy / H1, l, fontsize=tp, fontweight="bold", va="top", ha="left", color=INK)); yy -= lt
+            art.append(fig.text(x0, yy / H1, l, fontsize=tp, fontweight="bold", va="top", ha="left", color=TITULO)); yy -= lt
         yy -= .07
         for l in sl:
-            art.append(fig.text(x0, yy / H1, l, fontsize=sp, va="top", ha="left", color=GRIS)); yy -= ls
+            art.append(fig.text(x0, yy / H1, "(" + l + ")" if len(sl) == 1 else l, fontsize=sp, va="top", ha="left", color=SUBTIT)); yy -= ls
     if nl:
-        art.append(fig.add_artist(Line2D([x0, 1 - x0], [(fb - .06) / H1] * 2, transform=fig.transFigure, color="#d7dbe3", lw=.7)))
-        yy = fb - .16
+        yy = fb - .08
         for l in nl:
-            art.append(fig.text(x0, yy / H1, l, fontsize=np_, va="top", ha="left", color=GRIS)); yy -= ln
+            art.append(fig.text(x0, yy / H1, l, fontsize=np_, va="top", ha="left", color=INK)); yy -= ln
 
     def deshacer():
         for z in art: z.remove()
