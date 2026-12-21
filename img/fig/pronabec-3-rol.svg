@@ -39,7 +39,7 @@ Q 103.9104 88.6496 103.9104 96.8424
 L 103.9104 211.5416 
 Q 103.9104 219.7344 112.5036 219.7344 
 z
-" clip-path="url(#p632102bdca)" style="fill: #ffffff; stroke: #22365a; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p632102bdca)" style="fill: #ffffff; stroke: #1f4e79; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
     <path d="M 112.5036 126.1024 
@@ -52,7 +52,7 @@ Q 103.9104 88.6496 103.9104 96.8424
 L 103.9104 117.9096 
 Q 103.9104 126.1024 112.5036 126.1024 
 z
-" clip-path="url(#p632102bdca)" style="fill: #22365a; stroke: #22365a; stroke-linejoin: miter"/>
+" clip-path="url(#p632102bdca)" style="fill: #1f4e79; stroke: #1f4e79; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
     <path d="M 315.0576 219.7344 
@@ -65,7 +65,7 @@ Q 306.4644 88.6496 306.4644 96.8424
 L 306.4644 211.5416 
 Q 306.4644 219.7344 315.0576 219.7344 
 z
-" clip-path="url(#p632102bdca)" style="fill: #ffffff; stroke: #5b6f8f; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p632102bdca)" style="fill: #ffffff; stroke: #4a8bad; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_5">
     <path d="M 315.0576 126.1024 
@@ -78,7 +78,7 @@ Q 306.4644 88.6496 306.4644 96.8424
 L 306.4644 117.9096 
 Q 306.4644 126.1024 315.0576 126.1024 
 z
-" clip-path="url(#p632102bdca)" style="fill: #5b6f8f; stroke: #5b6f8f; stroke-linejoin: miter"/>
+" clip-path="url(#p632102bdca)" style="fill: #4a8bad; stroke: #4a8bad; stroke-linejoin: miter"/>
    </g>
    <g id="patch_6">
     <path d="M 517.6116 219.7344 
@@ -91,7 +91,7 @@ Q 509.0184 88.6496 509.0184 96.8424
 L 509.0184 211.5416 
 Q 509.0184 219.7344 517.6116 219.7344 
 z
-" clip-path="url(#p632102bdca)" style="fill: #ffffff; stroke: #b4572b; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p632102bdca)" style="fill: #ffffff; stroke: #b5302a; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_7">
     <path d="M 517.6116 126.1024 
@@ -104,11 +104,11 @@ Q 509.0184 88.6496 509.0184 96.8424
 L 509.0184 117.9096 
 Q 509.0184 126.1024 517.6116 126.1024 
 z
-" clip-path="url(#p632102bdca)" style="fill: #b4572b; stroke: #b4572b; stroke-linejoin: miter"/>
+" clip-path="url(#p632102bdca)" style="fill: #b5302a; stroke: #b5302a; stroke-linejoin: miter"/>
    </g>
    <g id="text_1">
     <!-- Mi rol: Talento Guía Académico (línea de mentoría entre pares) -->
-    <g style="fill: #101b30" transform="translate(99 48.856) scale(0.125 -0.125)">
+    <g style="fill: #1b1f27" transform="translate(99 48.856) scale(0.125 -0.125)">
      <defs>
       <path id="Inter-Bold-125" d="M 422 0 
 L 1369 0 
@@ -609,7 +609,7 @@ z
    </g>
    <g id="text_3">
     <!-- las necesidades de -->
-    <g style="fill: #101b30" transform="translate(151.786125 166.367043) scale(0.1 -0.1)">
+    <g style="fill: #1b1f27" transform="translate(151.786125 166.367043) scale(0.1 -0.1)">
      <defs>
       <path id="Inter-Regular-2e2" d="M 1056 4656 
 L 494 4656 
@@ -761,7 +761,7 @@ z
      <use xlink:href="#Inter-Regular-267" transform="translate(850.140625 0)"/>
     </g>
     <!-- los becarios que acompaño -->
-    <g style="fill: #101b30" transform="translate(131.796281 183.559426) scale(0.1 -0.1)">
+    <g style="fill: #1b1f27" transform="translate(131.796281 183.559426) scale(0.1 -0.1)">
      <defs>
       <path id="Inter-Regular-318" d="M 1916 -75 
 C 2869 -75 3513 647 3513 1725 
@@ -997,7 +997,7 @@ z
    </g>
    <g id="text_5">
     <!-- actividades de mentoría con -->
-    <g style="fill: #101b30" transform="translate(332.927625 157.339211) scale(0.1 -0.1)">
+    <g style="fill: #1b1f27" transform="translate(332.927625 157.339211) scale(0.1 -0.1)">
      <defs>
       <path id="Inter-Regular-37b" d="M 1869 3494 
 L 1150 3494 
@@ -1073,7 +1073,7 @@ z
      <use xlink:href="#Inter-Regular-307" transform="translate(1277.609375 0)"/>
     </g>
     <!-- reuniones mensuales, reportadas -->
-    <g style="fill: #101b30" transform="translate(321.040125 174.484719) scale(0.1 -0.1)">
+    <g style="fill: #1b1f27" transform="translate(321.040125 174.484719) scale(0.1 -0.1)">
      <defs>
       <path id="Inter-Regular-5df" d="M 400 -1122 
 L 831 -1122 
@@ -1116,7 +1116,7 @@ z
      <use xlink:href="#Inter-Regular-369" transform="translate(1521.65625 0)"/>
     </g>
     <!-- con evidencias -->
-    <g style="fill: #101b30" transform="translate(364.264344 193.591164) scale(0.1 -0.1)">
+    <g style="fill: #1b1f27" transform="translate(364.264344 193.591164) scale(0.1 -0.1)">
      <use xlink:href="#Inter-Regular-24b"/>
      <use xlink:href="#Inter-Regular-318" transform="translate(57.125 0)"/>
      <use xlink:href="#Inter-Regular-307" transform="translate(117.09375 0)"/>
@@ -1174,7 +1174,7 @@ z
    </g>
    <g id="text_7">
     <!-- reportar a tiempo las -->
-    <g style="fill: #101b30" transform="translate(553.345688 156.335305) scale(0.1 -0.1)">
+    <g style="fill: #1b1f27" transform="translate(553.345688 156.335305) scale(0.1 -0.1)">
      <use xlink:href="#Inter-Regular-356"/>
      <use xlink:href="#Inter-Regular-267" transform="translate(35.984375 0)"/>
      <use xlink:href="#Inter-Regular-34d" transform="translate(94.28125 0)"/>
@@ -1198,7 +1198,7 @@ z
      <use xlink:href="#Inter-Regular-369" transform="translate(926.625 0)"/>
     </g>
     <!-- situaciones que requieren -->
-    <g style="fill: #101b30" transform="translate(541.221469 174.484719) scale(0.1 -0.1)">
+    <g style="fill: #1b1f27" transform="translate(541.221469 174.484719) scale(0.1 -0.1)">
      <use xlink:href="#Inter-Regular-369"/>
      <use xlink:href="#Inter-Regular-2b2" transform="translate(52.78125 0)"/>
      <use xlink:href="#Inter-Regular-37b" transform="translate(77 0)"/>
@@ -1226,7 +1226,7 @@ z
      <use xlink:href="#Inter-Regular-307" transform="translate(1162.8125 0)"/>
     </g>
     <!-- atención -->
-    <g style="fill: #101b30" transform="translate(582.032406 193.638039) scale(0.1 -0.1)">
+    <g style="fill: #1b1f27" transform="translate(582.032406 193.638039) scale(0.1 -0.1)">
      <defs>
       <path id="Inter-Regular-31e" d="M 1916 -75 
 C 2869 -75 3513 647 3513 1725 
@@ -1259,14 +1259,9 @@ z
     </g>
    </g>
   </g>
-  <g id="line2d_1">
-   <path d="M 10.08 282.24 
-L 781.92 282.24 
-" style="fill: none; stroke: #d7dbe3; stroke-width: 0.7; stroke-linecap: square"/>
-  </g>
   <g id="text_8">
    <!-- Nota: Cifras de mi constancia de voluntariado PRONABEC (Talentos en Acción, 2025): 70 sesiones · 3 h promedio · 210 h. -->
-   <g style="fill: #5b6578" transform="translate(10.08 297.5775) scale(0.084 -0.084)">
+   <g style="fill: #1b1f27" transform="translate(10.08 291.8175) scale(0.084 -0.084)">
     <defs>
      <path id="Inter-Regular-12d" d="M 563 0 
 L 1159 0 
